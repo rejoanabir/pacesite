@@ -125,7 +125,6 @@ export default function HomePage() {
   const [customCategory, setCustomCategory] = useState('');
   const [heroInput, setHeroInput] = useState('');
   const [activePlanIndex, setActivePlanIndex] = useState(0);
-  const [viewMode, setViewMode] = useState('slide'); // 'slide' or 'grid'
   const [isScrolled, setIsScrolled] = useState(false);
 
   // Radial spotlight glare tracker on pricing cards
@@ -791,15 +790,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. PRICING PACKAGES (PROTOTYPE UPGRADE: SPRING CONTROLS, COVERFLOW/GRID, 60FPS BEAM & MONO PRICES) */}
+      {/* 7. PRICING PACKAGES (SLIDING COVERFLOW CAROUSEL, SPRING CONTROLS, 60FPS ORBITING BEAM & UNIFIED BRAND FONTS) */}
       <section id="pricing" className="pt-20 sm:pt-28 pb-16 sm:pb-24 border-t border-line bg-white scroll-mt-28 sm:scroll-mt-36 overflow-x-clip">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Centered Section Header */}
           <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-12">
             {/* Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-line text-[11px] sm:text-xs font-num-semi tracking-wide text-ink mb-4 shadow-2xs">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-line text-[11px] sm:text-xs font-heading font-semibold tracking-wider text-slate-700 uppercase mb-4 shadow-2xs">
               <span className="w-1.5 h-1.5 rounded-full bg-cobalt"></span>
-              <span>TRANSPARENT ONE-TIME PRICING • <span className="font-num-bold text-cobalt">{zeroHostingDisplay}</span> HOSTING</span>
+              <span>TRANSPARENT ONE-TIME PRICING • <span className="font-heading font-bold text-cobalt">{zeroHostingDisplay}</span> HOSTING</span>
             </div>
 
             <h2 className="font-heading font-extrabold text-[30px] sm:text-4xl lg:text-[44px] leading-[1.12] text-ink">
@@ -810,9 +809,8 @@ export default function HomePage() {
               One-time investment with sub-second edge performance and zero recurring server bills.
             </p>
 
-            {/* INTERACTIVE CONTROL BAR: CURRENCY SWITCHER + SLIDE/GRID TOGGLE */}
-            <div className="mt-6 sm:mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-              {/* Spring-Animated Currency Switcher ('৳ BDT' vs '$ USD') */}
+            {/* CURRENCY SWITCHER ('৳ BDT' vs '$ USD') */}
+            <div className="mt-6 sm:mt-7 flex items-center justify-center">
               <div
                 role="group"
                 aria-label="Currency Selector"
@@ -827,7 +825,7 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={() => setCurrency('BDT')}
-                  className={`relative z-10 min-h-[38px] px-3.5 sm:px-4 rounded-full font-num-bold text-xs transition-colors cursor-pointer ${
+                  className={`relative z-10 min-h-[38px] px-3.5 sm:px-4 rounded-full font-heading font-bold text-xs transition-colors cursor-pointer ${
                     currency === 'BDT' ? 'text-white' : 'text-slateBody hover:text-ink'
                   }`}
                 >
@@ -836,58 +834,17 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={() => setCurrency('USD')}
-                  className={`relative z-10 min-h-[38px] px-3.5 sm:px-4 rounded-full font-num-bold text-xs transition-colors cursor-pointer ${
+                  className={`relative z-10 min-h-[38px] px-3.5 sm:px-4 rounded-full font-heading font-bold text-xs transition-colors cursor-pointer ${
                     currency === 'USD' ? 'text-white' : 'text-slateBody hover:text-ink'
                   }`}
                 >
                   $ USD
                 </button>
               </div>
-
-              {/* Spring-Animated Layout Mode Toggle ('Slide View' vs 'Grid View') */}
-              <div
-                role="group"
-                aria-label="Layout Mode Selector"
-                className="relative inline-grid grid-cols-2 items-center p-1 rounded-full bg-surface border border-line shadow-2xs select-none min-w-[210px]"
-              >
-                <div
-                  className="spring-thumb absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-cobalt shadow-sm pointer-events-none"
-                  style={{
-                    transform: viewMode === 'grid' ? 'translateX(100%)' : 'translateX(0%)',
-                  }}
-                />
-                <button
-                  type="button"
-                  onClick={() => setViewMode('slide')}
-                  className={`relative z-10 min-h-[38px] px-3 sm:px-4 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
-                    viewMode === 'slide' ? 'text-white' : 'text-slateBody hover:text-ink'
-                  }`}
-                >
-                  <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="6" y="4" width="12" height="16" rx="2" />
-                    <path strokeLinecap="round" d="M2 7v10M22 7v10" />
-                  </svg>
-                  <span>Slide View</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode('grid')}
-                  className={`relative z-10 min-h-[38px] px-3 sm:px-4 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
-                    viewMode === 'grid' ? 'text-white' : 'text-slateBody hover:text-ink'
-                  }`}
-                >
-                  <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="3" y="4" width="4.5" height="16" rx="1.2" />
-                    <rect x="9.75" y="4" width="4.5" height="16" rx="1.2" />
-                    <rect x="16.5" y="4" width="4.5" height="16" rx="1.2" />
-                  </svg>
-                  <span>Grid View</span>
-                </button>
-              </div>
             </div>
 
             {/* SYNCED TIER SELECTOR TABS (GLIDING PILL IN SYNC WITH ACTIVE CARD) */}
-            <div className={`mt-5 flex justify-center ${viewMode === 'grid' ? 'lg:hidden' : ''}`}>
+            <div className="mt-5 flex justify-center">
               <div
                 role="tablist"
                 aria-label="Select Pricing Tier"
@@ -906,7 +863,7 @@ export default function HomePage() {
                     role="tab"
                     aria-selected={activePlanIndex === idx}
                     onClick={() => setActivePlanIndex(idx)}
-                    className={`relative z-10 min-h-[40px] px-1.5 sm:px-2.5 rounded-xl font-num-bold text-[11px] sm:text-xs transition-colors cursor-pointer truncate ${
+                    className={`relative z-10 min-h-[40px] px-1.5 sm:px-2.5 rounded-xl font-heading font-bold text-[11px] sm:text-xs transition-colors cursor-pointer truncate ${
                       activePlanIndex === idx ? 'text-cobalt' : 'text-slateBody hover:text-ink'
                     }`}
                   >
@@ -917,41 +874,25 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* PRICING CARDS CONTAINER (SLIDE CAROUSEL OR RESPONSIVE 3-COLUMN GRID) */}
-          <div className={`max-w-6xl mx-auto ${viewMode === 'slide' ? 'overflow-hidden' : ''}`}>
+          {/* PRICING CARDS SLIDING STAGE (COVERFLOW SLIDER WITH FULL BORDER BREATHING ROOM) */}
+          <div className="relative max-w-6xl mx-auto overflow-hidden py-8 sm:py-12 -my-6 px-4 pricing-carousel-stage">
             <div
-              onTouchStart={viewMode === 'slide' ? handleTouchStart : undefined}
-              onTouchEnd={viewMode === 'slide' ? handleTouchEnd : undefined}
-              onMouseDown={viewMode === 'slide' ? handleMouseDown : undefined}
-              onMouseUp={viewMode === 'slide' ? handleMouseUp : undefined}
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              onMouseDown={handleMouseDown}
+              onMouseUp={handleMouseUp}
               onMouseLeave={() => { isDragging.current = false; }}
-              className={`transition-all duration-500 ease-out select-none ${
-                viewMode === 'slide'
-                  ? 'flex cursor-grab active:cursor-grabbing'
-                  : 'grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8'
-              }`}
-              style={
-                viewMode === 'slide'
-                  ? { transform: `translateX(-${activePlanIndex * 100}%)` }
-                  : { transform: 'none' }
-              }
+              className="flex items-stretch transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] select-none cursor-grab active:cursor-grabbing"
+              style={{
+                transform: `translateX(calc(50% - (${activePlanIndex} * (var(--card-w) + var(--card-gap)) + (var(--card-w) / 2))))`,
+              }}
             >
               {plans.map((plan, idx) => {
                 const planPriceData = plan.prices[currency];
                 const isSelected = activePlanIndex === idx;
 
                 const cardInner = (
-                  <div className="h-full p-7 sm:p-8 flex flex-col justify-between relative z-10">
-                    {/* Top Badge for Featured Tier */}
-                    {plan.highlight && (
-                      <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20">
-                        <span className="font-heading text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-cobalt text-white shadow-xs flex items-center gap-1.5 whitespace-nowrap">
-                          <IconStar className="w-3 h-3 text-amber-300 fill-current" />
-                          <span>{plan.badge}</span>
-                        </span>
-                      </div>
-                    )}
-
+                  <div className="h-full p-6 sm:p-8 flex flex-col justify-between relative z-10">
                     <div>
                       <div className="flex items-center justify-between">
                         <h3 className="font-heading font-bold text-xl text-ink">{plan.name}</h3>
@@ -969,15 +910,15 @@ export default function HomePage() {
                         <span>{plan.motionHighlight}</span>
                       </div>
 
-                      {/* Transparent Pricing Block with IBM Plex Mono font-num-bold */}
+                      {/* Transparent Pricing Block */}
                       <div className="mt-5 mb-6 pb-6 border-b border-line">
                         <div className="flex items-baseline gap-1.5">
-                          <span className="font-num-bold text-4xl sm:text-[42px] text-ink tracking-tight">{planPriceData.display}</span>
+                          <span className="font-heading font-black text-4xl sm:text-5xl text-ink tracking-tight">{planPriceData.display}</span>
                           <span className="text-xs text-slateMuted font-medium">{plan.period}</span>
                         </div>
                         <p className="text-[11px] text-cobalt mt-1.5 font-semibold flex items-center gap-1">
                           <IconLightning className="w-3.5 h-3.5 text-cobalt shrink-0" />
-                          <span className="font-num-semi">{plan.delivery}</span>
+                          <span className="font-heading font-semibold text-xs text-cobalt">{plan.delivery}</span>
                         </p>
                         <div className="mt-3 space-y-1.5 text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
                           <p className="flex items-center gap-1.5">
@@ -1024,40 +965,107 @@ export default function HomePage() {
                 return (
                   <div
                     key={plan.id}
-                    className={`${viewMode === 'slide' ? 'w-full shrink-0 px-2 sm:px-4' : 'w-full'} transition-all duration-300`}
+                    style={{ width: 'var(--card-w)', marginRight: idx < plans.length - 1 ? 'var(--card-gap)' : 0 }}
+                    className={`shrink-0 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                      isSelected
+                        ? 'scale-100 opacity-100 z-10'
+                        : 'scale-[0.94] opacity-50 hover:opacity-80 cursor-pointer'
+                    }`}
                     onClick={() => {
-                      if (viewMode === 'slide' && activePlanIndex !== idx) {
+                      if (activePlanIndex !== idx) {
                         setActivePlanIndex(idx);
                       }
                     }}
                   >
-                    {plan.highlight ? (
-                      <div
-                        onMouseMove={handleCardMouseMove}
-                        className={`card-featured-beam-shell pricing-card-shell h-full shadow-2xl transition-all duration-300 relative ${
-                          isSelected ? 'scale-[1.01] lg:scale-100 ring-2 ring-cobalt/30' : 'opacity-90 lg:opacity-100'
-                        }`}
-                      >
-                        <div className="beam-spinner" />
-                        <div className="card-featured-inner relative">
+                    <div className="relative pt-4 sm:pt-5 pb-2 h-full">
+                      {/* Top Badge for Featured Tier - Positioned outside overflow:hidden beam shell */}
+                      {plan.highlight && (
+                        <div className="absolute top-0 left-1/2 -translate-x-1/2 z-30">
+                          <span className="font-heading text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-cobalt text-white shadow-md flex items-center gap-1.5 whitespace-nowrap">
+                            <IconStar className="w-3 h-3 text-amber-300 fill-current" />
+                            <span>{plan.badge}</span>
+                          </span>
+                        </div>
+                      )}
+
+                      {plan.highlight ? (
+                        <div
+                          onMouseMove={handleCardMouseMove}
+                          className={`card-featured-beam-shell pricing-card-shell h-full shadow-2xl transition-all duration-300 relative rounded-[24px] ${
+                            isSelected ? 'ring-2 ring-cobalt/40' : ''
+                          }`}
+                        >
+                          <div className="beam-spinner" />
+                          <div className="card-featured-inner relative rounded-[22px] bg-white h-full">
+                            <div className="glare-overlay" />
+                            {cardInner}
+                          </div>
+                        </div>
+                      ) : (
+                        <div
+                          onMouseMove={handleCardMouseMove}
+                          className={`pricing-card-shell h-full rounded-[24px] bg-white border border-line shadow-card-soft hover:border-cobalt/40 hover:shadow-lg transition-all duration-300 relative overflow-hidden ${
+                            isSelected ? 'ring-2 ring-cobalt/30 border-cobalt' : ''
+                          }`}
+                        >
                           <div className="glare-overlay" />
                           {cardInner}
                         </div>
-                      </div>
-                    ) : (
-                      <div
-                        onMouseMove={handleCardMouseMove}
-                        className={`pricing-card-shell h-full rounded-3xl bg-white border border-line p-0 shadow-card-soft hover:border-cobalt/40 hover:shadow-lg transition-all duration-300 relative overflow-hidden ${
-                          isSelected ? 'ring-2 ring-cobalt/30 scale-[1.01] lg:scale-100' : 'opacity-90 lg:opacity-100'
-                        }`}
-                      >
-                        <div className="glare-overlay" />
-                        {cardInner}
-                      </div>
-                    )}
+                      )}
+                    </div>
                   </div>
                 );
               })}
+            </div>
+
+            {/* Sliding Controls: Prev/Next Arrow Buttons and Indicator Dots */}
+            <div className="mt-4 flex items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={() => setActivePlanIndex((prev) => Math.max(0, prev - 1))}
+                disabled={activePlanIndex === 0}
+                aria-label="Previous Plan"
+                className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all cursor-pointer ${
+                  activePlanIndex === 0
+                    ? 'border-line text-slate-300 opacity-40 cursor-not-allowed'
+                    : 'border-slate-300 bg-white text-ink hover:bg-slate-50 hover:border-cobalt shadow-xs'
+                }`}
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+
+              {/* Indicator Dots */}
+              <div className="flex items-center gap-2">
+                {plans.map((_, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setActivePlanIndex(idx)}
+                    aria-label={`Go to slide ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      activePlanIndex === idx ? 'w-6 bg-cobalt' : 'w-2 bg-slate-300 hover:bg-slate-400'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setActivePlanIndex((prev) => Math.min(plans.length - 1, prev + 1))}
+                disabled={activePlanIndex === plans.length - 1}
+                aria-label="Next Plan"
+                className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all cursor-pointer ${
+                  activePlanIndex === plans.length - 1
+                    ? 'border-line text-slate-300 opacity-40 cursor-not-allowed'
+                    : 'border-slate-300 bg-white text-ink hover:bg-slate-50 hover:border-cobalt shadow-xs'
+                }`}
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
             </div>
           </div>
         </div>
@@ -1148,6 +1156,16 @@ export default function HomePage() {
               className="hover:text-cobalt transition-colors font-semibold text-emerald-600"
             >
               WhatsApp
+            </a>
+            <a
+              href="/downloads/pacesites-brand-logo-pack.zip"
+              download
+              className="hover:text-cobalt transition-colors text-slate-500 hover:text-ink inline-flex items-center gap-1"
+            >
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Brand Assets (ZIP)</span>
             </a>
           </div>
         </div>

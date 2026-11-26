@@ -148,21 +148,22 @@
   --expo-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Strictly apply IBM Plex Mono + tabular-nums to numbers, prices, and metrics */
-.font-num {
-  font-family: 'IBM Plex Mono', monospace;
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
+/* Pricing Carousel Stage Dimensions & Gap */
+.pricing-carousel-stage {
+  --card-w: min(340px, calc(100vw - 48px));
+  --card-gap: 16px;
 }
-.font-num-semi {
-  font-family: 'IBM Plex Mono', monospace;
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
+@media (min-width: 640px) {
+  .pricing-carousel-stage {
+    --card-w: 380px;
+    --card-gap: 24px;
+  }
 }
-.font-num-bold {
-  font-family: 'IBM Plex Mono', monospace;
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
+@media (min-width: 1024px) {
+  .pricing-carousel-stage {
+    --card-w: 400px;
+    --card-gap: 28px;
+  }
 }
 
 /* Spring-Animated Switcher Gliders */
