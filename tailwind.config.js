@@ -23,8 +23,8 @@ export default {
       fontFamily: {
         heading: ['Outfit', 'sans-serif'],
         sans: ['"DM Sans"', 'sans-serif'],
-        mono: ['Outfit', 'sans-serif'],
-        num: ['Outfit', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'monospace'],
+        num: ['"IBM Plex Mono"', 'monospace'],
       },
       maxWidth: {
         container: '1200px',

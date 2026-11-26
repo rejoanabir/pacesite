@@ -125,7 +125,17 @@ export default function HomePage() {
   const [customCategory, setCustomCategory] = useState('');
   const [heroInput, setHeroInput] = useState('');
   const [activePlanIndex, setActivePlanIndex] = useState(0);
+  const [viewMode, setViewMode] = useState('slide'); // 'slide' or 'grid'
   const [isScrolled, setIsScrolled] = useState(false);
+
+  // Radial spotlight glare tracker on pricing cards
+  const handleCardMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    e.currentTarget.style.setProperty('--glare-x', `${x}px`);
+    e.currentTarget.style.setProperty('--glare-y', `${y}px`);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -781,170 +791,270 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. PRICING PACKAGES (GENEROUS TOP PADDING, MULTI-CURRENCY, TOUCH SLIDING & SEGMENTED TABS) */}
-      <section id="pricing" className="pt-20 sm:pt-28 pb-16 sm:pb-24 border-t border-line bg-white scroll-mt-28 sm:scroll-mt-36">
+      {/* 7. PRICING PACKAGES (PROTOTYPE UPGRADE: SPRING CONTROLS, COVERFLOW/GRID, 60FPS BEAM & MONO PRICES) */}
+      <section id="pricing" className="pt-20 sm:pt-28 pb-16 sm:pb-24 border-t border-line bg-white scroll-mt-28 sm:scroll-mt-36 overflow-x-clip">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-            <span className="px-3.5 py-1.5 rounded-full bg-blue-50 text-cobalt text-xs font-heading font-bold uppercase tracking-wider border border-blue-100 shadow-2xs inline-flex items-center gap-1.5 mb-3">
-              <IconSparkles className="w-3.5 h-3.5 text-cobalt" />
-              <span>Transparent Pricing</span>
-            </span>
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl text-ink mt-2">
-              One-Time Packages • Zero Hidden Fees
+          {/* Centered Section Header */}
+          <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-12">
+            {/* Eyebrow Badge */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-line text-[11px] sm:text-xs font-num-semi tracking-wide text-ink mb-4 shadow-2xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-cobalt"></span>
+              <span>TRANSPARENT ONE-TIME PRICING • <span className="font-num-bold text-cobalt">{zeroHostingDisplay}</span> HOSTING</span>
+            </div>
+
+            <h2 className="font-heading font-extrabold text-[30px] sm:text-4xl lg:text-[44px] leading-[1.12] text-ink">
+              Simple Pricing. Built for Speed.
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-slateBody">
-              Choose your package with transparent one-time pricing and lifetime {zeroHostingDisplay} hosting.
+
+            <p className="mt-3 text-sm sm:text-base text-slateBody max-w-xl mx-auto leading-relaxed">
+              One-time investment with sub-second edge performance and zero recurring server bills.
             </p>
 
-            {/* Currency Selector Pill */}
-            <div className="mt-6 flex justify-center items-center gap-3">
-              <span className="text-xs font-medium text-slate-500">Currency:</span>
-              <div className="inline-flex p-1 rounded-xl bg-slate-200/80 shadow-inner">
+            {/* INTERACTIVE CONTROL BAR: CURRENCY SWITCHER + SLIDE/GRID TOGGLE */}
+            <div className="mt-6 sm:mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+              {/* Spring-Animated Currency Switcher ('৳ BDT' vs '$ USD') */}
+              <div
+                role="group"
+                aria-label="Currency Selector"
+                className="relative inline-grid grid-cols-2 items-center p-1 rounded-full bg-surface border border-line shadow-2xs select-none min-w-[170px]"
+              >
+                <div
+                  className="spring-thumb absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-ink shadow-sm pointer-events-none"
+                  style={{
+                    transform: currency === 'USD' ? 'translateX(100%)' : 'translateX(0%)',
+                  }}
+                />
                 <button
+                  type="button"
                   onClick={() => setCurrency('BDT')}
-                  className={`py-1.5 px-3.5 rounded-lg text-xs font-heading font-bold transition-all cursor-pointer ${
-                    currency === 'BDT' ? 'bg-white text-cobalt shadow-xs' : 'text-slate-600 hover:text-ink'
+                  className={`relative z-10 min-h-[38px] px-3.5 sm:px-4 rounded-full font-num-bold text-xs transition-colors cursor-pointer ${
+                    currency === 'BDT' ? 'text-white' : 'text-slateBody hover:text-ink'
                   }`}
                 >
                   ৳ BDT
                 </button>
                 <button
+                  type="button"
                   onClick={() => setCurrency('USD')}
-                  className={`py-1.5 px-3.5 rounded-lg text-xs font-heading font-bold transition-all cursor-pointer ${
-                    currency === 'USD' ? 'bg-white text-cobalt shadow-xs' : 'text-slate-600 hover:text-ink'
+                  className={`relative z-10 min-h-[38px] px-3.5 sm:px-4 rounded-full font-num-bold text-xs transition-colors cursor-pointer ${
+                    currency === 'USD' ? 'text-white' : 'text-slateBody hover:text-ink'
                   }`}
                 >
                   $ USD
                 </button>
               </div>
+
+              {/* Spring-Animated Layout Mode Toggle ('Slide View' vs 'Grid View') */}
+              <div
+                role="group"
+                aria-label="Layout Mode Selector"
+                className="relative inline-grid grid-cols-2 items-center p-1 rounded-full bg-surface border border-line shadow-2xs select-none min-w-[210px]"
+              >
+                <div
+                  className="spring-thumb absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-cobalt shadow-sm pointer-events-none"
+                  style={{
+                    transform: viewMode === 'grid' ? 'translateX(100%)' : 'translateX(0%)',
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={() => setViewMode('slide')}
+                  className={`relative z-10 min-h-[38px] px-3 sm:px-4 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                    viewMode === 'slide' ? 'text-white' : 'text-slateBody hover:text-ink'
+                  }`}
+                >
+                  <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="6" y="4" width="12" height="16" rx="2" />
+                    <path strokeLinecap="round" d="M2 7v10M22 7v10" />
+                  </svg>
+                  <span>Slide View</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('grid')}
+                  className={`relative z-10 min-h-[38px] px-3 sm:px-4 rounded-full text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                    viewMode === 'grid' ? 'text-white' : 'text-slateBody hover:text-ink'
+                  }`}
+                >
+                  <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="4" width="4.5" height="16" rx="1.2" />
+                    <rect x="9.75" y="4" width="4.5" height="16" rx="1.2" />
+                    <rect x="16.5" y="4" width="4.5" height="16" rx="1.2" />
+                  </svg>
+                  <span>Grid View</span>
+                </button>
+              </div>
             </div>
 
-            {/* Clean Mobile Plan Segment Tabs (Swipe or Tap to Slide) */}
-            <div className="lg:hidden mt-6 flex justify-center px-2">
-              <div className="inline-flex p-1.5 rounded-2xl bg-slate-200/90 max-w-sm w-full shadow-inner">
+            {/* SYNCED TIER SELECTOR TABS (GLIDING PILL IN SYNC WITH ACTIVE CARD) */}
+            <div className={`mt-5 flex justify-center ${viewMode === 'grid' ? 'lg:hidden' : ''}`}>
+              <div
+                role="tablist"
+                aria-label="Select Pricing Tier"
+                className="relative inline-grid grid-cols-3 items-center w-full max-w-[430px] p-1 rounded-2xl bg-surface border border-line shadow-2xs select-none"
+              >
+                <div
+                  className="spring-thumb absolute top-1 bottom-1 left-1 w-[calc(33.333%-2.67px)] rounded-xl bg-white border border-line shadow-sm pointer-events-none"
+                  style={{
+                    transform: `translateX(${activePlanIndex * 100}%)`,
+                  }}
+                />
                 {plans.map((p, idx) => (
                   <button
                     key={p.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activePlanIndex === idx}
                     onClick={() => setActivePlanIndex(idx)}
-                    className={`flex-1 py-2.5 px-2 rounded-xl text-xs font-heading font-bold transition-all duration-300 cursor-pointer ${
-                      activePlanIndex === idx
-                        ? 'bg-white text-cobalt shadow-sm ring-1 ring-slate-200'
-                        : 'text-slate-600 hover:text-ink'
+                    className={`relative z-10 min-h-[40px] px-1.5 sm:px-2.5 rounded-xl font-num-bold text-[11px] sm:text-xs transition-colors cursor-pointer truncate ${
+                      activePlanIndex === idx ? 'text-cobalt' : 'text-slateBody hover:text-ink'
                     }`}
                   >
-                    {p.name.split(' ')[0]} <span className="text-slate-400 font-normal">({p.prices[currency].display})</span>
+                    {p.name.split(' ')[0]} <span className="font-normal text-[10px] sm:text-[11px] opacity-75">({p.prices[currency].display})</span>
                   </button>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* PRICING CARDS CONTAINER (WITH TOUCH SWIPE & KINETIC SLIDING) */}
-          <div className="max-w-6xl mx-auto overflow-hidden">
+          {/* PRICING CARDS CONTAINER (SLIDE CAROUSEL OR RESPONSIVE 3-COLUMN GRID) */}
+          <div className={`max-w-6xl mx-auto ${viewMode === 'slide' ? 'overflow-hidden' : ''}`}>
             <div
-              onTouchStart={handleTouchStart}
-              onTouchEnd={handleTouchEnd}
-              onMouseDown={handleMouseDown}
-              onMouseUp={handleMouseUp}
+              onTouchStart={viewMode === 'slide' ? handleTouchStart : undefined}
+              onTouchEnd={viewMode === 'slide' ? handleTouchEnd : undefined}
+              onMouseDown={viewMode === 'slide' ? handleMouseDown : undefined}
+              onMouseUp={viewMode === 'slide' ? handleMouseUp : undefined}
               onMouseLeave={() => { isDragging.current = false; }}
-              className="pricing-carousel-track flex lg:grid lg:grid-cols-3 gap-0 lg:gap-8 transition-transform duration-500 ease-out select-none cursor-grab active:cursor-grabbing"
-              style={{
-                transform: `translateX(-${activePlanIndex * 100}%)`,
-              }}
+              className={`transition-all duration-500 ease-out select-none ${
+                viewMode === 'slide'
+                  ? 'flex cursor-grab active:cursor-grabbing'
+                  : 'grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8'
+              }`}
+              style={
+                viewMode === 'slide'
+                  ? { transform: `translateX(-${activePlanIndex * 100}%)` }
+                  : { transform: 'none' }
+              }
             >
               {plans.map((plan, idx) => {
                 const planPriceData = plan.prices[currency];
                 const isSelected = activePlanIndex === idx;
+
+                const cardInner = (
+                  <div className="h-full p-7 sm:p-8 flex flex-col justify-between relative z-10">
+                    {/* Top Badge for Featured Tier */}
+                    {plan.highlight && (
+                      <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20">
+                        <span className="font-heading text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-cobalt text-white shadow-xs flex items-center gap-1.5 whitespace-nowrap">
+                          <IconStar className="w-3 h-3 text-amber-300 fill-current" />
+                          <span>{plan.badge}</span>
+                        </span>
+                      </div>
+                    )}
+
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-heading font-bold text-xl text-ink">{plan.name}</h3>
+                        {!plan.highlight && (
+                          <span className="font-heading text-[11px] font-bold uppercase tracking-wider text-slateMuted">
+                            {plan.badge}
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-2 text-xs text-slateBody leading-relaxed">{plan.tagline}</p>
+
+                      {/* Motion Graphics Deliverable Highlight */}
+                      <div className="mt-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200/80 text-[11px] text-emerald-800 font-semibold shadow-2xs">
+                        <IconSparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>{plan.motionHighlight}</span>
+                      </div>
+
+                      {/* Transparent Pricing Block with IBM Plex Mono font-num-bold */}
+                      <div className="mt-5 mb-6 pb-6 border-b border-line">
+                        <div className="flex items-baseline gap-1.5">
+                          <span className="font-num-bold text-4xl sm:text-[42px] text-ink tracking-tight">{planPriceData.display}</span>
+                          <span className="text-xs text-slateMuted font-medium">{plan.period}</span>
+                        </div>
+                        <p className="text-[11px] text-cobalt mt-1.5 font-semibold flex items-center gap-1">
+                          <IconLightning className="w-3.5 h-3.5 text-cobalt shrink-0" />
+                          <span className="font-num-semi">{plan.delivery}</span>
+                        </p>
+                        <div className="mt-3 space-y-1.5 text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                          <p className="flex items-center gap-1.5">
+                            <IconGlobe className="w-3.5 h-3.5 text-cobalt shrink-0" />
+                            <span>{planPriceData.domainNote}</span>
+                          </p>
+                          <p className="flex items-center gap-1.5">
+                            <IconLightning className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                            <span>{planPriceData.hostingNote}</span>
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Feature Checklist */}
+                      <ul className="space-y-3 text-xs sm:text-sm text-slateBody mb-8">
+                        {plan.features.map((feat, fIdx) => (
+                          <li key={fIdx} className="flex items-start gap-2.5">
+                            <span className="w-4 h-4 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                              <IconCheck className="w-3 h-3 text-emerald-600 stroke-[2.8]" />
+                            </span>
+                            <span className={`leading-snug ${fIdx === 1 ? 'font-semibold text-ink' : ''}`}>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => handleOpenModal(`${plan.name} (${planPriceData.display})`)}
+                      className={`btn-shimmer w-full py-3.5 px-4 rounded-xl font-heading font-bold text-xs sm:text-sm transition-all cursor-pointer active:scale-[0.98] flex items-center justify-center gap-1.5 ${
+                        plan.highlight
+                          ? 'bg-cobalt hover:bg-blue-700 text-white shadow-md'
+                          : plan.id === 'starter'
+                          ? 'bg-amberCta hover:bg-amberHover text-ink shadow-xs'
+                          : 'bg-surface hover:bg-slate-100 border border-slate-300 text-ink'
+                      }`}
+                    >
+                      <span>{planPriceData.btnText}</span>
+                      <IconArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                );
+
                 return (
                   <div
                     key={plan.id}
-                    className="w-full shrink-0 px-2 sm:px-4 lg:w-auto lg:px-0 lg:shrink transition-all duration-300"
+                    className={`${viewMode === 'slide' ? 'w-full shrink-0 px-2 sm:px-4' : 'w-full'} transition-all duration-300`}
+                    onClick={() => {
+                      if (viewMode === 'slide' && activePlanIndex !== idx) {
+                        setActivePlanIndex(idx);
+                      }
+                    }}
                   >
-                    <div
-                      className={`h-full rounded-3xl bg-white p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 relative ${
-                        plan.highlight
-                          ? 'border-2 border-cobalt shadow-card-cobalt lg:-translate-y-2'
-                          : 'border border-slate-200 shadow-card-soft hover:border-slate-300 hover:shadow-md'
-                      } ${
-                        isSelected ? 'ring-2 ring-cobalt/30 scale-[1.01] lg:scale-100' : 'opacity-85 lg:opacity-100'
-                      }`}
-                    >
-                      {/* Top Badge */}
-                      {plan.highlight && (
-                        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                          <span className="font-heading text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-cobalt text-white shadow-xs flex items-center gap-1">
-                            <IconStar className="w-3 h-3 text-amber-300" />
-                            <span>{plan.badge}</span>
-                          </span>
-                        </div>
-                      )}
-
-                      <div>
-                        <div className="flex items-center justify-between">
-                          <h3 className="font-heading font-bold text-xl text-ink">{plan.name}</h3>
-                          {!plan.highlight && (
-                            <span className="font-heading text-[11px] font-bold uppercase tracking-wider text-slateMuted">
-                              {plan.badge}
-                            </span>
-                          )}
-                        </div>
-                        <p className="mt-2 text-xs text-slateBody">{plan.tagline}</p>
-
-                        {/* Motion Graphics Deliverable Highlight */}
-                        <div className="mt-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200/80 text-[11px] text-emerald-800 font-semibold shadow-2xs">
-                          <IconSparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                          <span>{plan.motionHighlight}</span>
-                        </div>
-
-                        {/* Transparent Pricing Block */}
-                        <div className="mt-5 mb-6 pb-6 border-b border-line">
-                          <div className="flex items-baseline gap-1.5">
-                            <span className="font-heading font-extrabold text-4xl text-ink tracking-tight">{planPriceData.display}</span>
-                            <span className="text-xs text-slateMuted font-medium">{plan.period}</span>
-                          </div>
-                          <p className="text-[11px] text-cobalt mt-1.5 font-semibold flex items-center gap-1">
-                            <IconLightning className="w-3.5 h-3.5 text-cobalt" />
-                            <span>{plan.delivery}</span>
-                          </p>
-                          <div className="mt-3 space-y-1.5 text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                            <p className="flex items-center gap-1.5">
-                              <IconGlobe className="w-3.5 h-3.5 text-cobalt shrink-0" />
-                              <span>{planPriceData.domainNote}</span>
-                            </p>
-                            <p className="flex items-center gap-1.5">
-                              <IconLightning className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                              <span>{planPriceData.hostingNote}</span>
-                            </p>
-                          </div>
-                        </div>
-
-                        {/* Feature Checklist */}
-                        <ul className="space-y-3 text-xs sm:text-sm text-slateBody mb-8">
-                          {plan.features.map((feat, fIdx) => (
-                            <li key={fIdx} className="flex items-start gap-2.5">
-                              <span className="w-4 h-4 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
-                                <IconCheck className="w-3 h-3 text-emerald-600" />
-                              </span>
-                              <span className={`leading-snug ${fIdx === 1 ? 'font-semibold text-ink' : ''}`}>{feat}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <button
-                        onClick={() => handleOpenModal(`${plan.name} (${planPriceData.display})`)}
-                        className={`w-full py-3.5 px-4 rounded-xl font-semibold text-xs sm:text-sm transition-all cursor-pointer active:scale-[0.98] flex items-center justify-center gap-1.5 ${
-                          plan.highlight
-                            ? 'bg-cobalt hover:bg-blue-700 text-white shadow-sm'
-                            : plan.id === 'starter'
-                            ? 'bg-amberCta hover:bg-amberHover text-ink shadow-xs'
-                            : 'bg-surface hover:bg-slate-100 border border-slate-300 text-ink'
+                    {plan.highlight ? (
+                      <div
+                        onMouseMove={handleCardMouseMove}
+                        className={`card-featured-beam-shell pricing-card-shell h-full shadow-2xl transition-all duration-300 relative ${
+                          isSelected ? 'scale-[1.01] lg:scale-100 ring-2 ring-cobalt/30' : 'opacity-90 lg:opacity-100'
                         }`}
                       >
-                        <span>{planPriceData.btnText}</span>
-                        <IconArrowRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
+                        <div className="beam-spinner" />
+                        <div className="card-featured-inner relative">
+                          <div className="glare-overlay" />
+                          {cardInner}
+                        </div>
+                      </div>
+                    ) : (
+                      <div
+                        onMouseMove={handleCardMouseMove}
+                        className={`pricing-card-shell h-full rounded-3xl bg-white border border-line p-0 shadow-card-soft hover:border-cobalt/40 hover:shadow-lg transition-all duration-300 relative overflow-hidden ${
+                          isSelected ? 'ring-2 ring-cobalt/30 scale-[1.01] lg:scale-100' : 'opacity-90 lg:opacity-100'
+                        }`}
+                      >
+                        <div className="glare-overlay" />
+                        {cardInner}
+                      </div>
+                    )}
                   </div>
                 );
               })}
