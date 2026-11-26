@@ -117,12 +117,7 @@ function IconServer({ className = 'w-4 h-4' }) {
 export default function HomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
-  const [modalOpen, setModalOpen] = useState(false);
   const [currency, setCurrency] = useState('BDT'); // 'BDT' or 'USD'
-  const [selectedPlan, setSelectedPlan] = useState('Starter Launchpad');
-  const [bizName, setBizName] = useState('');
-  const [serviceType, setServiceType] = useState('Local Service / Trades');
-  const [customCategory, setCustomCategory] = useState('');
   const [activePlanIndex, setActivePlanIndex] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -325,20 +320,6 @@ export default function HomePage() {
     },
   ];
 
-  const handleOpenModal = (planName, initialBiz = '') => {
-    setSelectedPlan(planName);
-    if (initialBiz) {
-      setBizName(initialBiz);
-    }
-    setModalOpen(true);
-  };
-
-  const generateWhatsAppLink = () => {
-    const finalCategory = serviceType === 'Others' ? (customCategory.trim() || 'Custom Business') : serviceType;
-    const text = `Hi Pace Sites! I am interested in the ${selectedPlan} for my business "${bizName.trim() || 'My Business'}" (${finalCategory}). Please share details!`;
-    return `https://wa.me/${WHATSAPP_RAW}?text=${encodeURIComponent(text)}`;
-  };
-
   return (
     <div className="min-h-screen bg-[#FAFAFA] text-ink selection:bg-cobalt/10 selection:text-cobalt relative">
       {/* 1. SEAMLESS FLOATING MORPHING HEADER (SITELIFT MOTION DYNAMICS) */}
@@ -369,7 +350,6 @@ export default function HomePage() {
 
           {/* Desktop Navigation */}
           <nav className={`hidden ${isScrolled ? 'md:flex items-center gap-5 lg:gap-6 text-xs' : 'md:flex items-center gap-7 text-sm'} font-medium text-slateBody transition-all`}>
-            <a href="#advantage" className="hover:text-cobalt transition-colors">The Advantage</a>
             <a href="#how-it-works" className="hover:text-cobalt transition-colors">How It Works</a>
             <a href="#pricing" className="hover:text-cobalt transition-colors flex items-center gap-1.5">
               <span>Packages</span>
@@ -377,6 +357,7 @@ export default function HomePage() {
                 Starts {starterPriceDisplay}
               </span>
             </a>
+            <a href="#advantage" className="hover:text-cobalt transition-colors">The Advantage</a>
             <a href="#faq" className="hover:text-cobalt transition-colors">FAQ</a>
           </nav>
 
@@ -418,12 +399,12 @@ export default function HomePage() {
                 : 'md:hidden border-b border-line bg-white/98 px-5 py-4 space-y-3 shadow-lg'
             }`}
           >
-            <a href="#advantage" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slateBody hover:text-cobalt">The Advantage</a>
             <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slateBody hover:text-cobalt">How It Works</a>
             <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slateBody hover:text-cobalt flex items-center justify-between">
               <span>Packages</span>
               <span className="font-heading text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-cobalt">Starts {starterPriceDisplay}</span>
             </a>
+            <a href="#advantage" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slateBody hover:text-cobalt">The Advantage</a>
             <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slateBody hover:text-cobalt">FAQ</a>
             <div className="pt-2 border-t border-slate-100">
               <a
@@ -483,93 +464,38 @@ export default function HomePage() {
               <span>Chat on WhatsApp</span>
             </a>
           </div>
-        </div>
-      </section>
 
-      {/* 4. THE ADVANTAGE COMPARISON MATRIX (SITELIFT-INSPIRED MATRIX) */}
-      <section id="advantage" className="py-16 sm:py-24 border-t border-line bg-white scroll-mt-20">
-        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="px-3.5 py-1 rounded-full bg-blue-50 text-cobalt text-xs font-heading font-bold uppercase tracking-wider border border-blue-100 shadow-2xs">
-              The Pace Sites Advantage
-            </span>
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl text-ink mt-3">
-              Stop Buying Slow Websites. Start Buying Results.
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-slateBody">
-              See how our specialized high-speed studio stacks up against outdated options.
+          {/* Industry Relevance Micro-Showcase */}
+          <div className="mt-12 pt-8 border-t border-slate-200/60 max-w-4xl mx-auto">
+            <p className="text-[11px] font-heading font-semibold uppercase tracking-wider text-slate-400 mb-3.5">
+              Engineered For High-Converting Local Businesses
             </p>
-          </div>
-
-          <div className="max-w-4xl mx-auto overflow-x-auto">
-            <div className="min-w-[600px] rounded-3xl border border-slate-200 bg-white shadow-card-soft overflow-hidden">
-              <table className="w-full text-left text-xs sm:text-sm">
-                <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50/80">
-                    <th className="py-4 px-6 font-heading font-bold text-ink">Capabilities</th>
-                    <th className="py-4 px-4 font-heading font-semibold text-slate-500">Traditional Agency</th>
-                    <th className="py-4 px-4 font-heading font-semibold text-slate-500">DIY / WordPress</th>
-                    <th className="py-4 px-6 font-heading font-bold text-cobalt bg-blue-50/50">Pace Sites Engine</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  <tr>
-                    <td className="py-4 px-6 font-medium text-ink">Sub-Second Load Time</td>
-                    <td className="py-4 px-4 text-slate-400">4–6s Lag</td>
-                    <td className="py-4 px-4 text-slate-400">3–5s Lag</td>
-                    <td className="py-4 px-6 font-bold text-emerald-600 bg-blue-50/20 flex items-center gap-1.5">
-                      <IconCheck className="w-4 h-4 text-emerald-600" />
-                      <span>&lt;0.8s Global Edge</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="py-4 px-6 font-medium text-ink">Delivery Turnaround</td>
-                    <td className="py-4 px-4 text-slate-400">3–4 Weeks</td>
-                    <td className="py-4 px-4 text-slate-400">Weeks of trial</td>
-                    <td className="py-4 px-6 font-bold text-emerald-600 bg-blue-50/20 flex items-center gap-1.5">
-                      <IconCheck className="w-4 h-4 text-emerald-600" />
-                      <span>48–72 Hours</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="py-4 px-6 font-medium text-ink">Mandatory Annual Hosting</td>
-                    <td className="py-4 px-4 text-slate-400">$100–$250/yr</td>
-                    <td className="py-4 px-4 text-slate-400">$60–$150/yr</td>
-                    <td className="py-4 px-6 font-bold text-emerald-600 bg-blue-50/20 flex items-center gap-1.5">
-                      <IconCheck className="w-4 h-4 text-emerald-600" />
-                      <span>{zeroHostingDisplay} Forever</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="py-4 px-6 font-medium text-ink">1-Tap WhatsApp Lead Funnel</td>
-                    <td className="py-4 px-4 text-slate-400">Rare / Clunky</td>
-                    <td className="py-4 px-4 text-slate-400">Extra Plugin</td>
-                    <td className="py-4 px-6 font-bold text-emerald-600 bg-blue-50/20 flex items-center gap-1.5">
-                      <IconCheck className="w-4 h-4 text-emerald-600" />
-                      <span>Built-in Native</span>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="py-4 px-6 font-medium text-ink">60fps Motion Graphics</td>
-                    <td className="py-4 px-4 text-slate-400">Expensive Add-on</td>
-                    <td className="py-4 px-4 text-slate-400">Slows down site</td>
-                    <td className="py-4 px-6 font-bold text-emerald-600 bg-blue-50/20 flex items-center gap-1.5">
-                      <IconCheck className="w-4 h-4 text-emerald-600" />
-                      <span>Included in All Plans</span>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+              {[
+                'Medical Clinics & Doctors',
+                'E-Commerce & Retail',
+                'Local Trades & Services',
+                'Cafes & Restaurants',
+                'Real Estate & Builders',
+                'Consultants & Agencies',
+              ].map((ind, i) => (
+                <span
+                  key={i}
+                  className="px-3 py-1.5 rounded-full bg-white border border-slate-200/90 text-xs font-medium text-slate-700 shadow-2xs hover:border-cobalt/40 hover:text-cobalt transition-colors"
+                >
+                  {ind}
+                </span>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 6. HOW IT WORKS (SIMPLE 3-STEP PROCESS) */}
+      {/* 3. HOW IT WORKS (SIMPLE 3-STEP PROCESS) */}
       <section id="how-it-works" className="py-16 sm:py-24 border-t border-line bg-surface/30 scroll-mt-20">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="px-3.5 py-1 rounded-full bg-slate-200/80 text-slate-800 text-xs font-heading font-bold uppercase tracking-wider">
+            <span className="px-3.5 py-1 rounded-full bg-blue-50 text-cobalt text-xs font-heading font-bold uppercase tracking-wider border border-blue-100 shadow-2xs">
               Simple 3-Step Journey
             </span>
             <h2 className="font-heading font-bold text-3xl sm:text-4xl text-ink mt-3">
@@ -589,7 +515,7 @@ export default function HomePage() {
               </div>
               <h3 className="font-heading font-bold text-lg text-ink">WhatsApp Brief</h3>
               <p className="mt-2 text-xs sm:text-sm text-slateBody leading-relaxed">
-                Send us your business name, services, logo, and requirements via WhatsApp. Zero tech skills or complicated forms required.
+                Send us your business name, services, logo, and photos via WhatsApp. Zero tech skills or complicated forms required.
               </p>
             </div>
 
@@ -601,7 +527,7 @@ export default function HomePage() {
               </div>
               <h3 className="font-heading font-bold text-lg text-ink">Private Live Preview</h3>
               <p className="mt-2 text-xs sm:text-sm text-slateBody leading-relaxed">
-                Our engineers code your custom website and send a live preview link to your phone. Review the sub-second speed firsthand.
+                Our engineers code your custom website and send a live preview link to your phone. Experience the sub-second speed firsthand.
               </p>
             </div>
 
@@ -620,7 +546,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. PRICING PACKAGES (SLIDING COVERFLOW CAROUSEL, SPRING CONTROLS, 60FPS ORBITING BEAM & UNIFIED BRAND FONTS) */}
+      {/* 4. PRICING PACKAGES (SLIDING COVERFLOW CAROUSEL, DIRECT 1-TAP WHATSAPP & UNIFIED BRAND FONTS) */}
       <section id="pricing" className="pt-20 sm:pt-28 pb-16 sm:pb-24 border-t border-line bg-white scroll-mt-28 sm:scroll-mt-36 overflow-x-clip">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Centered Section Header */}
@@ -705,7 +631,7 @@ export default function HomePage() {
           </div>
 
           {/* PRICING CARDS SLIDING STAGE (COVERFLOW SLIDER WITH FULL BORDER BREATHING ROOM) */}
-          <div className="relative max-w-6xl mx-auto overflow-hidden py-8 sm:py-12 -my-6 px-4 pricing-carousel-stage">
+          <div className="relative max-w-6xl mx-auto overflow-hidden py-8 sm:py-12 -my-6 px-4 pricing-carousel-stage touch-pan-y">
             <div
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
@@ -775,9 +701,13 @@ export default function HomePage() {
                       </ul>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handleOpenModal(`${plan.name} (${planPriceData.display})`)}
+                    {/* Direct 1-Tap Frictionless WhatsApp CTA Button */}
+                    <a
+                      href={`https://wa.me/${WHATSAPP_RAW}?text=${encodeURIComponent(
+                        `Hi Pace Sites! I am ready to get started with the ${plan.name} (${planPriceData.display}). Please share next steps!`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className={`btn-shimmer w-full py-3.5 px-4 rounded-xl font-heading font-bold text-xs sm:text-sm transition-all cursor-pointer active:scale-[0.98] flex items-center justify-center gap-1.5 ${
                         plan.highlight
                           ? 'bg-cobalt hover:bg-blue-700 text-white shadow-md'
@@ -788,7 +718,7 @@ export default function HomePage() {
                     >
                       <span>{planPriceData.btnText}</span>
                       <IconArrowRight className="w-3.5 h-3.5" />
-                    </button>
+                    </a>
                   </div>
                 );
 
@@ -898,6 +828,111 @@ export default function HomePage() {
               </button>
             </div>
           </div>
+
+          {/* Trust Guarantees */}
+          <div className="mt-8 pt-8 border-t border-line max-w-4xl mx-auto flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs text-slate-600 font-medium">
+            <div className="flex items-center gap-1.5">
+              <IconCheck className="w-4 h-4 text-emerald-600" />
+              <span>48-Hour Live Delivery Guarantee</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <IconCheck className="w-4 h-4 text-emerald-600" />
+              <span>{zeroHostingDisplay} Mandatory Lifetime Hosting</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <IconCheck className="w-4 h-4 text-emerald-600" />
+              <span>100% Mobile & 4G/5G Optimized</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <IconCheck className="w-4 h-4 text-emerald-600" />
+              <span>Full Code & Domain Ownership</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. THE ADVANTAGE COMPARISON MATRIX (SITELIFT-INSPIRED MATRIX) */}
+      <section id="advantage" className="py-16 sm:py-24 border-t border-line bg-surface/30 scroll-mt-20">
+        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+            <span className="px-3.5 py-1 rounded-full bg-blue-50 text-cobalt text-xs font-heading font-bold uppercase tracking-wider border border-blue-100 shadow-2xs">
+              The Pace Sites Advantage
+            </span>
+            <h2 className="font-heading font-bold text-3xl sm:text-4xl text-ink mt-3">
+              Stop Buying Slow Websites. Start Buying Results.
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-slateBody">
+              See why ambitious businesses choose Pace Sites over traditional agencies and bloated WordPress setups.
+            </p>
+          </div>
+
+          {/* Mobile Swipe Hint */}
+          <div className="sm:hidden text-center mb-2.5 text-[11px] font-medium text-slate-400 flex items-center justify-center gap-1">
+            <span>Swipe table horizontally to compare</span>
+            <IconArrowRight className="w-3 h-3 text-slate-400" />
+          </div>
+
+          <div className="max-w-4xl mx-auto overflow-x-auto touch-pan-x">
+            <div className="min-w-[620px] rounded-3xl border border-slate-200 bg-white shadow-card-soft overflow-hidden">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b border-slate-200 bg-slate-50/80">
+                    <th className="py-4 px-6 font-heading font-bold text-ink">Capabilities</th>
+                    <th className="py-4 px-4 font-heading font-semibold text-slate-500">Traditional Agency</th>
+                    <th className="py-4 px-4 font-heading font-semibold text-slate-500">DIY / WordPress</th>
+                    <th className="py-4 px-6 font-heading font-bold text-cobalt bg-blue-50/60">Pace Sites Engine</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  <tr>
+                    <td className="py-4 px-6 font-medium text-ink">Sub-Second Load Time</td>
+                    <td className="py-4 px-4 text-slate-400">4–6s Lag</td>
+                    <td className="py-4 px-4 text-slate-400">3–5s Lag</td>
+                    <td className="py-4 px-6 font-bold text-emerald-600 bg-blue-50/30 flex items-center gap-1.5">
+                      <IconCheck className="w-4 h-4 text-emerald-600" />
+                      <span>&lt;0.8s Global Edge</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-6 font-medium text-ink">Delivery Turnaround</td>
+                    <td className="py-4 px-4 text-slate-400">3–4 Weeks</td>
+                    <td className="py-4 px-4 text-slate-400">Weeks of trial</td>
+                    <td className="py-4 px-6 font-bold text-emerald-600 bg-blue-50/30 flex items-center gap-1.5">
+                      <IconCheck className="w-4 h-4 text-emerald-600" />
+                      <span>48–72 Hours</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-6 font-medium text-ink">Mandatory Annual Hosting</td>
+                    <td className="py-4 px-4 text-slate-400">$100–$250/yr</td>
+                    <td className="py-4 px-4 text-slate-400">$60–$150/yr</td>
+                    <td className="py-4 px-6 font-bold text-emerald-600 bg-blue-50/30 flex items-center gap-1.5">
+                      <IconCheck className="w-4 h-4 text-emerald-600" />
+                      <span>{zeroHostingDisplay} Forever</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-6 font-medium text-ink">1-Tap WhatsApp Lead Funnel</td>
+                    <td className="py-4 px-4 text-slate-400">Rare / Clunky</td>
+                    <td className="py-4 px-4 text-slate-400">Extra Plugin</td>
+                    <td className="py-4 px-6 font-bold text-emerald-600 bg-blue-50/30 flex items-center gap-1.5">
+                      <IconCheck className="w-4 h-4 text-emerald-600" />
+                      <span>Built-in Native</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="py-4 px-6 font-medium text-ink">60fps Motion Graphics</td>
+                    <td className="py-4 px-4 text-slate-400">Expensive Add-on</td>
+                    <td className="py-4 px-4 text-slate-400">Slows down site</td>
+                    <td className="py-4 px-6 font-bold text-emerald-600 bg-blue-50/30 flex items-center gap-1.5">
+                      <IconCheck className="w-4 h-4 text-emerald-600" />
+                      <span>Included in All Plans</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1000,84 +1035,6 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
-
-      {/* 11. WHATSAPP INQUIRY MODAL WITH DYNAMIC WRITING BLOCK FOR OTHERS */}
-      {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-fadeIn">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-line">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="font-heading font-bold text-lg text-ink">Start Your Website</h3>
-              <button
-                onClick={() => setModalOpen(false)}
-                className="w-7 h-7 rounded-lg text-slateMuted hover:text-ink hover:bg-slate-100 flex items-center justify-center cursor-pointer transition-colors"
-                aria-label="Close modal"
-              >
-                <IconCross className="w-4 h-4" />
-              </button>
-            </div>
-
-            <p className="text-xs text-slateBody mb-4">
-              Selected Package: <strong className="text-cobalt">{selectedPlan}</strong>
-            </p>
-
-            <div className="space-y-3.5 text-left text-xs">
-              <div>
-                <label className="block font-medium text-ink mb-1">Your Business Name</label>
-                <input
-                  type="text"
-                  placeholder="e.g., Nova Dental Clinic / Apex Studio"
-                  value={bizName}
-                  onChange={(e) => setBizName(e.target.value)}
-                  suppressHydrationWarning
-                  className="w-full p-2.5 rounded-lg border border-line focus:outline-cobalt text-xs bg-white text-ink"
-                />
-              </div>
-
-              <div>
-                <label className="block font-medium text-ink mb-1">Industry / Category</label>
-                <select
-                  value={serviceType}
-                  onChange={(e) => setServiceType(e.target.value)}
-                  className="w-full p-2.5 rounded-lg border border-line focus:outline-cobalt text-xs bg-white text-ink"
-                >
-                  <option value="Local Service / Trades">Local Service / Trades</option>
-                  <option value="Medical / Dental / Clinic">Medical / Dental / Clinic</option>
-                  <option value="E-Commerce / Fashion / Shop">E-Commerce / Fashion / Shop</option>
-                  <option value="Restaurant / Cafe / Food">Restaurant / Cafe / Food</option>
-                  <option value="Corporate / Consultancy">Corporate / Consultancy</option>
-                  <option value="Others">Others (Type your industry below)</option>
-                </select>
-              </div>
-
-              {/* Dynamic Writing Block for 'Others' option */}
-              {serviceType === 'Others' && (
-                <div className="pt-0.5 animate-fadeIn">
-                  <label className="block font-medium text-ink mb-1">Specify Your Industry / Business</label>
-                  <input
-                    type="text"
-                    placeholder="e.g. Photography Studio, Real Estate, Coaching, School..."
-                    value={customCategory}
-                    onChange={(e) => setCustomCategory(e.target.value)}
-                    suppressHydrationWarning
-                    className="w-full p-2.5 rounded-lg border border-line focus:outline-cobalt text-xs bg-white text-ink"
-                    autoFocus
-                  />
-                </div>
-              )}
-            </div>
-
-            <a
-              href={generateWhatsAppLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 w-full py-3 rounded-xl bg-whatsapp hover:bg-emerald-600 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all shadow-sm block text-center cursor-pointer"
-            >
-              <span>Continue to WhatsApp Chat</span>
-              <IconArrowRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
