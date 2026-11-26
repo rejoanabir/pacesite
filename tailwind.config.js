@@ -21,10 +21,10 @@ export default {
         whatsappBright: '#22C55E',
       },
       fontFamily: {
-        heading: ['Outfit', 'sans-serif'],
-        sans: ['"DM Sans"', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'monospace'],
-        num: ['Outfit', 'sans-serif'],
+        heading: ['var(--font-outfit)', 'Outfit', 'sans-serif'],
+        sans: ['var(--font-dmsans)', '"DM Sans"', 'sans-serif'],
+        mono: ['monospace'],
+        num: ['var(--font-outfit)', 'Outfit', 'sans-serif'],
       },
       maxWidth: {
         container: '1200px',
