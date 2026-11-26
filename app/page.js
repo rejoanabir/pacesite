@@ -41,12 +41,12 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-white text-ink selection:bg-cobalt/10 selection:text-cobalt">
-      {/* 1. STICKY HEADER */}
-      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-line transition-all">
-        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
-          {/* Logo with official badge */}
-          <a href="#" className="flex items-center gap-2 group">
-            <img src="/logo-full.svg" alt="Pace Sites" className="h-10 sm:h-11 w-auto object-contain" />
+      {/* 1. SEAMLESS STICKY HEADER */}
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-line shadow-xs">
+        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+          {/* Logo with clean transparent vector */}
+          <a href="#" className="flex items-center group py-1">
+            <img src="/logo-full.svg" alt="Pace Sites" className="h-7 sm:h-9 w-auto object-contain" />
           </a>
 
           {/* Desktop Navigation */}
@@ -54,7 +54,7 @@ export default function HomePage() {
             <a href="#features" className="hover:text-cobalt transition-colors">Features</a>
             <a href="#pricing" className="hover:text-cobalt transition-colors flex items-center gap-1.5">
               <span>Pricing</span>
-              <span className="font-num text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+              <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
                 50% OFF
               </span>
             </a>
@@ -63,18 +63,22 @@ export default function HomePage() {
             <a href="#faq" className="hover:text-cobalt transition-colors">FAQ</a>
           </nav>
 
-          {/* Header Action */}
-          <div className="flex items-center gap-3">
+          {/* Header Action Buttons (Responsive on Mobile) */}
+          <div className="flex items-center gap-2 sm:gap-3">
             <button
-              onClick={() => handleOpenModal('Header Inquiry')}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-whatsapp hover:bg-whatsappBright text-white text-xs sm:text-sm font-semibold transition-all shadow-sm cursor-pointer"
+              onClick={() => handleOpenModal('Header WhatsApp Inquiry')}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-whatsapp hover:bg-whatsappBright text-white text-xs sm:text-sm font-semibold transition-all shadow-sm cursor-pointer whitespace-nowrap"
             >
-              <span>Chat on WhatsApp</span>
+              <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.073-2.115-.515-1.745-.722-2.884-2.483-2.973-2.602-.087-.118-.71-.947-.71-1.805 0-.858.449-1.281.609-1.455.16-.174.348-.218.464-.218.116 0 .232.001.334.006.107.006.251-.041.391.296.145.348.494 1.205.538 1.293.044.088.073.19.015.305-.059.117-.088.19-.175.292-.087.102-.183.228-.261.306-.087.087-.179.182-.077.357.102.174.453.748.973 1.211.671.597 1.238.783 1.413.87.175.088.277.073.38-.044.102-.116.436-.508.552-.682.116-.174.233-.146.393-.087.16.058 1.018.48 1.193.567.175.087.291.131.334.204.043.072.043.421-.101.826z"/>
+              </svg>
+              <span className="hidden sm:inline">Chat on WhatsApp</span>
+              <span className="sm:hidden font-medium">WhatsApp</span>
             </button>
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-lg text-slateBody hover:bg-surface border border-line"
+              className="md:hidden p-2 rounded-lg text-slateBody hover:bg-surface border border-line flex items-center justify-center min-w-[38px] min-h-[38px]"
               aria-label="Toggle Menu"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -90,9 +94,12 @@ export default function HomePage() {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-b border-line bg-white px-4 py-4 space-y-3 shadow-lg">
+          <div className="md:hidden border-b border-line bg-white/98 px-5 py-4 space-y-3 shadow-lg">
             <a href="#features" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slateBody hover:text-cobalt">Features</a>
-            <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slateBody hover:text-cobalt">Pricing (50% OFF)</a>
+            <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slateBody hover:text-cobalt flex items-center justify-between">
+              <span>Pricing</span>
+              <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">50% OFF</span>
+            </a>
             <a href="#work" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slateBody hover:text-cobalt">Selected Work</a>
             <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slateBody hover:text-cobalt">How It Works</a>
             <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slateBody hover:text-cobalt">FAQ</a>
@@ -101,9 +108,9 @@ export default function HomePage() {
       </header>
 
       {/* 2. HERO SECTION */}
-      <section className="relative pt-12 pb-16 sm:pt-20 sm:pb-24 overflow-hidden">
+      <section className="relative pt-10 pb-16 sm:pt-20 sm:pb-24 overflow-hidden">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-line text-xs font-semibold text-cobalt mb-6 shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-line text-xs font-semibold text-cobalt mb-6 shadow-xs">
             <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span>⚡ Ultra-Fast Websites from ৳2,999 • Live in 48 Hours</span>
           </div>
@@ -112,7 +119,7 @@ export default function HomePage() {
             Modern, Blazing-Fast Websites That Turn Clicks Into Customers.
           </h1>
 
-          <p className="mt-6 text-base sm:text-lg text-slateBody max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-5 text-base sm:text-lg text-slateBody max-w-2xl mx-auto leading-relaxed">
             We build custom, mobile-first websites for businesses in Bangladesh that load in under 1 second and turn Facebook & Google visitors into direct phone calls and WhatsApp messages.
           </p>
 
@@ -154,7 +161,7 @@ export default function HomePage() {
       </section>
 
       {/* 3. WHY MOST LOCAL SITES FAIL (COMPARISON) */}
-      <section className="py-16 sm:py-20 border-t border-line bg-surface/50">
+      <section id="features" className="py-16 sm:py-20 border-t border-line bg-surface/50 scroll-mt-20">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center mb-12">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt mb-2">The Pace Difference</p>
@@ -193,7 +200,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. PRICING SECTION (EXACT REQUESTED STRIKETHROUGH PRICING) */}
-      <section id="pricing" className="py-16 sm:py-24 border-t border-line bg-surface/60">
+      <section id="pricing" className="py-16 sm:py-24 border-t border-line bg-surface/60 scroll-mt-20">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center mb-12 sm:mb-16">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-3 shadow-xs">
@@ -360,7 +367,7 @@ export default function HomePage() {
       </section>
 
       {/* 5. SELECTED WORK / DEMOS */}
-      <section id="work" className="py-16 sm:py-24 border-t border-line bg-white">
+      <section id="work" className="py-16 sm:py-24 border-t border-line bg-white scroll-mt-20">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mx-auto text-center mb-12">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt mb-2">Selected Work</p>
@@ -372,7 +379,7 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="rounded-2xl border border-line bg-surface p-5 hover:shadow-card-soft transition-all">
-              <div className="rounded-xl bg-white border border-line p-4 mb-4">
+              <div className="rounded-xl bg-white border border-line p-4 mb-4 shadow-xs">
                 <span className="text-[10px] font-mono text-slateMuted block">dhanmondidental.com</span>
                 <span className="text-xs font-semibold text-ink block mt-1">Dhanmondi Dental Studio</span>
                 <span className="text-[11px] text-emerald-600 block mt-1">Chamber: 4:00 PM – 9:30 PM</span>
@@ -382,7 +389,7 @@ export default function HomePage() {
             </div>
 
             <div className="rounded-2xl border border-line bg-surface p-5 hover:shadow-card-soft transition-all">
-              <div className="rounded-xl bg-white border border-line p-4 mb-4">
+              <div className="rounded-xl bg-white border border-line p-4 mb-4 shadow-xs">
                 <span className="text-[10px] font-mono text-slateMuted block">coolfixdhaka.com</span>
                 <span className="text-xs font-semibold text-ink block mt-1">CoolFix Dhaka AC Repair</span>
                 <span className="text-[11px] text-amber-600 block mt-1">⚡ 60-Min Emergency Service</span>
@@ -392,7 +399,7 @@ export default function HomePage() {
             </div>
 
             <div className="rounded-2xl border border-line bg-surface p-5 hover:shadow-card-soft transition-all">
-              <div className="rounded-xl bg-white border border-line p-4 mb-4">
+              <div className="rounded-xl bg-white border border-line p-4 mb-4 shadow-xs">
                 <span className="text-[10px] font-mono text-slateMuted block">nooraattire.com.bd</span>
                 <span className="text-xs font-semibold text-ink block mt-1">Noora Attire BD</span>
                 <span className="text-[11px] text-cobalt block mt-1">Cash on Delivery Available</span>
@@ -405,7 +412,7 @@ export default function HomePage() {
       </section>
 
       {/* 6. FAQ SECTION */}
-      <section id="faq" className="py-16 sm:py-24 border-t border-line bg-surface/50">
+      <section id="faq" className="py-16 sm:py-24 border-t border-line bg-surface/50 scroll-mt-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-cobalt mb-2">FAQ</p>
@@ -414,7 +421,7 @@ export default function HomePage() {
 
           <div className="space-y-3.5">
             {faqs.map((faq, idx) => (
-              <div key={idx} className="rounded-xl border border-line bg-white p-4 sm:p-5">
+              <div key={idx} className="rounded-xl border border-line bg-white p-4 sm:p-5 shadow-xs">
                 <button
                   onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
                   className="w-full flex items-center justify-between text-left font-heading font-semibold text-sm sm:text-base text-ink cursor-pointer"
@@ -436,6 +443,7 @@ export default function HomePage() {
       {/* 7. CONVERSION BANNER */}
       <section className="py-14 sm:py-20 bg-ink text-white text-center">
         <div className="max-w-2xl mx-auto px-4">
+          <img src="/logo-full-dark.svg" alt="Pace Sites" className="h-7 w-auto mx-auto mb-4 opacity-75 object-contain" />
           <h2 className="font-heading font-bold text-2xl sm:text-4xl">Ready to upgrade your business with a blazing-fast website?</h2>
           <p className="mt-3 text-sm sm:text-base text-slate-300">Get your site live in 48 hours starting at just ৳2,999.</p>
           <button
@@ -450,7 +458,7 @@ export default function HomePage() {
       {/* 8. FOOTER */}
       <footer className="py-8 border-t border-line bg-white text-center text-xs text-slateMuted">
         <div className="max-w-container mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <img src="/logo-full.svg" alt="Pace Sites" className="h-8 w-auto opacity-80" />
+          <img src="/logo-full.svg" alt="Pace Sites" className="h-7 sm:h-8 w-auto object-contain opacity-90" />
           <p>© 2026 Pace Sites. All rights reserved.</p>
           <div className="flex gap-4 text-slateBody">
             <a href="mailto:hello@pacesites.com" className="hover:text-cobalt">Email</a>
