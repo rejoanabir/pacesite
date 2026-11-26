@@ -994,7 +994,7 @@ Please share the next steps and private preview timeline!`;
               </p>
             </div>
 
-            <form onSubmit={handleInquirySubmit} className="bg-surface/50 border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-card-soft">
+            <form onSubmit={handleInquirySubmit} suppressHydrationWarning className="bg-surface/50 border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-card-soft">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
                 <div>
                   <label className="block text-xs font-heading font-bold text-slate-700 uppercase tracking-wider mb-1.5">
@@ -1006,6 +1006,7 @@ Please share the next steps and private preview timeline!`;
                     value={inquiryName}
                     onChange={(e) => setInquiryName(e.target.value)}
                     placeholder="e.g. Tanvir Ahmed"
+                    suppressHydrationWarning
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-ink focus:outline-none focus:ring-2 focus:ring-cobalt/40"
                   />
                 </div>
@@ -1019,6 +1020,7 @@ Please share the next steps and private preview timeline!`;
                     value={inquiryPhone}
                     onChange={(e) => setInquiryPhone(e.target.value)}
                     placeholder="e.g. 01712-345678"
+                    suppressHydrationWarning
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-ink focus:outline-none focus:ring-2 focus:ring-cobalt/40"
                   />
                 </div>
@@ -1033,6 +1035,7 @@ Please share the next steps and private preview timeline!`;
                   value={inquiryBusiness}
                   onChange={(e) => setInquiryBusiness(e.target.value)}
                   placeholder="e.g. Specialty Dental Care — Teeth whitening, implants, general checkups"
+                  suppressHydrationWarning
                   className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-ink focus:outline-none focus:ring-2 focus:ring-cobalt/40"
                 />
               </div>
