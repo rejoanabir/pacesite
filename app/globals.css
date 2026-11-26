@@ -30,10 +30,10 @@
 @keyframes pulseSubtle {
   0%, 100% {
     transform: scale(1);
-    opacity: 0.9;
+    opacity: 0.95;
   }
   50% {
-    transform: scale(1.04);
+    transform: scale(1.03);
     opacity: 1;
   }
 }
@@ -45,7 +45,7 @@
   }
   50% {
     transform: scale(1.15);
-    opacity: 0.4;
+    opacity: 0.3;
   }
   100% {
     transform: scale(1.35);
@@ -73,6 +73,33 @@
   }
 }
 
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes needleSweep {
+  0% {
+    transform: rotate(-110deg);
+  }
+  100% {
+    transform: rotate(75deg);
+  }
+}
+
+@keyframes rocketBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-2deg);
+  }
+}
+
 .animate-float-gentle {
   animation: floatGentle 4s ease-in-out infinite;
 }
@@ -97,6 +124,19 @@
   animation: radarSpin 4s linear infinite;
 }
 
+.animate-shimmer {
+  animation: shimmer 2.5s infinite;
+}
+
+.animate-needle-sweep {
+  animation: needleSweep 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: 50% 50%;
+}
+
+.animate-rocket-bob {
+  animation: rocketBob 3.5s ease-in-out infinite;
+}
+
 /* Hide scrollbar for touch swiper */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -104,4 +144,11 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Desktop override: Never apply carousel translateX on desktop grids */
+@media (min-width: 1024px) {
+  .pricing-carousel-track {
+    transform: none !important;
+  }
 }
