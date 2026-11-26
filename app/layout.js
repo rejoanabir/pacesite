@@ -16,7 +16,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata = {
-  metadataBase: new URL('https://pacesites.com'),
+  metadataBase: new URL('https://pacesites.pages.dev'),
   title: 'Pace Sites — Blazing-Fast Websites for Modern Businesses',
   description: 'Custom, high-converting websites engineered for sub-second speed. Delivered in 48 hours with ৳0 mandatory hosting bills forever.',
   keywords: [
@@ -28,7 +28,7 @@ export const metadata = {
     'zero hosting fee websites',
     '48 hour website delivery',
   ],
-  authors: [{ name: 'Pace Sites Team', url: 'https://pacesites.com' }],
+  authors: [{ name: 'Pace Sites Team', url: 'https://pacesites.pages.dev' }],
   creator: 'Pace Sites',
   publisher: 'Pace Sites',
   formatDetection: {
@@ -39,20 +39,20 @@ export const metadata = {
   icons: {
     icon: '/logo-mark.svg',
     shortcut: '/logo-mark.svg',
-    apple: '/logo-mark.svg',
+    apple: '/apple-touch-icon.png',
   },
   openGraph: {
     title: 'Pace Sites — Blazing-Fast Websites for Modern Businesses',
     description: 'Custom, high-converting websites engineered for sub-second speed. Delivered in 48 hours with ৳0 mandatory hosting bills.',
-    url: 'https://pacesites.com',
+    url: 'https://pacesites.pages.dev',
     siteName: 'Pace Sites',
     locale: 'en_US',
     type: 'website',
     images: [
       {
-        url: '/downloads/pacesites-logo-light.png',
-        width: 2000,
-        height: 411,
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
         alt: 'Pace Sites — Blazing-Fast Websites',
       },
     ],
@@ -61,7 +61,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Pace Sites — Blazing-Fast Websites for Modern Businesses',
     description: 'Custom, high-converting websites engineered for sub-second speed. Delivered in 48 hours with ৳0 mandatory hosting fees.',
-    images: ['/downloads/pacesites-logo-light.png'],
+    images: ['/og-image.png'],
   },
   robots: {
     index: true,
@@ -80,11 +80,11 @@ export default function RootLayout({ children }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
-    '@id': 'https://pacesites.com/#organization',
+    '@id': 'https://pacesites.pages.dev/#organization',
     name: 'Pace Sites',
-    url: 'https://pacesites.com',
-    logo: 'https://pacesites.com/logo-full.svg',
-    image: 'https://pacesites.com/downloads/pacesites-logo-light.png',
+    url: 'https://pacesites.pages.dev',
+    logo: 'https://pacesites.pages.dev/logo-full.svg',
+    image: 'https://pacesites.pages.dev/og-image.png',
     description: 'Custom, high-converting websites engineered for sub-second speed. Delivered in 48 hours with ৳0 mandatory hosting fees.',
     telephone: '+8801870633866',
     email: 'hello@pacesites.com',

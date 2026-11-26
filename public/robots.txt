@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pacesites.com/sitemap.xml
+Sitemap: https://pacesites.pages.dev/sitemap.xml

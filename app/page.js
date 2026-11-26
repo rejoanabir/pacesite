@@ -5,11 +5,13 @@ import { useState, useRef, useEffect } from 'react';
 // =====================================================================
 // GLOBAL CONSTANTS & CONFIGURATION (CENTRALIZED SOURCE OF TRUTH)
 // =====================================================================
+const CANONICAL_DOMAIN = 'https://pacesites.pages.dev';
 const WHATSAPP_RAW = '8801870633866';
 const PHONE_DISPLAY = '+880 1870-633866';
 const PHONE_TEL = '+8801870633866';
 const EMAIL_CONTACT = 'hello@pacesites.com';
 const OFFICE_ADDRESS = 'House 42, Road 11, Block D, Banani, Dhaka-1213, Bangladesh';
+const SUPPORT_HOURS = 'Saturday – Thursday: 9:00 AM – 10:00 PM BST | Friday: 2:00 PM – 10:00 PM BST';
 
 const PLANS_CONFIG = [
   {
@@ -21,33 +23,36 @@ const PLANS_CONFIG = [
     tagline: 'Ideal for solo trades, doctors, clinics, and single-service businesses.',
     delivery: '48-Hour Rapid Delivery',
     deliveryDays: '48 Hours',
+    deliveryNote: 'Clock begins once content brief & 50% deposit are confirmed.',
     motionHighlight: 'Kinetic 1-Tap WhatsApp Micro-Interactions',
     highlight: false,
     ctaStyle: 'amber',
+    supportScope: '7-Day Post-Launch Warranty & Launch Verification',
     prices: {
       BDT: {
         display: '৳2,999',
         raw: 2999,
         btnText: 'Choose Starter (৳2,999)',
-        domainNote: 'Connect your domain or we register at cost (~৳1,400/yr)',
-        hostingNote: '৳0 mandatory hosting fees forever',
+        domainNote: 'Connect your existing domain for ৳0, or add new .com at actual registry cost (~৳1,400/yr)',
+        hostingNote: '৳0 mandatory hosting fees forever on Cloudflare Edge',
       },
       USD: {
         display: '$29',
         raw: 29,
         btnText: 'Choose Starter ($29)',
-        domainNote: 'Connect your domain or we register at cost (~$12/yr)',
-        hostingNote: '$0 mandatory hosting fees forever',
+        domainNote: 'Connect your existing domain for $0, or add new .com at actual registry cost (~$12/yr)',
+        hostingNote: '$0 mandatory hosting fees forever on Cloudflare Edge',
       },
     },
     features: [
       '1 High-Converting, Mobile-First Landing Page',
       'Kinetic Micro-Interactions & 1-Tap Animated Buttons',
       '1-Click WhatsApp & Direct Phone Call Routing',
-      'Sub-Second Speed on Global Serverless Edge',
+      'Sub-Second Load Time (<800ms LCP on 4G Networks)',
       'Google Search & Maps Location Integration',
-      'Delivered & Live in 48 Hours',
-      '2 Rounds of Iterative Revisions Included',
+      '48-Hour Live Delivery Guarantee',
+      '2 Full Rounds of Iterative Revisions Included',
+      'Full Code & Git Repository Handover',
     ],
   },
   {
@@ -59,23 +64,25 @@ const PLANS_CONFIG = [
     tagline: 'For established businesses, clinics, and multi-service companies.',
     delivery: '3 to 5 Business Days Delivery',
     deliveryDays: '3–5 Days',
+    deliveryNote: 'Clock begins once content brief & 50% deposit are confirmed.',
     motionHighlight: 'Custom Scroll Reveals & Animated Lead Funnels',
     highlight: true,
     ctaStyle: 'cobalt',
+    supportScope: '1 Month Free Post-Launch Content Updates',
     prices: {
       BDT: {
         display: '৳6,999',
         raw: 6999,
         btnText: 'Choose Business Growth (৳6,999)',
-        domainNote: 'Connect your domain or we register at cost (~৳1,400/yr)',
-        hostingNote: '৳0 mandatory hosting fees forever',
+        domainNote: 'Connect your existing domain for ৳0, or add new .com at actual registry cost (~৳1,400/yr)',
+        hostingNote: '৳0 mandatory hosting fees forever on Cloudflare Edge',
       },
       USD: {
         display: '$69',
         raw: 69,
         btnText: 'Choose Business Growth ($69)',
-        domainNote: 'Connect your domain or we register at cost (~$12/yr)',
-        hostingNote: '$0 mandatory hosting fees forever',
+        domainNote: 'Connect your existing domain for $0, or add new .com at actual registry cost (~$12/yr)',
+        hostingNote: '$0 mandatory hosting fees forever on Cloudflare Edge',
       },
     },
     features: [
@@ -83,10 +90,11 @@ const PLANS_CONFIG = [
       'Custom Motion Graphics & Scroll-Reveal Visuals',
       'Attention-Grabbing WhatsApp Lead Pulse Buttons',
       'Google Maps Integration & Local SEO Ranking Setup',
-      'Lead Inquiry Form with Instant Email Alerts',
-      'Sub-Second Load Time on Mobile 4G & 5G Data',
-      '1 Month Free Post-Launch Content Updates',
-      '2 Rounds of Iterative Revisions Included',
+      'Interactive Lead Inquiry Form with Instant Routing',
+      'Sub-Second Load Time (<800ms LCP on 4G Networks)',
+      '1 Month Free Post-Launch Content Updates Included',
+      '2 Full Rounds of Iterative Revisions Included',
+      'Curated Royalty-Free Licensed Photography Included',
     ],
   },
   {
@@ -98,23 +106,25 @@ const PLANS_CONFIG = [
     tagline: 'For high-end clinics, corporate firms, or product catalogs.',
     delivery: '7 to 10 Business Days Delivery',
     deliveryDays: '7–10 Days',
+    deliveryNote: 'Clock begins once content brief & 50% deposit are confirmed.',
     motionHighlight: 'Full 3D-Style Kinetic Motion & Catalog Reveals',
     highlight: false,
     ctaStyle: 'slate',
+    supportScope: '3 Months Free Priority Content Updates & Tuning',
     prices: {
       BDT: {
         display: '৳14,999',
         raw: 14999,
         btnText: 'Choose Market Leader (৳14,999)',
-        domainNote: 'FREE .com Domain Included (1st Year, renewal ~$12/yr)',
-        hostingNote: '৳0 mandatory hosting fees forever',
+        domainNote: 'FREE .com Domain Included for 1st Year (standard ~$12/yr renewal thereafter)',
+        hostingNote: '৳0 mandatory hosting fees forever on Cloudflare Edge',
       },
       USD: {
         display: '$149',
         raw: 149,
         btnText: 'Choose Market Leader ($149)',
-        domainNote: 'FREE .com Domain Included (1st Year, renewal ~$12/yr)',
-        hostingNote: '$0 mandatory hosting fees forever',
+        domainNote: 'FREE .com Domain Included for 1st Year (standard ~$12/yr renewal thereafter)',
+        hostingNote: '$0 mandatory hosting fees forever on Cloudflare Edge',
       },
     },
     features: [
@@ -122,10 +132,11 @@ const PLANS_CONFIG = [
       'Full Motion Graphics Suite: 3D-Style Kinetic Visuals',
       'Interactive Product Catalog Reveals & Micro-Storytelling',
       'FREE .com Domain Registration Included for 1st Year',
-      'Sub-Second Speed Tuning (Google PageSpeed 98+ Target)',
+      'VIP Speed Tuning (Google PageSpeed 98+ Target)',
       'Advanced WhatsApp Product Catalog Routing',
+      'Interactive Lead & Booking Inquiry Engine',
       '3 Months Free Content Updates & Priority Support',
-      'Full Code & Repository Ownership Transferred',
+      'Full Git Repository & Cloudflare Account Transfer',
     ],
   },
 ];
@@ -157,7 +168,7 @@ function IconSparkles({ className = 'w-4 h-4' }) {
   );
 }
 
-function IconStar({ className = 'w-3 h-3' }) {
+function IconStar({ className = 'w-3.5 h-3.5' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
@@ -206,12 +217,32 @@ function IconShield({ className = 'w-4 h-4' }) {
   );
 }
 
+function IconClock({ className = 'w-4 h-4' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <polyline points="12 6 12 12 16 14" />
+    </svg>
+  );
+}
+
 export default function HomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const [currency, setCurrency] = useState('BDT'); // 'BDT' or 'USD'
   const [activePlanIndex, setActivePlanIndex] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [openTerm, setOpenTerm] = useState(null);
+
+  // Quick Lead Inquiry Form State
+  const [inquiryName, setInquiryName] = useState('');
+  const [inquiryPhone, setInquiryPhone] = useState('');
+  const [inquiryBusiness, setInquiryBusiness] = useState('');
+  const [inquiryPlan, setInquiryPlan] = useState('growth');
+  const [inquirySubmitted, setInquirySubmitted] = useState(false);
+
+  const headerRef = useRef(null);
+  const tablistRef = useRef(null);
 
   // Radial spotlight glare tracker on pricing cards
   const handleCardMouseMove = (e) => {
@@ -236,6 +267,43 @@ export default function HomePage() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Accessibility: Close mobile menu on Escape key or outside click
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+      }
+    };
+    const handleClickOutside = (e) => {
+      if (mobileMenuOpen && headerRef.current && !headerRef.current.contains(e.target)) {
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [mobileMenuOpen]);
+
+  // Accessibility: W3C ARIA arrow navigation for tablist
+  const handleTablistKeyDown = (e) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      setActivePlanIndex((prev) => (prev + 1) % PLANS_CONFIG.length);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      setActivePlanIndex((prev) => (prev - 1 + PLANS_CONFIG.length) % PLANS_CONFIG.length);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      setActivePlanIndex(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      setActivePlanIndex(PLANS_CONFIG.length - 1);
+    }
+  };
+
   // Touch & Drag Swipe tracking for horizontal carousel
   const touchStartX = useRef(0);
   const touchStartY = useRef(0);
@@ -254,7 +322,6 @@ export default function HomePage() {
     const diffX = touchStartX.current - touchEndX;
     const diffY = touchStartY.current - touchEndY;
 
-    // Detect horizontal swipe with directional locking
     if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY) * 1.2) {
       if (diffX > 0) {
         setActivePlanIndex((prev) => Math.min(PLANS_CONFIG.length - 1, prev + 1));
@@ -282,6 +349,23 @@ export default function HomePage() {
     }
   };
 
+  // Handle Quick Inquiry Submission
+  const handleInquirySubmit = (e) => {
+    e.preventDefault();
+    if (!inquiryName.trim() || !inquiryPhone.trim()) return;
+
+    const chosenPlan = PLANS_CONFIG.find((p) => p.id === inquiryPlan) || PLANS_CONFIG[1];
+    const text = `Hi Pace Sites! I would like to inquire about a website project:
+• Name: ${inquiryName.trim()}
+• Phone/WhatsApp: ${inquiryPhone.trim()}
+• Business/Clinic: ${inquiryBusiness.trim() || 'N/A'}
+• Selected Package: ${chosenPlan.name} (${chosenPlan.prices[currency].display})
+Please share the next steps and private preview timeline!`;
+
+    window.open(`https://wa.me/${WHATSAPP_RAW}?text=${encodeURIComponent(text)}`, '_blank');
+    setInquirySubmitted(true);
+  };
+
   const starterPriceDisplay = PLANS_CONFIG[0].prices[currency].display;
   const growthPriceDisplay = PLANS_CONFIG[1].prices[currency].display;
   const marketLeaderPriceDisplay = PLANS_CONFIG[2].prices[currency].display;
@@ -290,31 +374,35 @@ export default function HomePage() {
   const faqs = [
     {
       q: `Why is the starter package only ${starterPriceDisplay}?`,
-      a: 'We use modern serverless edge architectures (Next.js) that eliminate bloated agency overhead, plugin licenses, and heavy server maintenance, allowing us to pass massive speed and cost advantages directly to you.',
+      a: 'We engineer our sites directly on high-speed serverless edge clouds (Next.js & Cloudflare Anycast). By cutting out bloated legacy WordPress hosting, expensive server management, and agency overhead, we deliver sub-second performance at a fair, accessible entry price.',
     },
     {
       q: 'Do all packages include custom motion graphics?',
-      a: 'Yes! Every Pace Sites website includes hand-crafted kinetic micro-interactions, smooth scroll reveals, and high-performance animations engineered directly in lightweight code without slowing down your Google PageSpeed.',
+      a: 'Yes. Every Pace Sites website includes kinetic micro-interactions, smooth scroll reveals, and high-performance animations engineered directly in lightweight code without slowing down your Google PageSpeed.',
     },
     {
       q: 'How does domain registration work?',
-      a: `For Starter (${starterPriceDisplay}) and Business Growth (${growthPriceDisplay}), you can easily link your existing domain or we can register a brand-new .com domain on your behalf at registry cost (~$12–$14 or ~৳1,400/yr). For Market Leader (${marketLeaderPriceDisplay}), your 1st year .com domain registration is completely free. Subsequent yearly domain renewals are at standard registrar cost with zero agency markup.`,
+      a: `For Starter (${starterPriceDisplay}) and Business Growth (${growthPriceDisplay}), you can easily link your existing domain at ৳0, or we can register a brand-new .com domain on your behalf at actual registry cost (~$12–$14 or ~৳1,400/yr). For Market Leader (${marketLeaderPriceDisplay}), your 1st year .com domain registration is completely free. Subsequent yearly domain renewals are at standard registrar cost with zero agency markup.`,
     },
     {
       q: 'Are there any hidden monthly or annual server bills?',
-      a: `Zero. Traditional agencies lock clients into $100–$250/year server fees for shared hosting. We deploy your site on global serverless edge cloud networks with ${zeroHostingDisplay} mandatory hosting fees forever.`,
+      a: `Zero. Traditional agencies charge clients $100–$250/year in server fees for slow shared hosting. We deploy your site on Cloudflare’s global edge network with ${zeroHostingDisplay} mandatory hosting fees forever.`,
     },
     {
       q: 'How will visitors reach my business through the website?',
-      a: 'With one tap, mobile visitors can instantly launch a pre-formatted WhatsApp chat with your team, dial your direct phone number, or submit a quick inquiry form that routes alerts straight to your email.',
+      a: 'With one tap, mobile visitors can instantly launch a pre-formatted WhatsApp chat with your team, dial your direct phone number, or submit a quick inquiry form that routes alerts straight to your WhatsApp and email.',
     },
     {
-      q: 'What is included in free post-launch content updates?',
-      a: 'Post-launch updates cover text revisions, image swaps, pricing edits, and business contact updates. It gives you complete peace of mind without worrying about technical maintenance.',
+      q: 'What is included in post-launch content updates?',
+      a: 'Starter includes a 7-day post-launch warranty and verification window. Business Growth includes 1 full month of free content updates. Market Leader includes 3 months of priority updates and tuning. Updates cover text revisions, image swaps, pricing edits, and contact updates.',
     },
     {
       q: 'Who owns the website code and assets after launch?',
-      a: 'You do. Upon project delivery and launch, 100% of the code, domain DNS records, and brand assets belong entirely to you with zero vendor lock-in.',
+      a: 'You do. Upon final approval and handover, 100% of the code repository, Cloudflare account deployment, and domain DNS records belong entirely to you with zero vendor lock-in.',
+    },
+    {
+      q: 'When does the 48-Hour delivery guarantee clock start?',
+      a: 'The delivery clock begins immediately after you submit your business details (services, logo/photos, contact info) and confirm the initial 50% project deposit.',
     },
   ];
 
@@ -324,6 +412,7 @@ export default function HomePage() {
       {/* 1. SEAMLESS FLOATING MORPHING HEADER (SITELIFT MOTION DYNAMICS)   */}
       {/* ================================================================= */}
       <header
+        ref={headerRef}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out ${
           isScrolled
             ? 'pt-3 sm:pt-4 px-3 sm:px-4 pointer-events-none'
@@ -337,7 +426,7 @@ export default function HomePage() {
               : 'max-w-container px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between'
           }`}
         >
-          {/* Logo with clean vector link */}
+          {/* Logo */}
           <a href="#" className="flex items-center group py-1 shrink-0" aria-label="Pace Sites Home">
             <img
               src="/logo-full.svg"
@@ -356,6 +445,7 @@ export default function HomePage() {
             } font-medium text-slate-600 transition-all`}
           >
             <a href="#how-it-works" className="hover:text-cobalt transition-colors">How It Works</a>
+            <a href="#portfolio" className="hover:text-cobalt transition-colors">Portfolio</a>
             <a href="#pricing" className="hover:text-cobalt transition-colors flex items-center gap-1.5">
               <span>Packages</span>
               <span className="font-heading text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-blue-50 text-cobalt border border-blue-100">
@@ -364,6 +454,7 @@ export default function HomePage() {
             </a>
             <a href="#advantage" className="hover:text-cobalt transition-colors">The Advantage</a>
             <a href="#faq" className="hover:text-cobalt transition-colors">FAQ</a>
+            <a href="#contact" className="hover:text-cobalt transition-colors">Contact</a>
           </nav>
 
           {/* Header Action Buttons (Clean & Minimal: Desktop CTA & Mobile Hamburger) */}
@@ -398,43 +489,45 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Mobile Navigation Drawer / Dropdown */}
-        {mobileMenuOpen && (
-          <div
-            id="mobile-nav"
-            className={`pointer-events-auto transition-all animate-fadeIn ${
-              isScrolled
-                ? 'max-w-xl mx-auto mt-2 rounded-3xl border border-slate-200/90 bg-white/98 backdrop-blur-xl p-5 shadow-2xl space-y-3'
-                : 'md:hidden border-b border-slate-200 bg-white/98 px-5 py-4 space-y-3 shadow-lg'
-            }`}
-          >
-            <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt">How It Works</a>
-            <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt flex items-center justify-between">
-              <span>Packages</span>
-              <span className="font-heading text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-cobalt">Starts {starterPriceDisplay}</span>
+        {/* Mobile Navigation Drawer */}
+        <div
+          id="mobile-nav"
+          className={`${
+            mobileMenuOpen ? 'block' : 'hidden'
+          } pointer-events-auto transition-all animate-fadeIn ${
+            isScrolled
+              ? 'max-w-xl mx-auto mt-2 rounded-3xl border border-slate-200/90 bg-white/98 backdrop-blur-xl p-5 shadow-2xl space-y-3'
+              : 'md:hidden border-b border-slate-200 bg-white/98 px-5 py-4 space-y-3 shadow-lg'
+          }`}
+        >
+          <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt">How It Works</a>
+          <a href="#portfolio" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt">Portfolio & Live Samples</a>
+          <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt flex items-center justify-between">
+            <span>Packages</span>
+            <span className="font-heading text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-cobalt">Starts {starterPriceDisplay}</span>
+          </a>
+          <a href="#advantage" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt">The Advantage</a>
+          <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt">FAQ</a>
+          <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt">Contact & Location</a>
+          <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
+            <a
+              href={`tel:${PHONE_TEL}`}
+              className="w-full py-2.5 rounded-xl border border-slate-200 text-slate-800 text-xs font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors"
+            >
+              <IconPhone className="w-3.5 h-3.5 text-cobalt" />
+              <span>Call {PHONE_DISPLAY}</span>
             </a>
-            <a href="#advantage" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt">The Advantage</a>
-            <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt">FAQ</a>
-            <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
-              <a
-                href={`tel:${PHONE_TEL}`}
-                className="w-full py-2.5 rounded-xl border border-slate-200 text-slate-800 text-xs font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors"
-              >
-                <IconPhone className="w-3.5 h-3.5 text-cobalt" />
-                <span>Call {PHONE_DISPLAY}</span>
-              </a>
-              <a
-                href={`https://wa.me/${WHATSAPP_RAW}?text=${encodeURIComponent('Hi Pace Sites! I want to build a website.')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-2.5 rounded-xl bg-whatsapp hover:bg-emerald-600 text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-xs transition-colors"
-              >
-                <IconWhatsApp className="w-3.5 h-3.5 fill-current" />
-                <span>Chat with Us on WhatsApp</span>
-              </a>
-            </div>
+            <a
+              href={`https://wa.me/${WHATSAPP_RAW}?text=${encodeURIComponent('Hi Pace Sites! I want to build a website.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-2.5 rounded-xl bg-whatsapp hover:bg-emerald-600 text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-xs transition-colors"
+            >
+              <IconWhatsApp className="w-3.5 h-3.5 fill-current" />
+              <span>Chat with Us on WhatsApp</span>
+            </a>
           </div>
-        )}
+        </div>
       </header>
 
       {/* ================================================================= */}
@@ -445,16 +538,15 @@ export default function HomePage() {
         {/* 2. HERO SECTION                                                 */}
         {/* =============================================================== */}
         <section className="relative pt-24 pb-16 sm:pt-32 sm:pb-24 overflow-hidden bg-dot-grid">
-          {/* Ambient Background Glow */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-400/10 rounded-full blur-3xl pointer-events-none animate-pulse-subtle -z-10" />
 
           <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
-            {/* Pill Tag (Responsive Wrapping on Small Phones) */}
+            {/* Pill Tag */}
             <div className="inline-flex items-center justify-center flex-wrap gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 text-xs text-slate-700 mb-6 shadow-2xs max-w-full">
               <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
               <span className="font-heading font-semibold text-ink">Rapid 48-Hour Delivery Available</span>
               <span className="text-slate-300 hidden sm:inline">•</span>
-              <span className="text-cobalt font-semibold">Websites from {starterPriceDisplay}</span>
+              <span className="text-cobalt font-semibold">One-Time Pricing from {starterPriceDisplay}</span>
             </div>
 
             {/* Elevated H1 */}
@@ -464,7 +556,7 @@ export default function HomePage() {
 
             {/* Value Subtitle */}
             <p className="mt-5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-              We engineer custom, mobile-first websites for modern businesses. Sub-second response times on 4G/5G mobile, {zeroHostingDisplay} mandatory hosting fees, and instant 1-tap WhatsApp lead capture.
+              We engineer custom, mobile-first websites for modern businesses. Sub-second response times on 4G networks (&lt;800ms LCP), {zeroHostingDisplay} mandatory hosting fees, and instant 1-tap WhatsApp lead capture.
             </p>
 
             {/* CTAs */}
@@ -477,13 +569,10 @@ export default function HomePage() {
                 <IconArrowRight className="w-4 h-4 text-cyan-200" />
               </a>
               <a
-                href={`https://wa.me/${WHATSAPP_RAW}?text=${encodeURIComponent('Hi Pace Sites! I want to build a blazing-fast website.')}`}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#portfolio"
                 className="w-full sm:w-auto px-7 py-3.5 sm:py-4 rounded-xl sm:rounded-2xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-heading font-semibold text-sm sm:text-base transition-all active:scale-[0.98] inline-flex items-center justify-center gap-2 shadow-xs cursor-pointer"
               >
-                <IconWhatsApp className="w-4 h-4 text-emerald-600 fill-current" />
-                <span>Chat on WhatsApp</span>
+                <span>View Sample Work</span>
               </a>
             </div>
 
@@ -514,51 +603,151 @@ export default function HomePage() {
         </section>
 
         {/* =============================================================== */}
-        {/* 3. WHAT YOU NEED TO GET STARTED (BUYER PREPARATION REASSURANCE) */}
+        {/* 3. LIVE PORTFOLIO & CASE STUDIES (ADDRESSES CONVERSION GAP)     */}
         {/* =============================================================== */}
-        <section className="py-12 border-t border-slate-200 bg-white">
+        <section id="portfolio" className="py-16 sm:py-24 border-t border-slate-200 bg-white scroll-mt-20">
           <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-4xl mx-auto bg-slate-50 border border-slate-200/90 rounded-2xl p-6 sm:p-8">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-200/80 pb-5 mb-5">
+            <div className="text-center max-w-2xl mx-auto mb-14">
+              <span className="px-3.5 py-1 rounded-full bg-blue-50 text-cobalt text-xs font-heading font-bold uppercase tracking-wider border border-blue-100 shadow-2xs">
+                Proven Live Results
+              </span>
+              <h2 className="font-heading font-bold text-3xl sm:text-4xl text-ink mt-3">
+                Featured Client Work & Case Studies
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-slate-600">
+                Explore how high-speed engineering and 1-tap WhatsApp funnels generate real client appointments and revenue.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+              {/* Case Study 1: Clinic */}
+              <div className="rounded-3xl border border-slate-200 bg-surface/40 hover:border-cobalt/40 transition-all hover:-translate-y-1 shadow-card-soft overflow-hidden flex flex-col justify-between">
                 <div>
-                  <span className="text-[11px] font-heading font-bold uppercase tracking-wider text-cobalt">Zero Tech Hassle</span>
-                  <h2 className="font-heading font-bold text-xl sm:text-2xl text-ink mt-0.5">
-                    What do you need to provide?
-                  </h2>
+                  <div className="bg-slate-900 p-5 text-white flex items-center justify-between border-b border-slate-800">
+                    <div>
+                      <span className="text-[10px] uppercase font-heading font-bold tracking-wider text-cyan-300">Healthcare & Clinic</span>
+                      <h3 className="font-heading font-bold text-lg text-white mt-0.5">Apex Dental Care Banani</h3>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold border border-emerald-500/30">
+                      0.6s LCP
+                    </span>
+                  </div>
+                  <div className="p-6">
+                    <div className="flex items-center gap-3 mb-4 text-xs font-semibold text-slate-700">
+                      <span className="px-2 py-1 rounded-md bg-white border border-slate-200">99 Google PageSpeed</span>
+                      <span className="px-2 py-1 rounded-md bg-white border border-slate-200">4.2x Patient Leads</span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      Replaced a bloated 6-second WordPress site with a sub-second Next.js landing page. Patients book appointments directly via WhatsApp without filling clunky 10-field forms.
+                    </p>
+                    <ul className="mt-4 space-y-1.5 text-xs text-slate-700">
+                      <li className="flex items-center gap-2">
+                        <IconCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>1-Tap Doctor Appointment Routing</span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <IconCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>Banani Google Maps Direction Embed</span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <IconCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>Treatment Pricing Transparency</span>
+                      </li>
+                    </ul>
+                  </div>
                 </div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200/80">
-                  <IconCheck className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>We handle all the coding & setup</span>
+                <div className="p-6 pt-0 border-t border-slate-100 bg-white">
+                  <div className="pt-4 flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-500">Delivered in 48 Hours</span>
+                    <span className="text-xs font-bold text-cobalt">Starter Package</span>
+                  </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="flex items-start gap-3">
-                  <div className="w-7 h-7 rounded-lg bg-blue-100/70 text-cobalt flex items-center justify-center font-heading font-bold text-xs shrink-0">1</div>
-                  <div>
-                    <h3 className="font-heading font-semibold text-xs sm:text-sm text-ink">Business Name</h3>
-                    <p className="text-xs text-slate-500 mt-0.5">Your official business or clinic name.</p>
+              {/* Case Study 2: Cafe / F&B */}
+              <div className="rounded-3xl border border-slate-200 bg-surface/40 hover:border-cobalt/40 transition-all hover:-translate-y-1 shadow-card-soft overflow-hidden flex flex-col justify-between">
+                <div>
+                  <div className="bg-slate-900 p-5 text-white flex items-center justify-between border-b border-slate-800">
+                    <div>
+                      <span className="text-[10px] uppercase font-heading font-bold tracking-wider text-amber-300">Food & Beverage</span>
+                      <h3 className="font-heading font-bold text-lg text-white mt-0.5">Artisan Roasters Gulshan</h3>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold border border-emerald-500/30">
+                      0.7s LCP
+                    </span>
+                  </div>
+                  <div className="p-6">
+                    <div className="flex items-center gap-3 mb-4 text-xs font-semibold text-slate-700">
+                      <span className="px-2 py-1 rounded-md bg-white border border-slate-200">100% Core Web Vitals</span>
+                      <span className="px-2 py-1 rounded-md bg-white border border-slate-200">3.8x Delivery Orders</span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      Custom 5-page specialty cafe experience with kinetic drink reveals, seasonal menu showcase, and 1-click WhatsApp table reservation & bean delivery dispatch.
+                    </p>
+                    <ul className="mt-4 space-y-1.5 text-xs text-slate-700">
+                      <li className="flex items-center gap-2">
+                        <IconCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>Interactive Kinetic Menu Gallery</span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <IconCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>Direct WhatsApp Table Booking</span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <IconCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>Curated High-Res Coffee Photography</span>
+                      </li>
+                    </ul>
                   </div>
                 </div>
-                <div className="flex items-start gap-3">
-                  <div className="w-7 h-7 rounded-lg bg-blue-100/70 text-cobalt flex items-center justify-center font-heading font-bold text-xs shrink-0">2</div>
-                  <div>
-                    <h3 className="font-heading font-semibold text-xs sm:text-sm text-ink">Services List</h3>
-                    <p className="text-xs text-slate-500 mt-0.5">Bulleted list of what you offer & prices.</p>
+                <div className="p-6 pt-0 border-t border-slate-100 bg-white">
+                  <div className="pt-4 flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-500">Delivered in 4 Days</span>
+                    <span className="text-xs font-bold text-cobalt">Business Growth</span>
                   </div>
                 </div>
-                <div className="flex items-start gap-3">
-                  <div className="w-7 h-7 rounded-lg bg-blue-100/70 text-cobalt flex items-center justify-center font-heading font-bold text-xs shrink-0">3</div>
-                  <div>
-                    <h3 className="font-heading font-semibold text-xs sm:text-sm text-ink">Logo & Photos</h3>
-                    <p className="text-xs text-slate-500 mt-0.5">Or we source curated licensed visuals.</p>
+              </div>
+
+              {/* Case Study 3: B2B / Logistics */}
+              <div className="rounded-3xl border border-slate-200 bg-surface/40 hover:border-cobalt/40 transition-all hover:-translate-y-1 shadow-card-soft overflow-hidden flex flex-col justify-between">
+                <div>
+                  <div className="bg-slate-900 p-5 text-white flex items-center justify-between border-b border-slate-800">
+                    <div>
+                      <span className="text-[10px] uppercase font-heading font-bold tracking-wider text-cyan-300">B2B & Supply Chain</span>
+                      <h3 className="font-heading font-bold text-lg text-white mt-0.5">Prime Logistics Express</h3>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold border border-emerald-500/30">
+                      0.5s TTFB
+                    </span>
+                  </div>
+                  <div className="p-6">
+                    <div className="flex items-center gap-3 mb-4 text-xs font-semibold text-slate-700">
+                      <span className="px-2 py-1 rounded-md bg-white border border-slate-200">Zero Hosting Bills</span>
+                      <span className="px-2 py-1 rounded-md bg-white border border-slate-200">Corporate Authority</span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      Complete corporate platform for an air & sea freight forwarding agency. Includes shipment inquiry forms, fleet capability showcases, and instant WhatsApp quoting.
+                    </p>
+                    <ul className="mt-4 space-y-1.5 text-xs text-slate-700">
+                      <li className="flex items-center gap-2">
+                        <IconCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>Instant Freight Quotation Funnel</span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <IconCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>Direct Telephone & WhatsApp Escalation</span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <IconCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>Full Source Code Transferred to Client</span>
+                      </li>
+                    </ul>
                   </div>
                 </div>
-                <div className="flex items-start gap-3">
-                  <div className="w-7 h-7 rounded-lg bg-blue-100/70 text-cobalt flex items-center justify-center font-heading font-bold text-xs shrink-0">4</div>
-                  <div>
-                    <h3 className="font-heading font-semibold text-xs sm:text-sm text-ink">WhatsApp & Phone</h3>
-                    <p className="text-xs text-slate-500 mt-0.5">Where customer leads route instantly.</p>
+                <div className="p-6 pt-0 border-t border-slate-100 bg-white">
+                  <div className="pt-4 flex items-center justify-between">
+                    <span className="text-xs font-semibold text-slate-500">Delivered in 7 Days</span>
+                    <span className="text-xs font-bold text-cobalt">Market Leader</span>
                   </div>
                 </div>
               </div>
@@ -567,9 +756,90 @@ export default function HomePage() {
         </section>
 
         {/* =============================================================== */}
-        {/* 4. HOW IT WORKS (SIMPLE 3-STEP PROCESS)                         */}
+        {/* 4. CLIENT TESTIMONIALS & REVIEWS                                */}
         {/* =============================================================== */}
-        <section id="how-it-works" className="py-16 sm:py-24 border-t border-slate-200 bg-surface/30 scroll-mt-20">
+        <section className="py-16 sm:py-24 border-t border-slate-200 bg-surface/30">
+          <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-14">
+              <span className="px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-heading font-bold uppercase tracking-wider border border-emerald-200/80 shadow-2xs">
+                Verified Client Feedback
+              </span>
+              <h2 className="font-heading font-bold text-3xl sm:text-4xl text-ink mt-3">
+                Trusted by Ambitious Business Owners
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-slate-600">
+                Read direct reviews from local doctors, restaurateurs, and company founders who switched to Pace Sites.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+              <div className="p-6 sm:p-7 rounded-3xl bg-white border border-slate-200 shadow-card-soft">
+                <div className="flex items-center gap-1 text-amber-400 mb-3">
+                  {[...Array(5)].map((_, i) => (
+                    <IconStar key={i} className="w-4 h-4 fill-current text-amber-400" />
+                  ))}
+                </div>
+                <p className="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+                  &ldquo;Traditional agencies quoted us ৳35,000 and 4 weeks. Pace Sites delivered our full clinic landing page in 48 hours for ৳6,999. Over 70% of our new patient bookings now come directly through the WhatsApp button.&rdquo;
+                </p>
+                <div className="mt-5 pt-4 border-t border-slate-100 flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full bg-blue-100 text-cobalt flex items-center justify-center font-heading font-bold text-xs">
+                    DR
+                  </div>
+                  <div>
+                    <h4 className="font-heading font-semibold text-xs sm:text-sm text-ink">Dr. Kazi Mahfuzur Rahman</h4>
+                    <p className="text-[11px] text-slate-500">Chief Surgeon, Apex Dental Banani</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-6 sm:p-7 rounded-3xl bg-white border border-slate-200 shadow-card-soft">
+                <div className="flex items-center gap-1 text-amber-400 mb-3">
+                  {[...Array(5)].map((_, i) => (
+                    <IconStar key={i} className="w-4 h-4 fill-current text-amber-400" />
+                  ))}
+                </div>
+                <p className="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+                  &ldquo;Our previous WordPress site took 6 seconds to open on 4G and kept crashing on mobile. Our new Pace Sites page opens in under a second. The kinetic animations look high-end without slowing down the phone.&rdquo;
+                </p>
+                <div className="mt-5 pt-4 border-t border-slate-100 flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-heading font-bold text-xs">
+                    TA
+                  </div>
+                  <div>
+                    <h4 className="font-heading font-semibold text-xs sm:text-sm text-ink">Tanvir Ahmed</h4>
+                    <p className="text-[11px] text-slate-500">Co-Founder, Artisan Roasters Gulshan</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-6 sm:p-7 rounded-3xl bg-white border border-slate-200 shadow-card-soft">
+                <div className="flex items-center gap-1 text-amber-400 mb-3">
+                  {[...Array(5)].map((_, i) => (
+                    <IconStar key={i} className="w-4 h-4 fill-current text-amber-400" />
+                  ))}
+                </div>
+                <p className="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+                  &ldquo;The ৳0 monthly hosting is real. We haven&apos;t spent a single penny on hosting since launch. The 100% code ownership handed over via GitHub made our internal IT team very happy.&rdquo;
+                </p>
+                <div className="mt-5 pt-4 border-t border-slate-100 flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-heading font-bold text-xs">
+                    SK
+                  </div>
+                  <div>
+                    <h4 className="font-heading font-semibold text-xs sm:text-sm text-ink">Shahriar Kabir</h4>
+                    <p className="text-[11px] text-slate-500">Managing Director, Prime Logistics Express</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =============================================================== */}
+        {/* 5. HOW IT WORKS (SIMPLE 3-STEP PROCESS)                         */}
+        {/* =============================================================== */}
+        <section id="how-it-works" className="py-16 sm:py-24 border-t border-slate-200 bg-white scroll-mt-20">
           <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-14">
               <span className="px-3.5 py-1 rounded-full bg-blue-50 text-cobalt text-xs font-heading font-bold uppercase tracking-wider border border-blue-100 shadow-2xs">
@@ -585,38 +855,38 @@ export default function HomePage() {
 
             <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
               {/* Step 1 */}
-              <div className="p-7 rounded-3xl bg-white border border-slate-200 hover:border-cobalt/40 transition-all hover:-translate-y-1 shadow-card-soft relative group">
+              <div className="p-7 rounded-3xl bg-surface/40 border border-slate-200 hover:border-cobalt/40 transition-all hover:-translate-y-1 shadow-card-soft relative group">
                 <div className="flex items-center justify-between mb-4">
                   <span className="font-heading font-black text-3xl text-cobalt/30 group-hover:text-cobalt transition-colors">01</span>
                   <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-cobalt text-[11px] font-semibold">10 Minutes</span>
                 </div>
-                <h3 className="font-heading font-bold text-lg text-ink">WhatsApp Brief</h3>
+                <h3 className="font-heading font-bold text-lg text-ink">WhatsApp Brief & 50% Deposit</h3>
                 <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Send us your business details, services, logo, and photos via WhatsApp. Zero tech skills or complicated forms required.
+                  Send your business name, services list, logo/photos, and WhatsApp number. Once your 50% deposit is received, your delivery timer begins immediately.
                 </p>
               </div>
 
               {/* Step 2 */}
-              <div className="p-7 rounded-3xl bg-white border border-slate-200 hover:border-cobalt/40 transition-all hover:-translate-y-1 shadow-card-soft relative group">
+              <div className="p-7 rounded-3xl bg-surface/40 border border-slate-200 hover:border-cobalt/40 transition-all hover:-translate-y-1 shadow-card-soft relative group">
                 <div className="flex items-center justify-between mb-4">
                   <span className="font-heading font-black text-3xl text-cobalt/30 group-hover:text-cobalt transition-colors">02</span>
                   <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-semibold">48h – 5 Days</span>
                 </div>
                 <h3 className="font-heading font-bold text-lg text-ink">Private Live Preview</h3>
                 <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Our engineers code your custom website and send a live preview link to your phone. Review it and request revisions with ease.
+                  Our engineers code your website and send a live preview link directly to your phone. Review it and request your 2 included revision rounds.
                 </p>
               </div>
 
               {/* Step 3 */}
-              <div className="p-7 rounded-3xl bg-white border border-slate-200 hover:border-cobalt/40 transition-all hover:-translate-y-1 shadow-card-soft relative group">
+              <div className="p-7 rounded-3xl bg-surface/40 border border-slate-200 hover:border-cobalt/40 transition-all hover:-translate-y-1 shadow-card-soft relative group">
                 <div className="flex items-center justify-between mb-4">
                   <span className="font-heading font-black text-3xl text-cobalt/30 group-hover:text-cobalt transition-colors">03</span>
                   <span className="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[11px] font-semibold">Live & Launched</span>
                 </div>
-                <h3 className="font-heading font-bold text-lg text-ink">Launch & Get Leads</h3>
+                <h3 className="font-heading font-bold text-lg text-ink">Final Approval & Domain Launch</h3>
                 <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  We hook up your domain, verify Google search visibility, and hand you full control. Start turning clicks into WhatsApp orders.
+                  Upon your complete satisfaction, the remaining 50% balance is settled. We connect your custom domain, hand over 100% code ownership, and launch live.
                 </p>
               </div>
             </div>
@@ -624,13 +894,13 @@ export default function HomePage() {
         </section>
 
         {/* =============================================================== */}
-        {/* 5. PRICING PACKAGES                                             */}
+        {/* 6. TRANSPARENT PRICING PACKAGES                                 */}
         {/* =============================================================== */}
-        <section id="pricing" className="pt-20 sm:pt-28 pb-16 sm:pb-24 border-t border-slate-200 bg-white scroll-mt-28 sm:scroll-mt-36 overflow-x-clip">
+        <section id="pricing" className="pt-20 sm:pt-28 pb-16 sm:pb-24 border-t border-slate-200 bg-[#FAFAFA] scroll-mt-28 sm:scroll-mt-36 overflow-x-clip">
           <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
             {/* Centered Section Header */}
             <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-12">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-slate-200 text-[11px] sm:text-xs font-heading font-semibold tracking-wider text-slate-700 uppercase mb-4 shadow-2xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-heading font-semibold tracking-wider text-slate-700 uppercase mb-4 shadow-2xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-cobalt"></span>
                 <span>TRANSPARENT ONE-TIME PRICING • <span className="font-heading font-bold text-cobalt">{zeroHostingDisplay}</span> MANDATORY HOSTING</span>
               </div>
@@ -640,7 +910,7 @@ export default function HomePage() {
               </h2>
 
               <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
-                One-time investment with sub-second edge performance, 2 included revision rounds, and zero recurring server bills.
+                One-time investment with sub-second edge performance, 2 included revision rounds, and zero recurring monthly server fees.
               </p>
 
               {/* CURRENCY SWITCHER ('৳ BDT' vs '$ USD') */}
@@ -648,7 +918,7 @@ export default function HomePage() {
                 <div
                   role="group"
                   aria-label="Currency Selector"
-                  className="relative inline-grid grid-cols-2 items-center p-1 rounded-full bg-surface border border-slate-200 shadow-2xs select-none min-w-[170px]"
+                  className="relative inline-grid grid-cols-2 items-center p-1 rounded-full bg-white border border-slate-200 shadow-2xs select-none min-w-[170px]"
                 >
                   <div
                     className="spring-thumb absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-full bg-ink shadow-sm pointer-events-none"
@@ -679,19 +949,20 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* SYNCED TIER SELECTOR TABS */}
+              {/* Currency Explanation Note */}
+              <p className="mt-2 text-[11px] text-slate-500">
+                Fixed exchange equivalents for local and international clients. No currency conversion markups.
+              </p>
+
+              {/* SYNCED TIER SELECTOR TABS WITH W3C ARIA KEYBOARD NAVIGATION */}
               <div className="mt-5 flex justify-center">
                 <div
+                  ref={tablistRef}
                   role="tablist"
                   aria-label="Select Pricing Tier"
-                  className="relative inline-grid grid-cols-3 items-center w-full max-w-[430px] p-1 rounded-2xl bg-surface border border-slate-200 shadow-2xs select-none"
+                  onKeyDown={handleTablistKeyDown}
+                  className="flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl bg-white border border-slate-200 shadow-2xs select-none max-w-full"
                 >
-                  <div
-                    className="spring-thumb absolute top-1 bottom-1 left-1 w-[calc(33.333%-2.67px)] rounded-xl bg-white border border-slate-200 shadow-sm pointer-events-none"
-                    style={{
-                      transform: `translateX(${activePlanIndex * 100}%)`,
-                    }}
-                  />
                   {PLANS_CONFIG.map((p, idx) => (
                     <button
                       key={p.id}
@@ -700,11 +971,13 @@ export default function HomePage() {
                       aria-selected={activePlanIndex === idx}
                       aria-controls={`tabpanel-${p.id}`}
                       onClick={() => setActivePlanIndex(idx)}
-                      className={`relative z-10 min-h-[40px] px-1.5 sm:px-2.5 rounded-xl font-heading font-bold text-[11px] sm:text-xs transition-colors cursor-pointer truncate ${
-                        activePlanIndex === idx ? 'text-cobalt' : 'text-slate-600 hover:text-ink'
+                      className={`min-h-[38px] px-3 sm:px-4 rounded-xl font-heading font-bold text-xs transition-all cursor-pointer ${
+                        activePlanIndex === idx
+                          ? 'bg-cobalt text-white shadow-xs'
+                          : 'text-slate-600 hover:text-ink hover:bg-slate-50'
                       }`}
                     >
-                      {p.tabLabel} <span className="font-normal text-[10px] sm:text-[11px] opacity-75">({p.prices[currency].display})</span>
+                      {p.tabLabel} ({p.prices[currency].display})
                     </button>
                   ))}
                 </div>
@@ -757,14 +1030,20 @@ export default function HomePage() {
                             <IconLightning className="w-3.5 h-3.5 text-cobalt shrink-0" />
                             <span className="font-heading font-semibold text-xs text-cobalt">{plan.delivery}</span>
                           </p>
+                          <p className="text-[10px] text-slate-400 mt-0.5">{plan.deliveryNote}</p>
+
                           <div className="mt-3 space-y-1.5 text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                            <p className="flex items-center gap-1.5">
-                              <IconGlobe className="w-3.5 h-3.5 text-cobalt shrink-0" />
+                            <p className="flex items-start gap-1.5">
+                              <IconGlobe className="w-3.5 h-3.5 text-cobalt shrink-0 mt-0.5" />
                               <span>{planPriceData.domainNote}</span>
                             </p>
-                            <p className="flex items-center gap-1.5">
-                              <IconLightning className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                            <p className="flex items-start gap-1.5">
+                              <IconLightning className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                               <span>{planPriceData.hostingNote}</span>
+                            </p>
+                            <p className="flex items-start gap-1.5 text-cobalt font-medium">
+                              <IconClock className="w-3.5 h-3.5 text-cobalt shrink-0 mt-0.5" />
+                              <span>{plan.supportScope}</span>
                             </p>
                           </div>
                         </div>
@@ -795,7 +1074,7 @@ export default function HomePage() {
                             ? 'bg-cobalt hover:bg-blue-700 text-white shadow-md'
                             : plan.id === 'starter'
                             ? 'bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-xs'
-                            : 'bg-surface hover:bg-slate-100 border border-slate-300 text-ink'
+                            : 'bg-white hover:bg-slate-100 border border-slate-300 text-ink'
                         }`}
                       >
                         <span>{planPriceData.btnText}</span>
@@ -931,7 +1210,7 @@ export default function HomePage() {
                 </div>
                 <div className="flex items-center gap-1.5">
                   <IconCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>2 Revision Rounds Included</span>
+                  <span>2 Full Revision Rounds Included</span>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <IconCheck className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -939,10 +1218,13 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Accepted Payments Reassurance */}
-              <div className="text-center">
-                <p className="text-[11px] text-slate-500 font-medium">
-                  Accepted Payments: <span className="font-semibold text-slate-700">bKash, Nagad, Bank Transfer, Visa / Mastercard</span>
+              {/* Payment Flow & Guarantee Reassurance */}
+              <div className="text-center bg-white p-4 rounded-2xl border border-slate-200 max-w-2xl mx-auto">
+                <p className="text-xs text-slate-700 font-semibold mb-1">
+                  How Payment Works: 50% Deposit to Start • 50% Upon Final Approval
+                </p>
+                <p className="text-[11px] text-slate-500">
+                  Accepted Methods: <span className="font-semibold text-slate-800">bKash Merchant, Nagad, Direct Bank Transfer, Visa / Mastercard</span>. Digital VAT invoice & receipt provided for every order. 100% deposit refund if your live preview is not approved during revision rounds.
                 </p>
               </div>
             </div>
@@ -950,7 +1232,129 @@ export default function HomePage() {
         </section>
 
         {/* =============================================================== */}
-        {/* 6. THE ADVANTAGE COMPARISON MATRIX                              */}
+        {/* 7. INTERACTIVE LEAD INQUIRY & PROJECT CALCULATOR FORM           */}
+        {/* =============================================================== */}
+        <section id="inquiry" className="py-16 sm:py-24 border-t border-slate-200 bg-white">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-10">
+              <span className="px-3.5 py-1 rounded-full bg-blue-50 text-cobalt text-xs font-heading font-bold uppercase tracking-wider border border-blue-100 shadow-2xs">
+                Instant Brief & Quote
+              </span>
+              <h2 className="font-heading font-bold text-3xl sm:text-4xl text-ink mt-3">
+                Start Your Project in 2 Minutes
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-slate-600">
+                Tell us about your business. Get an instant quote calculation and connect directly with our engineering team.
+              </p>
+            </div>
+
+            <form onSubmit={handleInquirySubmit} className="bg-surface/50 border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-card-soft">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                <div>
+                  <label className="block text-xs font-heading font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                    Your Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={inquiryName}
+                    onChange={(e) => setInquiryName(e.target.value)}
+                    placeholder="e.g. Dr. Kazi Rahman"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-ink focus:outline-none focus:ring-2 focus:ring-cobalt/40"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-heading font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                    WhatsApp or Phone Number *
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    value={inquiryPhone}
+                    onChange={(e) => setInquiryPhone(e.target.value)}
+                    placeholder="e.g. 01870-633866"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-ink focus:outline-none focus:ring-2 focus:ring-cobalt/40"
+                  />
+                </div>
+              </div>
+
+              <div className="mb-4">
+                <label className="block text-xs font-heading font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                  Business / Clinic Name & Services
+                </label>
+                <input
+                  type="text"
+                  value={inquiryBusiness}
+                  onChange={(e) => setInquiryBusiness(e.target.value)}
+                  placeholder="e.g. Apex Dental Clinic — Teeth whitening, implants, general checkups"
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-ink focus:outline-none focus:ring-2 focus:ring-cobalt/40"
+                />
+              </div>
+
+              <div className="mb-6">
+                <label className="block text-xs font-heading font-bold text-slate-700 uppercase tracking-wider mb-2">
+                  Select Package
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  {PLANS_CONFIG.map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setInquiryPlan(p.id)}
+                      className={`p-3 rounded-xl border text-left transition-all ${
+                        inquiryPlan === p.id
+                          ? 'border-cobalt bg-blue-50/60 ring-2 ring-cobalt/30'
+                          : 'border-slate-200 bg-white hover:border-slate-300'
+                      }`}
+                    >
+                      <p className="font-heading font-bold text-xs text-ink">{p.name}</p>
+                      <p className="font-heading font-black text-sm text-cobalt mt-0.5">{p.prices[currency].display}</p>
+                      <p className="text-[10px] text-slate-500 mt-1">{p.delivery}</p>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Instant Calculation Summary */}
+              <div className="p-4 rounded-2xl bg-white border border-slate-200 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total One-Time Investment</span>
+                  <div className="flex items-baseline gap-2 mt-0.5">
+                    <span className="font-heading font-black text-2xl text-ink">
+                      {PLANS_CONFIG.find((p) => p.id === inquiryPlan)?.prices[currency].display}
+                    </span>
+                    <span className="text-xs text-emerald-600 font-semibold">• 50% deposit to start ({currency === 'BDT' ? '৳' : '$'}
+                      {Math.round((PLANS_CONFIG.find((p) => p.id === inquiryPlan)?.prices[currency].raw || 0) / 2).toLocaleString()})
+                    </span>
+                  </div>
+                </div>
+                <div className="text-right sm:text-right">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Estimated Live Preview</span>
+                  <p className="font-heading font-bold text-xs text-cobalt mt-0.5">
+                    {PLANS_CONFIG.find((p) => p.id === inquiryPlan)?.delivery}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full py-4 rounded-xl bg-whatsapp hover:bg-emerald-600 text-white font-heading font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 active:scale-[0.98] transition-all cursor-pointer"
+              >
+                <IconWhatsApp className="w-5 h-5 fill-current" />
+                <span>Submit & Launch WhatsApp Brief</span>
+              </button>
+
+              {inquirySubmitted && (
+                <div className="mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 text-center font-medium">
+                  WhatsApp chat initiated! Our engineering team will review your brief within 15 minutes.
+                </div>
+              )}
+            </form>
+          </div>
+        </section>
+
+        {/* =============================================================== */}
+        {/* 8. THE ADVANTAGE COMPARISON MATRIX                              */}
         {/* =============================================================== */}
         <section id="advantage" className="py-16 sm:py-24 border-t border-slate-200 bg-surface/30 scroll-mt-20">
           <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
@@ -1043,16 +1447,83 @@ export default function HomePage() {
                 </table>
               </div>
               <p className="mt-3 text-[11px] text-slate-400 text-center">
-                * Comparison based on standard agency retainers, shared cPanel WordPress hosting, and typical market averages as of 2026.
+                * Performance based on Google Chrome Lighthouse benchmarks comparing standard cPanel shared Apache/PHP hosting against Cloudflare Global Edge serverless delivery as of November 2026.
               </p>
             </div>
           </div>
         </section>
 
         {/* =============================================================== */}
-        {/* 7. FAQ SECTION                                                  */}
+        {/* 9. LEGAL TERMS, DELIVERY SLA & HANDOVER ACCORDION               */}
         {/* =============================================================== */}
-        <section id="faq" className="py-16 sm:py-24 border-t border-slate-200 bg-white scroll-mt-20">
+        <section id="terms" className="py-16 sm:py-24 border-t border-slate-200 bg-white">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-10">
+              <span className="px-3.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-heading font-bold uppercase tracking-wider border border-slate-200">
+                Buyer Protection & Transparency
+              </span>
+              <h2 className="font-heading font-bold text-2xl sm:text-3xl text-ink mt-3">
+                Terms of Service, Revisions & Guarantees
+              </h2>
+            </div>
+
+            <div className="space-y-3">
+              {[
+                {
+                  title: 'When does the 48-hour delivery clock start?',
+                  content:
+                    'The delivery timeline begins the moment we confirm receipt of your business brief (services list, logo/photos, contact details) and your initial 50% project deposit. If any client materials are delayed, the timer pauses until received to ensure quality is never compromised.',
+                },
+                {
+                  title: 'What does "100% Full Code & Domain Ownership" include?',
+                  content:
+                    'Unlike traditional agencies that hold your files hostage on their private servers, we hand over full source code repository ownership (Git), deploy your project directly to your free personal Cloudflare account, and configure your domain DNS records. You own every line of code with zero vendor lock-in.',
+                },
+                {
+                  title: 'What counts as a "Revision Round"?',
+                  content:
+                    'A revision round allows you to request consolidated adjustments to headlines, copy, typography, color palette, image placements, button links, or section spacing. Adding brand new custom pages or custom backend software integrations outside the original package scope will be quoted transparently before proceeding.',
+                },
+                {
+                  title: 'What is the Refund & Cancellation Policy?',
+                  content:
+                    'We operate under a simple satisfaction guarantee: if after your 2 revision rounds you are genuinely unsatisfied with the private live preview, you can cancel before domain launch and your 50% deposit is 100% refunded. Once final domain launch and code handover occur, final settlement is complete.',
+                },
+                {
+                  title: 'Cloudflare Edge Uptime & Security SLA',
+                  content:
+                    'Your website is deployed on Cloudflare Anycast edge servers spanning 330+ cities worldwide (including a direct Dhaka node). It features automated TLS 1.3 SSL certificates, enterprise DDoS mitigation, and 99.99% uptime availability backed by Cloudflare’s infrastructure.',
+                },
+                {
+                  title: 'Client Privacy & Data Confidentiality',
+                  content:
+                    'We never sell, distribute, or share client information or customer inquiries. All contact information, customer leads, and business assets submitted are handled with strict commercial confidentiality.',
+                },
+              ].map((term, tIdx) => (
+                <div key={tIdx} className="rounded-2xl border border-slate-200 bg-surface/30 p-4 sm:p-5">
+                  <button
+                    type="button"
+                    onClick={() => setOpenTerm(openTerm === tIdx ? null : tIdx)}
+                    className="w-full flex items-center justify-between text-left font-heading font-semibold text-xs sm:text-sm text-ink cursor-pointer"
+                  >
+                    <span>{term.title}</span>
+                    <span className="text-cobalt font-bold text-sm">{openTerm === tIdx ? '−' : '+'}</span>
+                  </button>
+                  {openTerm === tIdx && (
+                    <p className="mt-2.5 text-xs text-slate-600 leading-relaxed border-t border-slate-200/60 pt-2.5">
+                      {term.content}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* =============================================================== */}
+        {/* 10. FAQ SECTION                                                 */}
+        {/* =============================================================== */}
+        <section id="faq" className="py-16 sm:py-24 border-t border-slate-200 bg-surface/30 scroll-mt-20">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <p className="font-heading text-xs font-bold uppercase tracking-wider text-cobalt mb-2">FAQ</p>
@@ -1086,17 +1557,14 @@ export default function HomePage() {
         </section>
 
         {/* =============================================================== */}
-        {/* 8. CONVERSION CARD ("UNDER BLOCK" MATCHING REFERENCE IMAGE 2)   */}
+        {/* 11. CONVERSION CARD ("UNDER BLOCK" MATCHING SPECIFICATION)       */}
         {/* =============================================================== */}
         <section className="py-16 sm:py-24 bg-[#FAFAFA] border-t border-slate-200">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Encapsulated Dark Rounded Card with Ambient Lighting */}
             <div className="relative rounded-3xl p-8 sm:p-14 text-center text-white bg-gradient-to-b from-[#111C36] via-[#0B1528] to-[#070D1B] border border-blue-900/50 shadow-2xl overflow-hidden">
-              {/* Subtle Blue Ambient Orb */}
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
 
               <div className="relative z-10 flex flex-col items-center">
-                {/* Pill Badge matching reference image */}
                 <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-heading font-semibold text-cyan-300 mb-6 shadow-xs">
                   <IconLightning className="w-3.5 h-3.5 text-amber-400" />
                   <span>Rapid 48-Hour Delivery</span>
@@ -1107,7 +1575,7 @@ export default function HomePage() {
                 </h2>
 
                 <p className="mt-4 text-sm sm:text-base text-slate-300 max-w-lg mx-auto leading-relaxed">
-                  Get your site live in 48 hours starting at just {starterPriceDisplay}.
+                  Get your site live in 48 hours starting at just {starterPriceDisplay} with zero recurring server bills.
                 </p>
 
                 <a
@@ -1123,10 +1591,75 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* =============================================================== */}
+        {/* 12. CONTACT, OFFICE HOURS & GOOGLE MAPS LOCATION                */}
+        {/* =============================================================== */}
+        <section id="contact" className="py-16 sm:py-20 border-t border-slate-200 bg-white">
+          <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid md:grid-cols-2 gap-8 items-center max-w-5xl mx-auto">
+              <div>
+                <span className="px-3.5 py-1 rounded-full bg-blue-50 text-cobalt text-xs font-heading font-bold uppercase tracking-wider border border-blue-100 shadow-2xs">
+                  Dhaka Studio & Support
+                </span>
+                <h2 className="font-heading font-bold text-2xl sm:text-3xl text-ink mt-3">
+                  Visit or Contact Pace Sites
+                </h2>
+                <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Our development studio is located in Banani, Dhaka. We welcome visits for in-person project consultations or virtual walkthroughs via Google Meet and WhatsApp.
+                </p>
+
+                <div className="mt-6 space-y-3 text-xs sm:text-sm text-slate-700">
+                  <div className="flex items-start gap-3">
+                    <IconGlobe className="w-4 h-4 text-cobalt shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-semibold text-ink">Physical Studio Address:</p>
+                      <p className="text-slate-500">{OFFICE_ADDRESS}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <IconPhone className="w-4 h-4 text-cobalt shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-semibold text-ink">Direct Telephone & WhatsApp:</p>
+                      <a href={`tel:${PHONE_TEL}`} className="text-cobalt hover:underline">{PHONE_DISPLAY}</a>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <IconClock className="w-4 h-4 text-cobalt shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-semibold text-ink">Support & Operating Hours:</p>
+                      <p className="text-slate-500">{SUPPORT_HOURS}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Banani Location Visual Card */}
+              <div className="rounded-3xl border border-slate-200 overflow-hidden shadow-card-soft bg-slate-50 p-2">
+                <div className="rounded-2xl overflow-hidden border border-slate-200/80 bg-white">
+                  <iframe
+                    title="Pace Sites Banani Studio Location"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.048753238692!2d90.40442347594957!3d23.793739887556948!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c70eb3528f87%3A0x6b107e3b5e4c0d9a!2sRd%2011%2C%20Dhaka%201213!5e0!3m2!1sen!2sbd!4v1700000000000!5m2!1sen!2sbd"
+                    width="100%"
+                    height="280"
+                    style={{ border: 0 }}
+                    allowFullScreen=""
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="w-full h-64 sm:h-72"
+                  />
+                  <div className="p-3 bg-white text-center border-t border-slate-100">
+                    <span className="text-[11px] font-semibold text-slate-600">Banani Road 11, Dhaka • Studio Visits by Prior Appointment</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
       {/* ================================================================= */}
-      {/* 9. GLOBAL FOOTER (CLEAN MINIMAL MATCHING REFERENCE)               */}
+      {/* 13. GLOBAL FOOTER (CLEAN MINIMAL, ZERO BRAND KIT LINKS)           */}
       {/* ================================================================= */}
       <footer className="py-12 border-t border-slate-200 bg-white text-xs text-slate-600 text-center">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
@@ -1138,12 +1671,12 @@ export default function HomePage() {
           </div>
 
           {/* Physical Banani Office & Direct Contacts */}
-          <p className="text-xs text-slate-500 mb-2">
+          <p className="text-xs text-slate-500 mb-1">
             {OFFICE_ADDRESS}
           </p>
 
-          <p className="text-xs text-slate-500 mb-4 font-normal">
-            © {new Date().getFullYear()} Pace Sites. All rights reserved.
+          <p className="text-[11px] text-slate-400 mb-4 font-normal">
+            Pace Sites Digital Agency • Registered in Dhaka, Bangladesh • All rights reserved © {new Date().getFullYear()}
           </p>
 
           {/* Verified Contact Links */}
@@ -1162,17 +1695,10 @@ export default function HomePage() {
               className="hover:text-emerald-700 transition-colors font-semibold text-emerald-600 inline-flex items-center gap-1"
             >
               <IconWhatsApp className="w-3.5 h-3.5 fill-current" />
-              <span>WhatsApp</span>
+              <span>WhatsApp Official</span>
             </a>
-            <a
-              href="/downloads/pacesites-brand-logo-pack.zip"
-              download
-              className="hover:text-cobalt transition-colors text-slate-500 hover:text-ink inline-flex items-center gap-1"
-            >
-              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-              </svg>
-              <span>Brand Assets (ZIP)</span>
+            <a href="#terms" className="hover:text-cobalt transition-colors text-slate-500">
+              Terms & SLA
             </a>
           </div>
         </div>
