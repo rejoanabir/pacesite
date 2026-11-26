@@ -1,8 +1,8 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'Pace Sites — Blazing-Fast Websites for Businesses in Bangladesh',
-  description: 'Custom, high-converting websites for businesses in Bangladesh starting at ৳2,999. Live in 48 hours.',
+  title: 'Pace Sites — Blazing-Fast Websites for Modern Businesses',
+  description: 'Custom, high-converting websites engineered for speed and conversions. Delivered in 48 hours with ৳0 mandatory hosting bills.',
   icons: {
     icon: '/logo-mark.svg',
   },
