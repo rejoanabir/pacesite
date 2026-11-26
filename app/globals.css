@@ -137,6 +137,12 @@
   animation: rocketBob 3.5s ease-in-out infinite;
 }
 
+/* Dot grid matrix background */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(100, 116, 139, 0.16) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
 /* Hide scrollbar for touch swiper */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
