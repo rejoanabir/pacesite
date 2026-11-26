@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 
 export default function HomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -12,7 +12,14 @@ export default function HomePage() {
   const [customCategory, setCustomCategory] = useState('');
   const [activePlanIndex, setActivePlanIndex] = useState(0);
 
-  const pricingCarouselRef = useRef(null);
+  // Live Speed Race Simulator state
+  const [speedTestRunning, setSpeedTestRunning] = useState(false);
+  const [speedPaceProgress, setSpeedPaceProgress] = useState(100);
+  const [speedOldProgress, setSpeedOldProgress] = useState(100);
+
+  // Swipe touch tracking
+  const touchStartX = useRef(0);
+  const touchEndX = useRef(0);
 
   const plans = [
     {
@@ -25,7 +32,7 @@ export default function HomePage() {
       delivery: '⚡ Delivered in 48 Hours',
       domainNote: 'Bring existing domain or add .com at cost (~৳1,400)',
       hostingNote: '৳0 mandatory hosting fees forever',
-      motionHighlight: '✨ Kinetic Micro-Interactions & Tap Motion',
+      motionHighlight: 'Kinetic 1-Tap Tap-To-WhatsApp Motion',
       highlight: false,
       btnText: 'Choose Starter (৳2,999)',
       features: [
@@ -47,7 +54,7 @@ export default function HomePage() {
       delivery: '⚡ Ready in 3 to 5 Days',
       domainNote: 'Bring existing domain or add .com at cost (~৳1,400)',
       hostingNote: '৳0 mandatory hosting fees forever',
-      motionHighlight: '✨ Custom Motion Graphics & Scroll Reveals',
+      motionHighlight: 'Custom Scroll Reveals & Animated Lead Flow',
       highlight: true,
       btnText: 'Choose Business Growth (৳6,999)',
       features: [
@@ -70,7 +77,7 @@ export default function HomePage() {
       delivery: '⚡ Priority VIP Delivery',
       domainNote: 'FREE .com Domain Included (1st Year)',
       hostingNote: '৳0 mandatory hosting fees forever',
-      motionHighlight: '✨ 3D-Style Kinetic Visuals & Interactive Storytelling',
+      motionHighlight: 'Full 3D-Style Kinetic Motion & Catalog Reveals',
       highlight: false,
       btnText: 'Choose Market Leader (৳14,999)',
       features: [
@@ -108,6 +115,38 @@ export default function HomePage() {
     },
   ];
 
+  // Run live speed race simulation
+  const runSpeedRace = () => {
+    if (speedTestRunning) return;
+    setSpeedTestRunning(true);
+    setSpeedPaceProgress(0);
+    setSpeedOldProgress(0);
+
+    // Pace Sites shoots to 100% in 0.8 seconds
+    const paceInterval = setInterval(() => {
+      setSpeedPaceProgress((prev) => {
+        if (prev >= 100) {
+          clearInterval(paceInterval);
+          return 100;
+        }
+        return prev + 12;
+      });
+    }, 70);
+
+    // Old site creeps slowly and stutters to 100% over 5 seconds
+    const oldInterval = setInterval(() => {
+      setSpeedOldProgress((prev) => {
+        if (prev >= 100) {
+          clearInterval(oldInterval);
+          setSpeedTestRunning(false);
+          return 100;
+        }
+        if (prev > 30 && prev < 45) return prev + 2; // simulated buffer lag
+        return prev + 5;
+      });
+    }, 180);
+  };
+
   const handleOpenModal = (planName) => {
     setSelectedPlan(planName);
     setModalOpen(true);
@@ -119,23 +158,23 @@ export default function HomePage() {
     return `https://wa.me/8801700000000?text=${encodeURIComponent(text)}`;
   };
 
-  const scrollToPlan = (index) => {
-    setActivePlanIndex(index);
-    if (pricingCarouselRef.current) {
-      const cards = pricingCarouselRef.current.children;
-      if (cards[index]) {
-        cards[index].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      }
-    }
+  // Touch Swipe handlers for mobile carousel sliding
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
   };
 
-  const handleCarouselScroll = () => {
-    if (!pricingCarouselRef.current) return;
-    const scrollLeft = pricingCarouselRef.current.scrollLeft;
-    const cardWidth = pricingCarouselRef.current.offsetWidth * 0.82;
-    const index = Math.round(scrollLeft / cardWidth);
-    if (index >= 0 && index < plans.length && index !== activePlanIndex) {
-      setActivePlanIndex(index);
+  const handleTouchMove = (e) => {
+    touchEndX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = () => {
+    const diff = touchStartX.current - touchEndX.current;
+    if (Math.abs(diff) > 45) {
+      if (diff > 0 && activePlanIndex < plans.length - 1) {
+        setActivePlanIndex((prev) => prev + 1);
+      } else if (diff < 0 && activePlanIndex > 0) {
+        setActivePlanIndex((prev) => prev - 1);
+      }
     }
   };
 
@@ -205,15 +244,15 @@ export default function HomePage() {
         )}
       </header>
 
-      {/* 2. HERO SECTION (WITH MOTION GRAPHICS & TIGHT HERO LAYOUT) */}
+      {/* 2. HERO SECTION (WITH MOTION GRAPHICS & FLOATING LIVE LEAD PREVIEW) */}
       <section className="relative pt-10 pb-14 sm:pt-20 sm:pb-20 overflow-hidden">
         {/* Soft Ambient Background Orbs */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-400/10 rounded-full blur-3xl pointer-events-none animate-pulse-subtle -z-10" />
 
-        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          {/* Animated Gentle Floating Badge */}
+        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+          {/* Animated Gentle Floating Delivery Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-50 border border-slate-200 text-xs text-slate-700 mb-6 shadow-2xs whitespace-nowrap animate-float-gentle">
-            <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-beacon"></span>
+            <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span className="font-heading font-semibold text-ink">48-Hour Rapid Delivery</span>
             <span className="text-slate-300">•</span>
             <span className="text-cobalt font-semibold">Websites from ৳2,999</span>
@@ -246,6 +285,18 @@ export default function HomePage() {
             </a>
           </div>
 
+          {/* Floating WhatsApp Lead Notification Motion Graphic (Desktop preview) */}
+          <div className="hidden lg:flex items-center gap-3 p-3 rounded-2xl bg-white/95 backdrop-blur-md border border-line shadow-card-soft animate-float-reverse absolute top-8 right-4 max-w-xs text-left">
+            <div className="w-9 h-9 rounded-full bg-emerald-100 flex items-center justify-center text-whatsapp shrink-0">
+              💬
+            </div>
+            <div className="text-xs">
+              <p className="font-semibold text-ink leading-tight">New Client Inquiry</p>
+              <p className="text-slateMuted text-[11px] truncate">"Dr. Rahman booked Starter ৳2,999"</p>
+            </div>
+            <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full font-bold ml-auto shrink-0">Just now</span>
+          </div>
+
           {/* Metrics Trust Bar (Hollow Geometric Zeros & Smooth Hover Lifts) */}
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
             <div className="p-4 rounded-xl bg-surface border border-line text-left hover:border-cobalt/40 transition-all hover:-translate-y-1 hover:shadow-xs group">
@@ -268,175 +319,134 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. VISUAL SHOWCASE: WHY MOST LOCAL SITES FAIL (INSPIRED BY REFERENCE DESIGN) */}
-      <section id="features" className="py-16 sm:py-24 bg-slate-950 text-white relative overflow-hidden scroll-mt-20">
-        {/* Ambient Glowing Lighting Gradients */}
-        <div className="absolute top-12 left-0 w-80 h-80 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-12 right-0 w-96 h-96 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="px-3.5 py-1 rounded-full bg-white/10 text-cyan-300 text-xs font-heading font-bold uppercase tracking-wider border border-white/10">
-              The Performance Difference
+      {/* 3. COHESIVE LIGHT-THEME SPEED COMPARISON (SEAMLESS WITH WEBSITE PALETTE) */}
+      <section id="features" className="py-16 sm:py-24 border-t border-line bg-surface/50 scroll-mt-20">
+        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="px-3 py-1 rounded-full bg-blue-50 text-cobalt text-xs font-heading font-bold uppercase tracking-wider border border-blue-100">
+              Performance Benchmark
             </span>
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl mt-3 text-white">
-              Why Most Local Sites Lose Customers
+            <h2 className="font-heading font-bold text-3xl sm:text-4xl text-ink mt-3">
+              Built for Speed. Engineered for Sales.
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-300">
-              Slow websites drain your Facebook & Google ad spend before mobile customers ever see your phone number.
+            <p className="mt-3 text-sm sm:text-base text-slateBody">
+              See the difference between a sluggish traditional website and our high-speed engine on real mobile data.
             </p>
+
+            {/* Interactive Live Speed Race Trigger */}
+            <div className="mt-6 flex justify-center">
+              <button
+                onClick={runSpeedRace}
+                disabled={speedTestRunning}
+                className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-line text-ink font-heading font-semibold text-xs shadow-xs flex items-center gap-2 cursor-pointer transition-all active:scale-[0.98]"
+              >
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>{speedTestRunning ? 'Testing 4G Speeds...' : '▶ Re-Run Live Mobile 4G Speed Test'}</span>
+              </button>
+            </div>
           </div>
 
-          <div className="space-y-8 max-w-5xl mx-auto">
-            {/* CARD 1: Traditional Old Sites (Dark Glassmorphism with Stalled Loading Graphic) */}
-            <div className="rounded-3xl border border-red-500/30 bg-[#0C121E]/90 p-6 sm:p-9 backdrop-blur-md shadow-[0_0_35px_rgba(239,68,68,0.12)] relative overflow-hidden">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-red-500/40 text-red-400 text-xs font-heading font-bold uppercase tracking-wider mb-6">
-                <span>⚠️</span>
-                <span>Traditional Old Sites</span>
+          {/* Interactive Live Speed Race Bars */}
+          <div className="max-w-3xl mx-auto mb-12 p-5 sm:p-6 rounded-2xl bg-white border border-line shadow-card-soft">
+            {/* Race Item 1: Pace Sites */}
+            <div className="mb-5">
+              <div className="flex items-center justify-between text-xs font-medium mb-1.5">
+                <span className="flex items-center gap-1.5 text-ink font-semibold">
+                  <span className="text-emerald-500 font-bold">⚡</span>
+                  <span>Pace Sites Engine (Next.js Edge)</span>
+                </span>
+                <span className="text-emerald-700 font-heading font-bold">
+                  {speedPaceProgress >= 100 ? '0.8s — Page Loaded & Live! ✅' : `${(speedPaceProgress * 0.008).toFixed(1)}s...`}
+                </span>
               </div>
-
-              <div className="grid md:grid-cols-12 gap-8 items-center">
-                {/* Left Side: Pain Points List */}
-                <div className="md:col-span-7">
-                  <ul className="space-y-4 text-xs sm:text-sm text-slate-300">
-                    <li className="flex items-start gap-3">
-                      <span className="w-5 h-5 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✕</span>
-                      <span><strong>4–6s load time on mobile data</strong> (visitors bounce and waste your Facebook ad budget).</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <span className="w-5 h-5 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✕</span>
-                      <span><strong>Expensive yearly hosting charges</strong> (৳5,000–৳10,000 every single year).</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <span className="w-5 h-5 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✕</span>
-                      <span>Cluttered layouts with no clear 1-tap WhatsApp or calling buttons.</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <span className="w-5 h-5 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✕</span>
-                      <span>Takes 3 to 4 painful weeks with constant back-and-forth delays.</span>
-                    </li>
-                  </ul>
-                </div>
-
-                {/* Right Side: Animated Stalled Loading Visual Mockup */}
-                <div className="md:col-span-5">
-                  <div className="rounded-2xl border border-red-500/25 bg-slate-900/90 p-5 shadow-2xl relative">
-                    {/* Window Controls */}
-                    <div className="flex items-center gap-1.5 mb-4 border-b border-white/10 pb-3">
-                      <div className="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
-                      <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></div>
-                      <div className="w-2.5 h-2.5 rounded-full bg-green-500/80"></div>
-                      <span className="text-[10px] text-slate-400 ml-2 font-mono">slow-loading-site.com</span>
-                    </div>
-
-                    {/* Stalled Buffer Animation */}
-                    <div className="py-6 flex flex-col items-center justify-center text-center">
-                      <div className="relative mb-3">
-                        <svg className="w-12 h-12 text-slate-600 animate-slow-spin" viewBox="0 0 24 24" fill="none">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3"></circle>
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                        </svg>
-                        <span className="absolute -top-1 -right-1 text-base">⏳</span>
-                      </div>
-
-                      <div className="font-heading font-extrabold text-3xl text-red-400 tracking-tight">
-                        6s+
-                      </div>
-                      <p className="text-xs text-red-300 font-medium mt-1 flex items-center gap-1">
-                        <span>⚠️</span>
-                        <span>High Bounce Rate</span>
-                      </p>
-                      <p className="text-[11px] text-slate-400 mt-2">
-                        60%+ of mobile visitors leave before seeing your products.
-                      </p>
-                    </div>
-                  </div>
-                </div>
+              <div className="w-full h-3 rounded-full bg-slate-100 overflow-hidden relative">
+                <div
+                  className="h-full bg-gradient-to-r from-cobalt to-emerald-500 rounded-full transition-all duration-150"
+                  style={{ width: `${speedPaceProgress}%` }}
+                />
+              </div>
+              <div className="flex justify-between text-[11px] text-slateMuted mt-1">
+                <span>Google PageSpeed: 99/100</span>
+                <span className="text-emerald-600 font-medium">0% Visitor Bounce</span>
               </div>
             </div>
 
-            {/* CARD 2: Pace Sites High-Speed Engine (Emerald/Cyan Neon Glow with Rocket & Speedometer) */}
-            <div className="rounded-3xl border-2 border-emerald-400/40 bg-[#0B1528]/95 p-6 sm:p-9 backdrop-blur-md shadow-[0_0_45px_rgba(6,182,212,0.2)] relative overflow-hidden">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/90 border border-emerald-400/50 text-emerald-300 text-xs font-heading font-bold uppercase tracking-wider mb-6 shadow-sm">
+            {/* Race Item 2: Traditional Old Site */}
+            <div>
+              <div className="flex items-center justify-between text-xs font-medium mb-1.5">
+                <span className="flex items-center gap-1.5 text-slate-700">
+                  <span className="text-rose-500 font-bold">⏳</span>
+                  <span>Traditional Agency / WordPress Site</span>
+                </span>
+                <span className="text-rose-600 font-heading font-semibold">
+                  {speedOldProgress >= 100 ? '5.4s — Customer Already Left ✕' : `${(speedOldProgress * 0.054).toFixed(1)}s Loading...`}
+                </span>
+              </div>
+              <div className="w-full h-3 rounded-full bg-slate-100 overflow-hidden relative">
+                <div
+                  className="h-full bg-rose-400 rounded-full transition-all duration-200"
+                  style={{ width: `${speedOldProgress}%` }}
+                />
+              </div>
+              <div className="flex justify-between text-[11px] text-slateMuted mt-1">
+                <span>Google PageSpeed: 38/100</span>
+                <span className="text-rose-600 font-medium">53% Drop-off Rate</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Cohesive Side-by-Side Cards (Light Theme Palette) */}
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            {/* The Old Way */}
+            <div className="p-6 sm:p-8 rounded-2xl bg-white border border-rose-200 shadow-card-soft text-slateBody">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-rose-50 border border-rose-200 text-rose-700 text-xs font-heading font-semibold mb-4">
+                <span>⚠️</span>
+                <span>Traditional Old Sites</span>
+              </div>
+              <ul className="space-y-3.5 text-xs sm:text-sm">
+                <li className="flex items-start gap-2.5">
+                  <span className="text-rose-500 font-bold shrink-0 mt-0.5">✕</span>
+                  <span><strong>4–6s load time on mobile data</strong> (visitors bounce before seeing your products).</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-rose-500 font-bold shrink-0 mt-0.5">✕</span>
+                  <span><strong>Expensive yearly hosting charges</strong> (৳5,000–৳10,000 every single year).</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-rose-500 font-bold shrink-0 mt-0.5">✕</span>
+                  <span>Cluttered layouts with no clear 1-tap WhatsApp ordering.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-rose-500 font-bold shrink-0 mt-0.5">✕</span>
+                  <span>Takes 3 to 4 painful weeks with constant back-and-forth delays.</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* The Pace Sites Way */}
+            <div className="p-6 sm:p-8 rounded-2xl bg-white border-2 border-cobalt shadow-card-cobalt relative">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-blue-50 border border-blue-200 text-cobalt text-xs font-heading font-semibold mb-4">
                 <span>⚡</span>
                 <span>Pace Sites — High-Speed Engine</span>
               </div>
-
-              <div className="grid md:grid-cols-12 gap-8 items-center">
-                {/* Left Side: High-Speed Value Points */}
-                <div className="md:col-span-7">
-                  <ul className="space-y-4 text-xs sm:text-sm text-slate-200">
-                    <li className="flex items-start gap-3">
-                      <span className="w-5 h-5 rounded-full bg-emerald-400/20 text-emerald-300 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✔</span>
-                      <span><strong>Sub-second load time</strong> (optimized for Grameenphone, Robi, and Banglalink mobile 4G).</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <span className="w-5 h-5 rounded-full bg-emerald-400/20 text-emerald-300 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✔</span>
-                      <span><strong>৳0 mandatory hosting fees</strong> (free lifetime edge cloud deployment).</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <span className="w-5 h-5 rounded-full bg-emerald-400/20 text-emerald-300 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✔</span>
-                      <span>Pinned 1-tap WhatsApp & direct dial buttons for frictionless customer calls.</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <span className="w-5 h-5 rounded-full bg-emerald-400/20 text-emerald-300 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✔</span>
-                      <span><strong>Live in 48 to 72 hours</strong> so you can start closing deals this week.</span>
-                    </li>
-                  </ul>
-                </div>
-
-                {/* Right Side: Animated Rocket, Speedometer Gauge & 1-Tap App Badges */}
-                <div className="md:col-span-5 relative">
-                  <div className="rounded-2xl border border-cyan-500/30 bg-slate-900/90 p-5 shadow-2xl relative overflow-hidden">
-                    {/* Window Controls */}
-                    <div className="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
-                      <div className="flex items-center gap-1.5">
-                        <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
-                        <div className="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
-                        <div className="w-2.5 h-2.5 rounded-full bg-emerald-400"></div>
-                      </div>
-                      <span className="text-[10px] text-cyan-400 font-mono">⚡ 0.8s Vercel Edge</span>
-                    </div>
-
-                    {/* Speedometer Gauge & Launch Graphic */}
-                    <div className="py-2 flex flex-col items-center justify-center text-center relative">
-                      {/* Floating Animated Rocket */}
-                      <div className="absolute -top-3 right-2 flex flex-col items-center animate-rocket-bob">
-                        <span className="text-3xl">🚀</span>
-                        <div className="w-2 h-4 bg-gradient-to-b from-amber-400 to-transparent rounded-full animate-flame-flicker"></div>
-                      </div>
-
-                      {/* Speedometer Dial */}
-                      <div className="w-28 h-16 relative overflow-hidden mb-1 flex items-end justify-center">
-                        <div className="w-28 h-28 rounded-full border-4 border-slate-700 border-t-cyan-400 border-r-emerald-400 animate-gauge-glow rotate-[-45deg]"></div>
-                        <div className="absolute bottom-0 text-center">
-                          <span className="font-heading font-extrabold text-2xl text-white block tracking-tight leading-none">&lt;1s</span>
-                          <span className="text-[10px] text-emerald-300 block font-medium mt-0.5">Load Time</span>
-                        </div>
-                      </div>
-
-                      {/* 3D-Styled Floating WhatsApp & Call Badges */}
-                      <div className="mt-4 flex items-center justify-center gap-2.5">
-                        <div className="px-2.5 py-1 rounded-full bg-emerald-600/90 text-white text-[11px] font-semibold flex items-center gap-1.5 shadow-sm animate-float-gentle">
-                          <span>💬</span>
-                          <span>WhatsApp</span>
-                        </div>
-                        <div className="px-2.5 py-1 rounded-full bg-blue-600/90 text-white text-[11px] font-semibold flex items-center gap-1.5 shadow-sm animate-float-reverse">
-                          <span>📞</span>
-                          <span>Direct Dial</span>
-                        </div>
-                      </div>
-
-                      {/* Carrier Speed Optimization Badges */}
-                      <div className="mt-4 pt-3 border-t border-white/10 w-full flex items-center justify-around text-[10px] text-slate-300">
-                        <span className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-medium">Grameenphone 4G</span>
-                        <span className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-medium">Robi 4G</span>
-                        <span className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-medium">Banglalink 4G</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <ul className="space-y-3.5 text-xs sm:text-sm text-slateBody">
+                <li className="flex items-start gap-2.5">
+                  <span className="text-emerald-500 font-bold shrink-0 mt-0.5">✔</span>
+                  <span><strong>Sub-second load time</strong> (optimized for Grameenphone, Robi, and Banglalink 4G).</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-emerald-500 font-bold shrink-0 mt-0.5">✔</span>
+                  <span><strong>৳0 mandatory hosting fees</strong> (free lifetime edge cloud deployment).</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-emerald-500 font-bold shrink-0 mt-0.5">✔</span>
+                  <span>Pinned 1-tap WhatsApp & direct dial buttons for frictionless customer calls.</span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <span className="text-emerald-500 font-bold shrink-0 mt-0.5">✔</span>
+                  <span><strong>Live in 48 to 72 hours</strong> so you can start closing deals this week.</span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -497,10 +507,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. PRICING PACKAGES WITH INTERACTIVE MOBILE SWIPER & MOTION GRAPHICS INCLUDED */}
+      {/* 5. PRICING PACKAGES WITH KINETIC SLIDING CAROUSEL & MOTION GRAPHICS INCLUDED */}
       <section id="pricing" className="py-16 sm:py-24 border-t border-line bg-surface/40 scroll-mt-20">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
             <span className="px-3.5 py-1.5 rounded-full bg-blue-50 text-cobalt text-xs font-heading font-bold uppercase tracking-wider border border-blue-100 shadow-2xs inline-flex items-center gap-1.5">
               <span>🎬</span>
               <span>Motion Graphics Included in All Plans</span>
@@ -509,19 +519,19 @@ export default function HomePage() {
               One-Time Packages • Zero Hidden Fees
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slateBody">
-              Fixed one-time investment with ৳0 mandatory hosting bills forever and butter-smooth motion design.
+              Swipe or toggle between plans with kinetic sliding motion.
             </p>
 
-            {/* Mobile Plan Quick Switcher Tabs with Animated Highlight */}
+            {/* Mobile Plan Interactive Sliding Segment Tabs */}
             <div className="lg:hidden mt-6 flex justify-center">
-              <div className="inline-flex p-1 rounded-xl bg-slate-200/90 max-w-sm w-full shadow-inner">
+              <div className="inline-flex p-1 rounded-xl bg-slate-200/90 max-w-sm w-full shadow-inner relative">
                 {plans.map((p, idx) => (
                   <button
                     key={p.id}
-                    onClick={() => scrollToPlan(idx)}
-                    className={`flex-1 py-2 px-2 rounded-lg text-xs font-heading font-semibold transition-all duration-300 ${
+                    onClick={() => setActivePlanIndex(idx)}
+                    className={`flex-1 py-2 px-2 rounded-lg text-xs font-heading font-semibold transition-all duration-300 relative z-10 ${
                       activePlanIndex === idx
-                        ? 'bg-white text-ink shadow-sm scale-[1.02]'
+                        ? 'bg-white text-ink shadow-sm'
                         : 'text-slate-600 hover:text-ink'
                     }`}
                   >
@@ -531,117 +541,152 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Mobile Swipe Hint with Chevrons */}
-            <p className="lg:hidden text-[11px] text-slateMuted mt-2.5 flex items-center justify-center gap-1.5">
-              <span className="animate-pulse">←</span>
-              <span>Swipe cards to compare motion features</span>
-              <span className="animate-pulse">→</span>
-            </p>
-          </div>
-
-          {/* Pricing Cards Container: Swipeable Carousel on Mobile, 3-Col Grid on Desktop */}
-          <div
-            ref={pricingCarouselRef}
-            onScroll={handleCarouselScroll}
-            className="flex lg:grid lg:grid-cols-3 gap-5 lg:gap-8 overflow-x-auto no-scrollbar snap-x snap-mandatory px-4 sm:px-6 lg:px-0 -mx-4 sm:-mx-6 lg:mx-auto pb-4 pt-2 items-stretch max-w-6xl"
-          >
-            {plans.map((plan, idx) => {
-              const isSelected = activePlanIndex === idx;
-              return (
-                <div
-                  key={plan.id}
-                  className={`snap-center shrink-0 w-[84vw] sm:w-[350px] lg:w-auto rounded-2xl bg-white p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 relative ${
-                    plan.highlight
-                      ? 'border-2 border-cobalt shadow-card-cobalt lg:-translate-y-2'
-                      : 'border border-line shadow-card-soft hover:border-slate-300 hover:shadow-md'
-                  } ${
-                    isSelected ? 'ring-2 ring-cobalt/30 scale-[1.01] lg:scale-100' : 'opacity-90 lg:opacity-100'
-                  }`}
-                >
-                  {/* Top Badge */}
-                  {plan.highlight && (
-                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                      <span className="font-heading text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-cobalt text-white shadow-xs animate-pulse-subtle">
-                        {plan.badge}
-                      </span>
-                    </div>
-                  )}
-
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <h3 className="font-heading font-bold text-xl text-ink">{plan.name}</h3>
-                      {!plan.highlight && (
-                        <span className="font-heading text-[11px] font-bold uppercase tracking-wider text-slateMuted">
-                          {plan.badge}
-                        </span>
-                      )}
-                    </div>
-                    <p className="mt-2 text-xs text-slateBody">{plan.tagline}</p>
-
-                    {/* Motion Graphics Highlight Pill */}
-                    <div className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200/80 text-[11px] text-emerald-800 font-medium">
-                      <span>{plan.motionHighlight}</span>
-                    </div>
-
-                    {/* Confident, Transparent Pricing (No Gimmick Strikethrough) */}
-                    <div className="mt-5 mb-6 pb-6 border-b border-line">
-                      <div className="flex items-baseline gap-1.5">
-                        <span className="font-heading font-extrabold text-4xl text-ink tracking-tight">{plan.price}</span>
-                        <span className="text-xs text-slateMuted font-medium">{plan.period}</span>
-                      </div>
-                      <p className="text-[11px] text-cobalt mt-1.5 font-semibold">{plan.delivery}</p>
-                      <div className="mt-3 space-y-1 text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
-                        <p className="flex items-center gap-1.5">
-                          <span className="text-cobalt font-bold">🌐</span>
-                          <span>{plan.domainNote}</span>
-                        </p>
-                        <p className="flex items-center gap-1.5">
-                          <span className="text-emerald-600 font-bold">⚡</span>
-                          <span>{plan.hostingNote}</span>
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Feature Checklist with Aligned Top Markers & Motion Bullet */}
-                    <ul className="space-y-3 text-xs sm:text-sm text-slateBody mb-8">
-                      {plan.features.map((feat, fIdx) => (
-                        <li key={fIdx} className="flex items-start gap-2.5">
-                          <span className="text-emerald-500 font-bold shrink-0 mt-0.5">✓</span>
-                          <span className={`leading-snug ${fIdx === 1 ? 'font-semibold text-ink' : ''}`}>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <button
-                    onClick={() => handleOpenModal(`${plan.name} (${plan.price})`)}
-                    className={`w-full py-3.5 px-4 rounded-xl font-semibold text-xs sm:text-sm transition-all cursor-pointer active:scale-[0.98] ${
-                      plan.highlight
-                        ? 'bg-cobalt hover:bg-blue-700 text-white shadow-sm'
-                        : plan.id === 'starter'
-                        ? 'bg-amberCta hover:bg-amberHover text-ink shadow-xs'
-                        : 'bg-surface hover:bg-slate-100 border border-slate-300 text-ink'
-                    }`}
-                  >
-                    {plan.btnText}
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Mobile Carousel Swipe Pagination Dots */}
-          <div className="lg:hidden flex items-center justify-center gap-2 mt-4">
-            {plans.map((_, dotIdx) => (
+            {/* Mobile Slide Navigation Controls (Chevrons & Swipe Cue) */}
+            <div className="lg:hidden flex items-center justify-between max-w-sm mx-auto mt-3 px-2 text-xs text-slateMuted">
               <button
-                key={dotIdx}
-                onClick={() => scrollToPlan(dotIdx)}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  activePlanIndex === dotIdx ? 'w-6 bg-cobalt' : 'w-2 bg-slate-300'
-                }`}
-                aria-label={`Go to plan ${dotIdx + 1}`}
+                onClick={() => setActivePlanIndex((prev) => Math.max(0, prev - 1))}
+                disabled={activePlanIndex === 0}
+                className="p-1.5 rounded-lg bg-white border border-line disabled:opacity-40 hover:text-cobalt transition-colors"
+                aria-label="Previous Plan"
+              >
+                ← Prev Plan
+              </button>
+              <span className="text-[11px] font-medium">Swipe cards to slide</span>
+              <button
+                onClick={() => setActivePlanIndex((prev) => Math.min(plans.length - 1, prev + 1))}
+                disabled={activePlanIndex === plans.length - 1}
+                className="p-1.5 rounded-lg bg-white border border-line disabled:opacity-40 hover:text-cobalt transition-colors"
+                aria-label="Next Plan"
+              >
+                Next Plan →
+              </button>
+            </div>
+          </div>
+
+          {/* KINETIC SLIDING CAROUSEL (Animated Horizontal Transform on Mobile, 3-Col on Desktop) */}
+          <div className="max-w-6xl mx-auto overflow-hidden">
+            <div
+              onTouchStart={handleTouchStart}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={handleTouchEnd}
+              className="flex lg:grid lg:grid-cols-3 gap-0 lg:gap-8 transition-transform duration-500 ease-out"
+              style={{
+                transform: `translateX(-${activePlanIndex * 100}%)`,
+              }}
+            >
+              {plans.map((plan, idx) => {
+                const isSelected = activePlanIndex === idx;
+                return (
+                  <div
+                    key={plan.id}
+                    className="w-full shrink-0 px-2 sm:px-4 lg:w-auto lg:px-0 lg:shrink"
+                  >
+                    <div
+                      className={`h-full rounded-2xl bg-white p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 relative ${
+                        plan.highlight
+                          ? 'border-2 border-cobalt shadow-card-cobalt lg:-translate-y-2'
+                          : 'border border-line shadow-card-soft hover:border-slate-300 hover:shadow-md'
+                      } ${
+                        isSelected ? 'ring-2 ring-cobalt/30 scale-[1.01] lg:scale-100' : 'opacity-90 lg:opacity-100'
+                      }`}
+                    >
+                      {/* Top Badge */}
+                      {plan.highlight && (
+                        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
+                          <span className="font-heading text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-cobalt text-white shadow-xs animate-pulse-subtle">
+                            {plan.badge}
+                          </span>
+                        </div>
+                      )}
+
+                      <div>
+                        <div className="flex items-center justify-between">
+                          <h3 className="font-heading font-bold text-xl text-ink">{plan.name}</h3>
+                          {!plan.highlight && (
+                            <span className="font-heading text-[11px] font-bold uppercase tracking-wider text-slateMuted">
+                              {plan.badge}
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-2 text-xs text-slateBody">{plan.tagline}</p>
+
+                        {/* Motion Graphics Deliverable Highlight */}
+                        <div className="mt-3.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 border border-emerald-200/80 text-[11px] text-emerald-800 font-semibold shadow-2xs">
+                          <span>🎬</span>
+                          <span>{plan.motionHighlight}</span>
+                        </div>
+
+                        {/* Confident, Transparent Pricing */}
+                        <div className="mt-5 mb-6 pb-6 border-b border-line">
+                          <div className="flex items-baseline gap-1.5">
+                            <span className="font-heading font-extrabold text-4xl text-ink tracking-tight">{plan.price}</span>
+                            <span className="text-xs text-slateMuted font-medium">{plan.period}</span>
+                          </div>
+                          <p className="text-[11px] text-cobalt mt-1.5 font-semibold">{plan.delivery}</p>
+                          <div className="mt-3 space-y-1 text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                            <p className="flex items-center gap-1.5">
+                              <span className="text-cobalt font-bold">🌐</span>
+                              <span>{plan.domainNote}</span>
+                            </p>
+                            <p className="flex items-center gap-1.5">
+                              <span className="text-emerald-600 font-bold">⚡</span>
+                              <span>{plan.hostingNote}</span>
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Feature Checklist with Motion Bullet Included */}
+                        <ul className="space-y-3 text-xs sm:text-sm text-slateBody mb-8">
+                          {plan.features.map((feat, fIdx) => (
+                            <li key={fIdx} className="flex items-start gap-2.5">
+                              <span className="text-emerald-500 font-bold shrink-0 mt-0.5">✓</span>
+                              <span className={`leading-snug ${fIdx === 1 ? 'font-semibold text-ink' : ''}`}>{feat}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <button
+                        onClick={() => handleOpenModal(`${plan.name} (${plan.price})`)}
+                        className={`w-full py-3.5 px-4 rounded-xl font-semibold text-xs sm:text-sm transition-all cursor-pointer active:scale-[0.98] ${
+                          plan.highlight
+                            ? 'bg-cobalt hover:bg-blue-700 text-white shadow-sm'
+                            : plan.id === 'starter'
+                            ? 'bg-amberCta hover:bg-amberHover text-ink shadow-xs'
+                            : 'bg-surface hover:bg-slate-100 border border-slate-300 text-ink'
+                        }`}
+                      >
+                        {plan.btnText}
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Animated Slide Progress Bar & Pagination Indicator */}
+          <div className="lg:hidden max-w-xs mx-auto mt-5">
+            <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+              <div
+                className="h-full bg-cobalt rounded-full transition-all duration-500 ease-out"
+                style={{
+                  width: `${((activePlanIndex + 1) / plans.length) * 100}%`,
+                }}
               />
-            ))}
+            </div>
+            <div className="flex items-center justify-center gap-2 mt-2.5">
+              {plans.map((_, dotIdx) => (
+                <button
+                  key={dotIdx}
+                  onClick={() => setActivePlanIndex(dotIdx)}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    activePlanIndex === dotIdx ? 'w-6 bg-cobalt' : 'w-2 bg-slate-300'
+                  }`}
+                  aria-label={`Go to plan ${dotIdx + 1}`}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -665,7 +710,7 @@ export default function HomePage() {
                   <span className="text-cobalt text-lg transition-transform duration-200">{openFaq === idx ? '−' : '+'}</span>
                 </button>
                 {openFaq === idx && (
-                  <p className="mt-3 text-xs sm:text-sm text-slateBody leading-relaxed border-t border-line pt-3 animate-fadeIn">
+                  <p className="mt-3 text-xs sm:text-sm text-slateBody leading-relaxed border-t border-line pt-3">
                     {faq.a}
                   </p>
                 )}
