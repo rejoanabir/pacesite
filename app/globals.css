@@ -8,13 +8,22 @@
   }
 }
 
-/* Motion Graphics Keyframes & Animations */
+/* World-Class Motion Graphics Keyframes */
 @keyframes floatGentle {
   0%, 100% {
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(5px);
   }
 }
 
@@ -29,12 +38,56 @@
   }
 }
 
-@keyframes shimmerGlow {
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes flameFlicker {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scaleY(0.92) scaleX(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.22) scaleX(1.08);
+  }
+}
+
+@keyframes rocketBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-1deg);
+  }
+}
+
+@keyframes gaugeGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(6, 182, 212, 0.8));
+  }
+}
+
+@keyframes pulseBeacon {
   0% {
-    background-position: -200% 0;
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
   }
   100% {
-    background-position: 200% 0;
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
   }
 }
 
@@ -42,8 +95,33 @@
   animation: floatGentle 4s ease-in-out infinite;
 }
 
+.animate-float-reverse {
+  animation: floatReverse 4.5s ease-in-out infinite;
+}
+
 .animate-pulse-subtle {
   animation: pulseSubtle 3s ease-in-out infinite;
+}
+
+.animate-slow-spin {
+  animation: slowSpin 3.5s linear infinite;
+}
+
+.animate-flame-flicker {
+  animation: flameFlicker 0.4s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.animate-rocket-bob {
+  animation: rocketBob 3.5s ease-in-out infinite;
+}
+
+.animate-gauge-glow {
+  animation: gaugeGlow 2.5s ease-in-out infinite;
+}
+
+.animate-beacon {
+  animation: pulseBeacon 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 /* Hide scrollbar for touch swiper */
