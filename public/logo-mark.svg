@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="paceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <!-- Background Rounded Shield -->
+  <rect width="100" height="100" rx="22" fill="#0B0F19"/>
+  <!-- Velocity Stem (Left bar) -->
+  <rect x="24" y="24" width="13" height="52" rx="6.5" fill="url(#paceGrad)"/>
+  <!-- Forward Velocity Chevron Top -->
+  <path d="M43 24 H64 C73 24 80 30 80 39 C80 48 73 54 64 54 H43 Z" fill="url(#paceGrad)"/>
+  <!-- Cutout to create the P loop -->
+  <path d="M43 35 H61 C64 35 67 37 67 39 C67 41 64 43 61 43 H43 Z" fill="#0B0F19"/>
+  <!-- Speed Dash Accent -->
+  <rect x="43" y="63" width="22" height="13" rx="6.5" fill="#F59E0B"/>
+</svg>
