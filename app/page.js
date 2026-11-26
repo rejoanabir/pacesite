@@ -7,10 +7,8 @@ import { useState, useRef, useEffect } from 'react';
 // =====================================================================
 const CANONICAL_DOMAIN = 'https://pacesites.pages.dev';
 const WHATSAPP_RAW = '8801870633866';
-const PHONE_DISPLAY = '+880 1870-633866';
-const PHONE_TEL = '+8801870633866';
-const EMAIL_CONTACT = 'hello@pacesites.com';
-const OFFICE_ADDRESS = 'House 42, Road 11, Block D, Banani, Dhaka-1213, Bangladesh';
+const EMAIL_CONTACT = 'veltusstudio@gmail.com';
+const LOCATION_NOTE = '100% Remote Digital Studio • Serving Clients Across Bangladesh & Worldwide';
 const SUPPORT_HOURS = 'Saturday – Thursday: 9:00 AM – 10:00 PM BST | Friday: 2:00 PM – 10:00 PM BST';
 
 const PLANS_CONFIG = [
@@ -49,7 +47,7 @@ const PLANS_CONFIG = [
       'Kinetic Micro-Interactions & 1-Tap Animated Buttons',
       '1-Click WhatsApp & Direct Phone Call Routing',
       'Sub-Second Load Time (<800ms LCP on 4G Networks)',
-      'Google Search & Maps Location Integration',
+      'Google Search & Search Visibility Setup',
       '48-Hour Live Delivery Guarantee',
       '2 Full Rounds of Iterative Revisions Included',
       'Full Code & Git Repository Handover',
@@ -89,7 +87,7 @@ const PLANS_CONFIG = [
       'Up to 5 Custom High-Converting Pages',
       'Custom Motion Graphics & Scroll-Reveal Visuals',
       'Attention-Grabbing WhatsApp Lead Pulse Buttons',
-      'Google Maps Integration & Local SEO Ranking Setup',
+      'Local SEO Ranking & Search Visibility Setup',
       'Interactive Lead Inquiry Form with Instant Routing',
       'Sub-Second Load Time (<800ms LCP on 4G Networks)',
       '1 Month Free Post-Launch Content Updates Included',
@@ -192,27 +190,11 @@ function IconWhatsApp({ className = 'w-4 h-4' }) {
   );
 }
 
-function IconPhone({ className = 'w-4 h-4' }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-    </svg>
-  );
-}
-
 function IconArrowRight({ className = 'w-4 h-4' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <line x1="5" y1="12" x2="19" y2="12" />
       <polyline points="12 5 19 12 12 19" />
-    </svg>
-  );
-}
-
-function IconShield({ className = 'w-4 h-4' }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
     </svg>
   );
 }
@@ -358,7 +340,7 @@ export default function HomePage() {
     const text = `Hi Pace Sites! I would like to inquire about a website project:
 • Name: ${inquiryName.trim()}
 • Phone/WhatsApp: ${inquiryPhone.trim()}
-• Business/Clinic: ${inquiryBusiness.trim() || 'N/A'}
+• Business Details: ${inquiryBusiness.trim() || 'N/A'}
 • Selected Package: ${chosenPlan.name} (${chosenPlan.prices[currency].display})
 Please share the next steps and private preview timeline!`;
 
@@ -445,7 +427,6 @@ Please share the next steps and private preview timeline!`;
             } font-medium text-slate-600 transition-all`}
           >
             <a href="#how-it-works" className="hover:text-cobalt transition-colors">How It Works</a>
-            <a href="#portfolio" className="hover:text-cobalt transition-colors">Portfolio</a>
             <a href="#pricing" className="hover:text-cobalt transition-colors flex items-center gap-1.5">
               <span>Packages</span>
               <span className="font-heading text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-blue-50 text-cobalt border border-blue-100">
@@ -453,6 +434,7 @@ Please share the next steps and private preview timeline!`;
               </span>
             </a>
             <a href="#advantage" className="hover:text-cobalt transition-colors">The Advantage</a>
+            <a href="#inquiry" className="hover:text-cobalt transition-colors">Instant Quote</a>
             <a href="#faq" className="hover:text-cobalt transition-colors">FAQ</a>
             <a href="#contact" className="hover:text-cobalt transition-colors">Contact</a>
           </nav>
@@ -501,22 +483,15 @@ Please share the next steps and private preview timeline!`;
           }`}
         >
           <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt">How It Works</a>
-          <a href="#portfolio" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt">Portfolio & Live Samples</a>
           <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt flex items-center justify-between">
             <span>Packages</span>
             <span className="font-heading text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-cobalt">Starts {starterPriceDisplay}</span>
           </a>
           <a href="#advantage" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt">The Advantage</a>
+          <a href="#inquiry" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt">Instant Quote</a>
           <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt">FAQ</a>
-          <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt">Contact & Location</a>
+          <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt">Contact</a>
           <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
-            <a
-              href={`tel:${PHONE_TEL}`}
-              className="w-full py-2.5 rounded-xl border border-slate-200 text-slate-800 text-xs font-semibold flex items-center justify-center gap-2 hover:bg-slate-50 transition-colors"
-            >
-              <IconPhone className="w-3.5 h-3.5 text-cobalt" />
-              <span>Call {PHONE_DISPLAY}</span>
-            </a>
             <a
               href={`https://wa.me/${WHATSAPP_RAW}?text=${encodeURIComponent('Hi Pace Sites! I want to build a website.')}`}
               target="_blank"
@@ -569,17 +544,17 @@ Please share the next steps and private preview timeline!`;
                 <IconArrowRight className="w-4 h-4 text-cyan-200" />
               </a>
               <a
-                href="#portfolio"
+                href="#inquiry"
                 className="w-full sm:w-auto px-7 py-3.5 sm:py-4 rounded-xl sm:rounded-2xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-heading font-semibold text-sm sm:text-base transition-all active:scale-[0.98] inline-flex items-center justify-center gap-2 shadow-xs cursor-pointer"
               >
-                <span>View Sample Work</span>
+                <span>Get Instant Quote</span>
               </a>
             </div>
 
             {/* Industry Relevance Micro-Showcase */}
             <div className="mt-12 pt-8 border-t border-slate-200/60 max-w-4xl mx-auto">
               <p className="text-[11px] font-heading font-semibold uppercase tracking-wider text-slate-500 mb-3.5">
-                Engineered For High-Converting Local Businesses
+                Engineered For High-Converting Businesses
               </p>
               <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
                 {[
@@ -603,241 +578,7 @@ Please share the next steps and private preview timeline!`;
         </section>
 
         {/* =============================================================== */}
-        {/* 3. LIVE PORTFOLIO & CASE STUDIES (ADDRESSES CONVERSION GAP)     */}
-        {/* =============================================================== */}
-        <section id="portfolio" className="py-16 sm:py-24 border-t border-slate-200 bg-white scroll-mt-20">
-          <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-14">
-              <span className="px-3.5 py-1 rounded-full bg-blue-50 text-cobalt text-xs font-heading font-bold uppercase tracking-wider border border-blue-100 shadow-2xs">
-                Proven Live Results
-              </span>
-              <h2 className="font-heading font-bold text-3xl sm:text-4xl text-ink mt-3">
-                Featured Client Work & Case Studies
-              </h2>
-              <p className="mt-3 text-sm sm:text-base text-slate-600">
-                Explore how high-speed engineering and 1-tap WhatsApp funnels generate real client appointments and revenue.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-              {/* Case Study 1: Clinic */}
-              <div className="rounded-3xl border border-slate-200 bg-surface/40 hover:border-cobalt/40 transition-all hover:-translate-y-1 shadow-card-soft overflow-hidden flex flex-col justify-between">
-                <div>
-                  <div className="bg-slate-900 p-5 text-white flex items-center justify-between border-b border-slate-800">
-                    <div>
-                      <span className="text-[10px] uppercase font-heading font-bold tracking-wider text-cyan-300">Healthcare & Clinic</span>
-                      <h3 className="font-heading font-bold text-lg text-white mt-0.5">Apex Dental Care Banani</h3>
-                    </div>
-                    <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold border border-emerald-500/30">
-                      0.6s LCP
-                    </span>
-                  </div>
-                  <div className="p-6">
-                    <div className="flex items-center gap-3 mb-4 text-xs font-semibold text-slate-700">
-                      <span className="px-2 py-1 rounded-md bg-white border border-slate-200">99 Google PageSpeed</span>
-                      <span className="px-2 py-1 rounded-md bg-white border border-slate-200">4.2x Patient Leads</span>
-                    </div>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      Replaced a bloated 6-second WordPress site with a sub-second Next.js landing page. Patients book appointments directly via WhatsApp without filling clunky 10-field forms.
-                    </p>
-                    <ul className="mt-4 space-y-1.5 text-xs text-slate-700">
-                      <li className="flex items-center gap-2">
-                        <IconCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>1-Tap Doctor Appointment Routing</span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <IconCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>Banani Google Maps Direction Embed</span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <IconCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>Treatment Pricing Transparency</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-                <div className="p-6 pt-0 border-t border-slate-100 bg-white">
-                  <div className="pt-4 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-slate-500">Delivered in 48 Hours</span>
-                    <span className="text-xs font-bold text-cobalt">Starter Package</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Case Study 2: Cafe / F&B */}
-              <div className="rounded-3xl border border-slate-200 bg-surface/40 hover:border-cobalt/40 transition-all hover:-translate-y-1 shadow-card-soft overflow-hidden flex flex-col justify-between">
-                <div>
-                  <div className="bg-slate-900 p-5 text-white flex items-center justify-between border-b border-slate-800">
-                    <div>
-                      <span className="text-[10px] uppercase font-heading font-bold tracking-wider text-amber-300">Food & Beverage</span>
-                      <h3 className="font-heading font-bold text-lg text-white mt-0.5">Artisan Roasters Gulshan</h3>
-                    </div>
-                    <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold border border-emerald-500/30">
-                      0.7s LCP
-                    </span>
-                  </div>
-                  <div className="p-6">
-                    <div className="flex items-center gap-3 mb-4 text-xs font-semibold text-slate-700">
-                      <span className="px-2 py-1 rounded-md bg-white border border-slate-200">100% Core Web Vitals</span>
-                      <span className="px-2 py-1 rounded-md bg-white border border-slate-200">3.8x Delivery Orders</span>
-                    </div>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      Custom 5-page specialty cafe experience with kinetic drink reveals, seasonal menu showcase, and 1-click WhatsApp table reservation & bean delivery dispatch.
-                    </p>
-                    <ul className="mt-4 space-y-1.5 text-xs text-slate-700">
-                      <li className="flex items-center gap-2">
-                        <IconCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>Interactive Kinetic Menu Gallery</span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <IconCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>Direct WhatsApp Table Booking</span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <IconCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>Curated High-Res Coffee Photography</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-                <div className="p-6 pt-0 border-t border-slate-100 bg-white">
-                  <div className="pt-4 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-slate-500">Delivered in 4 Days</span>
-                    <span className="text-xs font-bold text-cobalt">Business Growth</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Case Study 3: B2B / Logistics */}
-              <div className="rounded-3xl border border-slate-200 bg-surface/40 hover:border-cobalt/40 transition-all hover:-translate-y-1 shadow-card-soft overflow-hidden flex flex-col justify-between">
-                <div>
-                  <div className="bg-slate-900 p-5 text-white flex items-center justify-between border-b border-slate-800">
-                    <div>
-                      <span className="text-[10px] uppercase font-heading font-bold tracking-wider text-cyan-300">B2B & Supply Chain</span>
-                      <h3 className="font-heading font-bold text-lg text-white mt-0.5">Prime Logistics Express</h3>
-                    </div>
-                    <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold border border-emerald-500/30">
-                      0.5s TTFB
-                    </span>
-                  </div>
-                  <div className="p-6">
-                    <div className="flex items-center gap-3 mb-4 text-xs font-semibold text-slate-700">
-                      <span className="px-2 py-1 rounded-md bg-white border border-slate-200">Zero Hosting Bills</span>
-                      <span className="px-2 py-1 rounded-md bg-white border border-slate-200">Corporate Authority</span>
-                    </div>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      Complete corporate platform for an air & sea freight forwarding agency. Includes shipment inquiry forms, fleet capability showcases, and instant WhatsApp quoting.
-                    </p>
-                    <ul className="mt-4 space-y-1.5 text-xs text-slate-700">
-                      <li className="flex items-center gap-2">
-                        <IconCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>Instant Freight Quotation Funnel</span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <IconCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>Direct Telephone & WhatsApp Escalation</span>
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <IconCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span>Full Source Code Transferred to Client</span>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-                <div className="p-6 pt-0 border-t border-slate-100 bg-white">
-                  <div className="pt-4 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-slate-500">Delivered in 7 Days</span>
-                    <span className="text-xs font-bold text-cobalt">Market Leader</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* =============================================================== */}
-        {/* 4. CLIENT TESTIMONIALS & REVIEWS                                */}
-        {/* =============================================================== */}
-        <section className="py-16 sm:py-24 border-t border-slate-200 bg-surface/30">
-          <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-14">
-              <span className="px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-heading font-bold uppercase tracking-wider border border-emerald-200/80 shadow-2xs">
-                Verified Client Feedback
-              </span>
-              <h2 className="font-heading font-bold text-3xl sm:text-4xl text-ink mt-3">
-                Trusted by Ambitious Business Owners
-              </h2>
-              <p className="mt-3 text-sm sm:text-base text-slate-600">
-                Read direct reviews from local doctors, restaurateurs, and company founders who switched to Pace Sites.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-              <div className="p-6 sm:p-7 rounded-3xl bg-white border border-slate-200 shadow-card-soft">
-                <div className="flex items-center gap-1 text-amber-400 mb-3">
-                  {[...Array(5)].map((_, i) => (
-                    <IconStar key={i} className="w-4 h-4 fill-current text-amber-400" />
-                  ))}
-                </div>
-                <p className="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
-                  &ldquo;Traditional agencies quoted us ৳35,000 and 4 weeks. Pace Sites delivered our full clinic landing page in 48 hours for ৳6,999. Over 70% of our new patient bookings now come directly through the WhatsApp button.&rdquo;
-                </p>
-                <div className="mt-5 pt-4 border-t border-slate-100 flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-blue-100 text-cobalt flex items-center justify-center font-heading font-bold text-xs">
-                    DR
-                  </div>
-                  <div>
-                    <h4 className="font-heading font-semibold text-xs sm:text-sm text-ink">Dr. Kazi Mahfuzur Rahman</h4>
-                    <p className="text-[11px] text-slate-500">Chief Surgeon, Apex Dental Banani</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-6 sm:p-7 rounded-3xl bg-white border border-slate-200 shadow-card-soft">
-                <div className="flex items-center gap-1 text-amber-400 mb-3">
-                  {[...Array(5)].map((_, i) => (
-                    <IconStar key={i} className="w-4 h-4 fill-current text-amber-400" />
-                  ))}
-                </div>
-                <p className="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
-                  &ldquo;Our previous WordPress site took 6 seconds to open on 4G and kept crashing on mobile. Our new Pace Sites page opens in under a second. The kinetic animations look high-end without slowing down the phone.&rdquo;
-                </p>
-                <div className="mt-5 pt-4 border-t border-slate-100 flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-heading font-bold text-xs">
-                    TA
-                  </div>
-                  <div>
-                    <h4 className="font-heading font-semibold text-xs sm:text-sm text-ink">Tanvir Ahmed</h4>
-                    <p className="text-[11px] text-slate-500">Co-Founder, Artisan Roasters Gulshan</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-6 sm:p-7 rounded-3xl bg-white border border-slate-200 shadow-card-soft">
-                <div className="flex items-center gap-1 text-amber-400 mb-3">
-                  {[...Array(5)].map((_, i) => (
-                    <IconStar key={i} className="w-4 h-4 fill-current text-amber-400" />
-                  ))}
-                </div>
-                <p className="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
-                  &ldquo;The ৳0 monthly hosting is real. We haven&apos;t spent a single penny on hosting since launch. The 100% code ownership handed over via GitHub made our internal IT team very happy.&rdquo;
-                </p>
-                <div className="mt-5 pt-4 border-t border-slate-100 flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-heading font-bold text-xs">
-                    SK
-                  </div>
-                  <div>
-                    <h4 className="font-heading font-semibold text-xs sm:text-sm text-ink">Shahriar Kabir</h4>
-                    <p className="text-[11px] text-slate-500">Managing Director, Prime Logistics Express</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* =============================================================== */}
-        {/* 5. HOW IT WORKS (SIMPLE 3-STEP PROCESS)                         */}
+        {/* 3. HOW IT WORKS (SIMPLE 3-STEP PROCESS)                         */}
         {/* =============================================================== */}
         <section id="how-it-works" className="py-16 sm:py-24 border-t border-slate-200 bg-white scroll-mt-20">
           <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
@@ -894,7 +635,7 @@ Please share the next steps and private preview timeline!`;
         </section>
 
         {/* =============================================================== */}
-        {/* 6. TRANSPARENT PRICING PACKAGES                                 */}
+        {/* 4. TRANSPARENT PRICING PACKAGES                                 */}
         {/* =============================================================== */}
         <section id="pricing" className="pt-20 sm:pt-28 pb-16 sm:pb-24 border-t border-slate-200 bg-[#FAFAFA] scroll-mt-28 sm:scroll-mt-36 overflow-x-clip">
           <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
@@ -954,14 +695,14 @@ Please share the next steps and private preview timeline!`;
                 Fixed exchange equivalents for local and international clients. No currency conversion markups.
               </p>
 
-              {/* SYNCED TIER SELECTOR TABS WITH W3C ARIA KEYBOARD NAVIGATION */}
-              <div className="mt-5 flex justify-center">
+              {/* TWO-LINE PRICING TIER SELECTOR TAB BAR (MATCHING USER SPECIFICATION) */}
+              <div className="mt-5 flex justify-center px-2">
                 <div
                   ref={tablistRef}
                   role="tablist"
                   aria-label="Select Pricing Tier"
                   onKeyDown={handleTablistKeyDown}
-                  className="flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl bg-white border border-slate-200 shadow-2xs select-none max-w-full"
+                  className="grid grid-cols-3 items-center w-full max-w-[440px] p-1.5 rounded-2xl bg-white border border-slate-200 shadow-2xs select-none gap-1"
                 >
                   {PLANS_CONFIG.map((p, idx) => (
                     <button
@@ -971,13 +712,18 @@ Please share the next steps and private preview timeline!`;
                       aria-selected={activePlanIndex === idx}
                       aria-controls={`tabpanel-${p.id}`}
                       onClick={() => setActivePlanIndex(idx)}
-                      className={`min-h-[38px] px-3 sm:px-4 rounded-xl font-heading font-bold text-xs transition-all cursor-pointer ${
+                      className={`flex flex-col items-center justify-center py-2 px-1.5 rounded-xl transition-all cursor-pointer text-center ${
                         activePlanIndex === idx
                           ? 'bg-cobalt text-white shadow-xs'
                           : 'text-slate-600 hover:text-ink hover:bg-slate-50'
                       }`}
                     >
-                      {p.tabLabel} ({p.prices[currency].display})
+                      <span className="font-heading font-bold text-[11px] sm:text-xs leading-tight whitespace-nowrap">{p.tabLabel}</span>
+                      <span className={`text-[10px] sm:text-[11px] leading-tight font-medium mt-0.5 whitespace-nowrap ${
+                        activePlanIndex === idx ? 'text-blue-100' : 'text-slate-500'
+                      }`}>
+                        {p.prices[currency].display}
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -1110,7 +856,7 @@ Please share the next steps and private preview timeline!`;
                         {plan.highlight && (
                           <div className="absolute top-0 left-1/2 -translate-x-1/2 z-30">
                             <span className="font-heading text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full bg-cobalt text-white shadow-md flex items-center gap-1.5 whitespace-nowrap">
-                              <IconStar className="w-3 h-3 text-amber-300 fill-current" />
+                              <IconStar className="w-3.5 h-3.5 text-amber-300 fill-current" />
                               <span>{plan.badge}</span>
                             </span>
                           </div>
@@ -1224,7 +970,7 @@ Please share the next steps and private preview timeline!`;
                   How Payment Works: 50% Deposit to Start • 50% Upon Final Approval
                 </p>
                 <p className="text-[11px] text-slate-500">
-                  Accepted Methods: <span className="font-semibold text-slate-800">bKash Merchant, Nagad, Direct Bank Transfer, Visa / Mastercard</span>. Digital VAT invoice & receipt provided for every order. 100% deposit refund if your live preview is not approved during revision rounds.
+                  Accepted Methods: <span className="font-semibold text-slate-800">bKash, Nagad, Direct Bank Transfer, Visa / Mastercard</span>. Digital invoice & receipt provided for every order. 100% deposit refund if your live preview is not approved during revision rounds.
                 </p>
               </div>
             </div>
@@ -1232,7 +978,7 @@ Please share the next steps and private preview timeline!`;
         </section>
 
         {/* =============================================================== */}
-        {/* 7. INTERACTIVE LEAD INQUIRY & PROJECT CALCULATOR FORM           */}
+        {/* 5. INTERACTIVE LEAD INQUIRY & PROJECT CALCULATOR FORM           */}
         {/* =============================================================== */}
         <section id="inquiry" className="py-16 sm:py-24 border-t border-slate-200 bg-white">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1259,7 +1005,7 @@ Please share the next steps and private preview timeline!`;
                     required
                     value={inquiryName}
                     onChange={(e) => setInquiryName(e.target.value)}
-                    placeholder="e.g. Dr. Kazi Rahman"
+                    placeholder="e.g. Tanvir Ahmed"
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-ink focus:outline-none focus:ring-2 focus:ring-cobalt/40"
                   />
                 </div>
@@ -1272,7 +1018,7 @@ Please share the next steps and private preview timeline!`;
                     required
                     value={inquiryPhone}
                     onChange={(e) => setInquiryPhone(e.target.value)}
-                    placeholder="e.g. 01870-633866"
+                    placeholder="e.g. 01712-345678"
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-ink focus:outline-none focus:ring-2 focus:ring-cobalt/40"
                   />
                 </div>
@@ -1286,7 +1032,7 @@ Please share the next steps and private preview timeline!`;
                   type="text"
                   value={inquiryBusiness}
                   onChange={(e) => setInquiryBusiness(e.target.value)}
-                  placeholder="e.g. Apex Dental Clinic — Teeth whitening, implants, general checkups"
+                  placeholder="e.g. Specialty Dental Care — Teeth whitening, implants, general checkups"
                   className="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-ink focus:outline-none focus:ring-2 focus:ring-cobalt/40"
                 />
               </div>
@@ -1354,7 +1100,7 @@ Please share the next steps and private preview timeline!`;
         </section>
 
         {/* =============================================================== */}
-        {/* 8. THE ADVANTAGE COMPARISON MATRIX                              */}
+        {/* 6. THE ADVANTAGE COMPARISON MATRIX                              */}
         {/* =============================================================== */}
         <section id="advantage" className="py-16 sm:py-24 border-t border-slate-200 bg-surface/30 scroll-mt-20">
           <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
@@ -1454,7 +1200,7 @@ Please share the next steps and private preview timeline!`;
         </section>
 
         {/* =============================================================== */}
-        {/* 9. LEGAL TERMS, DELIVERY SLA & HANDOVER ACCORDION               */}
+        {/* 7. LEGAL TERMS, DELIVERY SLA & HANDOVER ACCORDION               */}
         {/* =============================================================== */}
         <section id="terms" className="py-16 sm:py-24 border-t border-slate-200 bg-white">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1521,7 +1267,7 @@ Please share the next steps and private preview timeline!`;
         </section>
 
         {/* =============================================================== */}
-        {/* 10. FAQ SECTION                                                 */}
+        {/* 8. FAQ SECTION                                                  */}
         {/* =============================================================== */}
         <section id="faq" className="py-16 sm:py-24 border-t border-slate-200 bg-surface/30 scroll-mt-20">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1557,7 +1303,7 @@ Please share the next steps and private preview timeline!`;
         </section>
 
         {/* =============================================================== */}
-        {/* 11. CONVERSION CARD ("UNDER BLOCK" MATCHING SPECIFICATION)       */}
+        {/* 9. CONVERSION CARD ("UNDER BLOCK" MATCHING SPECIFICATION)        */}
         {/* =============================================================== */}
         <section className="py-16 sm:py-24 bg-[#FAFAFA] border-t border-slate-200">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1593,64 +1339,70 @@ Please share the next steps and private preview timeline!`;
         </section>
 
         {/* =============================================================== */}
-        {/* 12. CONTACT, OFFICE HOURS & GOOGLE MAPS LOCATION                */}
+        {/* 10. CONTACT & DIRECT CONSULTATION (100% REMOTE DIGITAL STUDIO)  */}
         {/* =============================================================== */}
         <section id="contact" className="py-16 sm:py-20 border-t border-slate-200 bg-white">
           <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid md:grid-cols-2 gap-8 items-center max-w-5xl mx-auto">
-              <div>
-                <span className="px-3.5 py-1 rounded-full bg-blue-50 text-cobalt text-xs font-heading font-bold uppercase tracking-wider border border-blue-100 shadow-2xs">
-                  Dhaka Studio & Support
-                </span>
-                <h2 className="font-heading font-bold text-2xl sm:text-3xl text-ink mt-3">
-                  Visit or Contact Pace Sites
-                </h2>
-                <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Our development studio is located in Banani, Dhaka. We welcome visits for in-person project consultations or virtual walkthroughs via Google Meet and WhatsApp.
-                </p>
+            <div className="max-w-3xl mx-auto text-center">
+              <span className="px-3.5 py-1 rounded-full bg-blue-50 text-cobalt text-xs font-heading font-bold uppercase tracking-wider border border-blue-100 shadow-2xs">
+                100% Remote Digital Studio
+              </span>
+              <h2 className="font-heading font-bold text-2xl sm:text-3xl text-ink mt-3">
+                Get in Touch with Pace Sites
+              </h2>
+              <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xl mx-auto">
+                We operate as a fully remote digital agency serving clients across Bangladesh and worldwide. We respond within 15 minutes during operating hours for project briefs, live preview walkthroughs, and technical support.
+              </p>
 
-                <div className="mt-6 space-y-3 text-xs sm:text-sm text-slate-700">
-                  <div className="flex items-start gap-3">
-                    <IconGlobe className="w-4 h-4 text-cobalt shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-semibold text-ink">Physical Studio Address:</p>
-                      <p className="text-slate-500">{OFFICE_ADDRESS}</p>
+              <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+                <a
+                  href={`https://wa.me/${WHATSAPP_RAW}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-5 rounded-2xl border border-slate-200 bg-surface/40 hover:border-emerald-500/50 hover:bg-emerald-50/20 transition-all flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center gap-2 text-emerald-600 mb-2">
+                      <IconWhatsApp className="w-5 h-5 fill-current" />
+                      <span className="font-heading font-bold text-xs uppercase tracking-wider">WhatsApp</span>
                     </div>
+                    <p className="font-heading font-bold text-sm text-ink">Instant Chat</p>
+                    <p className="text-[11px] text-slate-500 mt-1">Average response &lt; 15 mins</p>
                   </div>
-                  <div className="flex items-start gap-3">
-                    <IconPhone className="w-4 h-4 text-cobalt shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-semibold text-ink">Direct Telephone & WhatsApp:</p>
-                      <a href={`tel:${PHONE_TEL}`} className="text-cobalt hover:underline">{PHONE_DISPLAY}</a>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <IconClock className="w-4 h-4 text-cobalt shrink-0 mt-0.5" />
-                    <div>
-                      <p className="font-semibold text-ink">Support & Operating Hours:</p>
-                      <p className="text-slate-500">{SUPPORT_HOURS}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                  <span className="text-xs text-emerald-600 font-semibold mt-4 inline-flex items-center gap-1">
+                    Open Chat <IconArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </a>
 
-              {/* Banani Location Visual Card */}
-              <div className="rounded-3xl border border-slate-200 overflow-hidden shadow-card-soft bg-slate-50 p-2">
-                <div className="rounded-2xl overflow-hidden border border-slate-200/80 bg-white">
-                  <iframe
-                    title="Pace Sites Banani Studio Location"
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.048753238692!2d90.40442347594957!3d23.793739887556948!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c70eb3528f87%3A0x6b107e3b5e4c0d9a!2sRd%2011%2C%20Dhaka%201213!5e0!3m2!1sen!2sbd!4v1700000000000!5m2!1sen!2sbd"
-                    width="100%"
-                    height="280"
-                    style={{ border: 0 }}
-                    allowFullScreen=""
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="w-full h-64 sm:h-72"
-                  />
-                  <div className="p-3 bg-white text-center border-t border-slate-100">
-                    <span className="text-[11px] font-semibold text-slate-600">Banani Road 11, Dhaka • Studio Visits by Prior Appointment</span>
+                <a
+                  href={`mailto:${EMAIL_CONTACT}`}
+                  className="p-5 rounded-2xl border border-slate-200 bg-surface/40 hover:border-cobalt/50 hover:bg-blue-50/20 transition-all flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center gap-2 text-cobalt mb-2">
+                      <IconGlobe className="w-5 h-5" />
+                      <span className="font-heading font-bold text-xs uppercase tracking-wider">Email</span>
+                    </div>
+                    <p className="font-heading font-bold text-sm text-ink truncate">{EMAIL_CONTACT}</p>
+                    <p className="text-[11px] text-slate-500 mt-1">Direct project inquiries</p>
                   </div>
+                  <span className="text-xs text-cobalt font-semibold mt-4 inline-flex items-center gap-1">
+                    Send Email <IconArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </a>
+
+                <div className="p-5 rounded-2xl border border-slate-200 bg-surface/40 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center gap-2 text-slate-700 mb-2">
+                      <IconClock className="w-5 h-5" />
+                      <span className="font-heading font-bold text-xs uppercase tracking-wider">Operating Hours</span>
+                    </div>
+                    <p className="font-heading font-bold text-xs text-ink">{SUPPORT_HOURS.split('|')[0]?.trim()}</p>
+                    <p className="text-[11px] text-slate-500 mt-1">{SUPPORT_HOURS.split('|')[1]?.trim()}</p>
+                  </div>
+                  <span className="text-xs text-slate-400 font-medium mt-4">
+                    Virtual Meet by Appointment
+                  </span>
                 </div>
               </div>
             </div>
@@ -1659,7 +1411,7 @@ Please share the next steps and private preview timeline!`;
       </main>
 
       {/* ================================================================= */}
-      {/* 13. GLOBAL FOOTER (CLEAN MINIMAL, ZERO BRAND KIT LINKS)           */}
+      {/* 11. GLOBAL FOOTER (CLEAN MINIMAL, ZERO BRAND KIT LINKS)           */}
       {/* ================================================================= */}
       <footer className="py-12 border-t border-slate-200 bg-white text-xs text-slate-600 text-center">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
@@ -1670,21 +1422,17 @@ Please share the next steps and private preview timeline!`;
             </a>
           </div>
 
-          {/* Physical Banani Office & Direct Contacts */}
+          {/* Remote Agency Note */}
           <p className="text-xs text-slate-500 mb-1">
-            {OFFICE_ADDRESS}
+            {LOCATION_NOTE}
           </p>
 
           <p className="text-[11px] text-slate-400 mb-4 font-normal">
-            Pace Sites Digital Agency • Registered in Dhaka, Bangladesh • All rights reserved © {new Date().getFullYear()}
+            Pace Sites Digital Agency • All rights reserved © {new Date().getFullYear()}
           </p>
 
           {/* Verified Contact Links */}
           <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6 text-xs font-medium text-slate-700">
-            <a href={`tel:${PHONE_TEL}`} className="hover:text-cobalt transition-colors inline-flex items-center gap-1">
-              <IconPhone className="w-3.5 h-3.5 text-cobalt" />
-              <span>{PHONE_DISPLAY}</span>
-            </a>
             <a href={`mailto:${EMAIL_CONTACT}`} className="hover:text-cobalt transition-colors">
               {EMAIL_CONTACT}
             </a>

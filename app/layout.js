@@ -86,20 +86,8 @@ export default function RootLayout({ children }) {
     logo: 'https://pacesites.pages.dev/logo-full.svg',
     image: 'https://pacesites.pages.dev/og-image.png',
     description: 'Custom, high-converting websites engineered for sub-second speed. Delivered in 48 hours with ৳0 mandatory hosting fees.',
-    telephone: '+8801870633866',
-    email: 'hello@pacesites.com',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'House 42, Road 11, Block D, Banani',
-      addressLocality: 'Dhaka',
-      postalCode: '1213',
-      addressCountry: 'BD',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: '23.7937',
-      longitude: '90.4066',
-    },
+    email: 'veltusstudio@gmail.com',
+    areaServed: 'Worldwide',
     priceRange: '৳2,999 - ৳14,999',
     openingHoursSpecification: [
       {
