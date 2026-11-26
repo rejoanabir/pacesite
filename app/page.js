@@ -2,7 +2,7 @@
 
 import { useState, useRef } from 'react';
 
-// Reusable Pure SVG Icons (Zero Emojis Policy)
+// Reusable Pure SVG Icons (Strict Zero Emojis Policy)
 function IconLightning({ className = 'w-4 h-4' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -103,10 +103,43 @@ function IconArrowDown({ className = 'w-4 h-4' }) {
   );
 }
 
-function IconPlay({ className = 'w-3 h-3' }) {
+function IconRefresh({ className = 'w-4 h-4' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2" />
+    </svg>
+  );
+}
+
+function IconWordPress({ className = 'w-6 h-6' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M8 5v14l11-7z" />
+      <path d="M12 2C6.486 2 2 6.486 2 12c0 4.414 2.865 8.16 6.839 9.504.02-.03.04-.06.052-.093l2.846-7.808-1.92-5.263c-.312-.857-.624-1.096-1.171-1.127V7h4.747v.213c-.66.03-.974.27-1.286 1.127l1.928 5.286 1.189-3.486c-.23-.637-.46-1.12-.767-1.12H14.4V7h3.91v.213c-.546.03-.859.27-1.172 1.127l-2.022 5.545 2.825 7.747c.012.032.027.063.045.093C20.135 20.16 23 16.414 23 12c0-5.514-4.486-10-10-10zm0 1.25c4.832 0 8.75 3.918 8.75 8.75 0 2.062-.716 3.96-1.916 5.463L14.73 6.13c.277-.76.55-1.13 1.144-1.13V4.787h-4.38v.213c.594 0 .867.37 1.144 1.13l2.42 6.634-1.503 4.123L9.61 6.13c.277-.76.55-1.13 1.144-1.13V4.787H6.374v.213c.594 0 .867.37 1.144 1.13l4.088 11.205C8.805 16.142 8 14.17 8 12c0-4.832 3.918-8.75 8.75-8.75z" />
+    </svg>
+  );
+}
+
+function IconGauge({ className = 'w-4 h-4' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 2a10 10 0 0 0-10 10c0 4.1 2.5 7.6 6.1 9.1.5.2 1.1-.1 1.2-.6.1-.5-.1-1.1-.6-1.3C5.6 17.8 3.7 15.1 3.7 12a8.3 8.3 0 0 1 16.6 0c0 3.1-1.9 5.8-5 7.2-.5.2-.7.8-.6 1.3.1.5.7.8 1.2.6C19.5 19.6 22 16.1 22 12A10 10 0 0 0 12 2z" />
+      <path d="M12 12l3-3" />
+    </svg>
+  );
+}
+
+function IconUsers({ className = 'w-4 h-4' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+    </svg>
+  );
+}
+
+function IconBarChart({ className = 'w-4 h-4' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z" />
     </svg>
   );
 }
@@ -127,9 +160,54 @@ export default function HomePage() {
   const [speedPaceProgress, setSpeedPaceProgress] = useState(100);
   const [speedOldProgress, setSpeedOldProgress] = useState(100);
 
-  // Official verified WhatsApp number
+  // Official verified WhatsApp number (hidden from raw display, pure clickable WhatsApp links)
   const WHATSAPP_RAW = '8801870633866';
-  const WHATSAPP_DISPLAY = '+880 1870-633866';
+
+  // Touch & Drag Swipe tracking for buttery-smooth horizontal sliding
+  const touchStartX = useRef(0);
+  const touchStartY = useRef(0);
+  const isDragging = useRef(false);
+  const mouseStartX = useRef(0);
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (!e.changedTouches || e.changedTouches.length === 0) return;
+    const touchEndX = e.changedTouches[0].clientX;
+    const touchEndY = e.changedTouches[0].clientY;
+    const diffX = touchStartX.current - touchEndX;
+    const diffY = touchStartY.current - touchEndY;
+
+    // Detect horizontal swipe with directional locking
+    if (Math.abs(diffX) > 35 && Math.abs(diffX) > Math.abs(diffY) * 1.2) {
+      if (diffX > 0) {
+        setActivePlanIndex((prev) => Math.min(plans.length - 1, prev + 1));
+      } else if (diffX < 0) {
+        setActivePlanIndex((prev) => Math.max(0, prev - 1));
+      }
+    }
+  };
+
+  const handleMouseDown = (e) => {
+    isDragging.current = true;
+    mouseStartX.current = e.clientX;
+  };
+
+  const handleMouseUp = (e) => {
+    if (!isDragging.current) return;
+    isDragging.current = false;
+    const diffX = mouseStartX.current - e.clientX;
+    if (Math.abs(diffX) > 40) {
+      if (diffX > 0) {
+        setActivePlanIndex((prev) => Math.min(plans.length - 1, prev + 1));
+      } else if (diffX < 0) {
+        setActivePlanIndex((prev) => Math.max(0, prev - 1));
+      }
+    }
+  };
 
   // Multi-Currency Pricing Definitions
   const plans = [
@@ -464,10 +542,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. PERFORMANCE BENCHMARK (CLEAN, POLISHED EXECUTION) */}
+      {/* 3. PERFORMANCE BENCHMARK (HIGH-TECH SPEED RACE VISUAL REFERENCING ATTACHED DESIGN) */}
       <section id="speed-engine" className="py-16 sm:py-24 border-t border-line bg-surface/50 scroll-mt-20">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
             <span className="px-3.5 py-1 rounded-full bg-blue-50 text-cobalt text-xs font-heading font-bold uppercase tracking-wider border border-blue-100 inline-flex items-center gap-1.5 shadow-2xs">
               <IconLightning className="w-3.5 h-3.5 text-cobalt" />
               <span>Performance Benchmark</span>
@@ -478,146 +556,199 @@ export default function HomePage() {
             <p className="mt-3 text-sm sm:text-base text-slateBody">
               Compare a traditional bloated agency website against our high-speed engine running on mobile data networks.
             </p>
-
-            {/* Interactive Live Speed Race Trigger Button */}
-            <div className="mt-6 flex justify-center">
-              <button
-                onClick={runSpeedRace}
-                disabled={speedTestRunning}
-                className="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-line text-ink font-heading font-semibold text-xs shadow-xs flex items-center gap-2 cursor-pointer transition-all active:scale-[0.98] hover:shadow-sm"
-              >
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <IconPlay className="w-3 h-3 text-cobalt" />
-                <span>{speedTestRunning ? 'Running Live Mobile Speed Test...' : 'Re-Run Live Mobile Speed Test'}</span>
-              </button>
-            </div>
           </div>
 
-          {/* Interactive Live Speed Race Progress Monitor */}
-          <div className="max-w-3xl mx-auto mb-10 p-5 sm:p-6 rounded-2xl bg-white border border-line shadow-card-soft">
-            {/* Race Item 1: Pace Sites */}
-            <div className="mb-6">
-              <div className="flex items-center justify-between text-xs font-medium mb-2">
-                <span className="flex items-center gap-1.5 text-ink font-semibold">
-                  <span className="w-5 h-5 rounded-md bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                    <IconLightning className="w-3.5 h-3.5" />
+          {/* Interactive Benchmark Cards Container */}
+          <div className="max-w-3xl mx-auto">
+            {/* Top Interactive Trigger Capsule Button with Soft Blue Radial Halo */}
+            <div className="flex justify-center mb-10">
+              <div className="relative group">
+                <div className="absolute -inset-1.5 bg-gradient-to-r from-blue-600 to-cyan-500 rounded-full blur-md opacity-40 group-hover:opacity-75 transition duration-500" />
+                <button
+                  onClick={runSpeedRace}
+                  disabled={speedTestRunning}
+                  className="relative px-6 py-3.5 rounded-full bg-slate-950 hover:bg-black text-white font-heading font-semibold text-xs sm:text-sm flex items-center gap-3 transition-all cursor-pointer shadow-xl active:scale-[0.98]"
+                >
+                  <span className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                    <IconRefresh className={`w-3.5 h-3.5 text-cyan-300 ${speedTestRunning ? 'animate-spin' : ''}`} />
                   </span>
-                  <span>Pace Sites Engine (Global Edge)</span>
-                </span>
-                <span className="text-emerald-700 font-heading font-bold flex items-center gap-1">
-                  <span>{speedPaceProgress >= 100 ? '0.8s — Page Loaded & Live' : `${(speedPaceProgress * 0.008).toFixed(1)}s`}</span>
-                  {speedPaceProgress >= 100 && <IconCheck className="w-3.5 h-3.5 text-emerald-600" />}
-                </span>
-              </div>
-              <div className="w-full h-3 rounded-full bg-slate-100 overflow-hidden relative">
-                <div
-                  className="h-full bg-gradient-to-r from-cobalt to-emerald-500 rounded-full transition-all duration-150"
-                  style={{ width: `${speedPaceProgress}%` }}
-                />
-              </div>
-              <div className="flex justify-between text-[11px] text-slateMuted mt-1.5">
-                <span>Google PageSpeed: 99/100</span>
-                <span className="text-emerald-600 font-semibold">0% Visitor Bounce</span>
+                  <span className="tracking-wide">
+                    {speedTestRunning ? 'Running Live Speed Race...' : 'Re-Run Live Mobile Speed Test'}
+                  </span>
+                  <IconArrowRight className="w-4 h-4 text-cyan-400" />
+                </button>
               </div>
             </div>
 
-            {/* Race Item 2: Traditional Old Site */}
-            <div>
-              <div className="flex items-center justify-between text-xs font-medium mb-2">
-                <span className="flex items-center gap-1.5 text-slate-700">
-                  <span className="w-5 h-5 rounded-md bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
-                    <IconClock className="w-3.5 h-3.5" />
+            {/* Card 1: Pace Sites Engine (Global Edge) */}
+            <div className="rounded-3xl bg-white border-2 border-emerald-400/90 p-5 sm:p-7 shadow-lg shadow-emerald-500/5 relative transition-all duration-300 hover:shadow-xl hover:shadow-emerald-500/10">
+              {/* Top Row: Logo + Title + Status Pill */}
+              <div className="flex items-center justify-between mb-5">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex items-center justify-center p-2.5 shrink-0">
+                    <img src="/logo-mark.svg" alt="Pace Sites" className="w-full h-full object-contain" />
+                  </div>
+                  <div>
+                    <h3 className="font-heading font-extrabold text-base sm:text-lg text-ink leading-tight">
+                      Pace Sites Engine
+                    </h3>
+                    <p className="text-xs text-slate-500 font-medium">(Global Edge)</p>
+                  </div>
+                </div>
+
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100/90 text-emerald-800 text-[11px] sm:text-xs font-semibold">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>Live & Optimized</span>
+                  <IconCheck className="w-3.5 h-3.5 text-emerald-700 stroke-[3]" />
+                </div>
+              </div>
+
+              {/* Middle Row: Progress Bar + Number Card */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 mb-6">
+                <div className="flex-1">
+                  <div className="w-full h-7 rounded-full bg-slate-100 p-1 relative overflow-hidden flex items-center shadow-inner">
+                    <div
+                      className="h-full bg-gradient-to-r from-emerald-400 via-emerald-500 to-cyan-400 rounded-full transition-all duration-150 flex items-center pl-2"
+                      style={{ width: `${Math.max(8, speedPaceProgress)}%` }}
+                    >
+                      <IconLightning className="w-3.5 h-3.5 text-white shrink-0" />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="p-3 sm:px-6 sm:py-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-100 text-center shrink-0 min-w-[130px]">
+                  <span className="font-heading font-black text-3xl sm:text-4xl text-emerald-700 block tracking-tight leading-none">
+                    {speedPaceProgress >= 100 ? '0.8s' : `${(speedPaceProgress * 0.008).toFixed(1)}s`}
                   </span>
-                  <span>Traditional Agency / WordPress Site</span>
-                </span>
-                <span className="text-rose-600 font-heading font-semibold flex items-center gap-1">
-                  <span>{speedOldProgress >= 100 ? '5.4s — Customer Left Site' : `${(speedOldProgress * 0.054).toFixed(1)}s Loading...`}</span>
-                  {speedOldProgress >= 100 && <IconCross className="w-3.5 h-3.5 text-rose-500" />}
-                </span>
+                  <span className="text-[11px] font-medium text-slate-600 mt-1 block">
+                    Page Loaded & Live
+                  </span>
+                </div>
               </div>
-              <div className="w-full h-3 rounded-full bg-slate-100 overflow-hidden relative">
-                <div
-                  className="h-full bg-rose-400 rounded-full transition-all duration-200"
-                  style={{ width: `${speedOldProgress}%` }}
-                />
-              </div>
-              <div className="flex justify-between text-[11px] text-slateMuted mt-1.5">
-                <span>Google PageSpeed: 38/100</span>
-                <span className="text-rose-600 font-semibold">53% Drop-off Rate</span>
+
+              {/* Bottom Row: PageSpeed + Bounce Metrics */}
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-between sm:justify-start sm:gap-8 text-xs text-slate-600">
+                <div className="flex items-center gap-2">
+                  <IconGauge className="w-4 h-4 text-slate-700 shrink-0" />
+                  <span>Google PageSpeed: <strong className="font-heading font-bold text-emerald-600">99/100</strong></span>
+                </div>
+                <span className="text-slate-300 hidden sm:inline">•</span>
+                <div className="flex items-center gap-2">
+                  <IconUsers className="w-4 h-4 text-slate-700 shrink-0" />
+                  <span><strong className="font-heading font-bold text-emerald-600">0%</strong> Visitor Bounce</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Clean, Elegant Side-by-Side Comparison Cards (No Clunky Sub-Boxes) */}
-          <div className="grid lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            {/* Card 1: Traditional Old Sites */}
-            <div className="p-6 sm:p-8 rounded-2xl bg-white border border-rose-200/90 shadow-card-soft text-slateBody relative">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-heading font-semibold mb-6">
-                <IconWarning className="w-3.5 h-3.5 text-rose-600" />
-                <span>Traditional Old Sites</span>
-              </div>
-
-              <ul className="space-y-4 text-xs sm:text-sm">
-                <li className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
-                    <IconCross className="w-3.5 h-3.5 text-rose-600" />
-                  </span>
-                  <span><strong>4–6s load time on mobile:</strong> Visitors bounce before reading your services or booking consultations.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
-                    <IconCross className="w-3.5 h-3.5 text-rose-600" />
-                  </span>
-                  <span><strong>Expensive yearly server bills:</strong> Agencies lock you into recurring annual hosting maintenance fees.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
-                    <IconCross className="w-3.5 h-3.5 text-rose-600" />
-                  </span>
-                  <span><strong>Cluttered layouts:</strong> No direct 1-tap WhatsApp or dial buttons for phone inquiries.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
-                    <IconCross className="w-3.5 h-3.5 text-rose-600" />
-                  </span>
-                  <span><strong>Weeks of delays:</strong> 3 to 4 painful weeks with constant excuses and back-and-forth communication.</span>
-                </li>
-              </ul>
+            {/* Middle VS Divider */}
+            <div className="relative flex items-center justify-center my-6 sm:my-7">
+              <div className="border-t border-slate-200 w-full absolute" />
+              <span className="relative z-10 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-xs font-heading font-black text-cobalt shadow-xs tracking-wider">
+                VS
+              </span>
             </div>
 
-            {/* Card 2: Pace Sites High-Speed Engine */}
-            <div className="p-6 sm:p-8 rounded-2xl bg-white border-2 border-cobalt shadow-card-cobalt relative">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-cobalt text-xs font-heading font-semibold mb-6">
-                <IconLightning className="w-3.5 h-3.5 text-cobalt" />
-                <span>Pace Sites — High-Speed Engine</span>
+            {/* Card 2: Traditional Agency / WordPress Site */}
+            <div className="rounded-3xl bg-white border-2 border-rose-300/90 p-5 sm:p-7 shadow-lg shadow-rose-500/5 relative transition-all duration-300 hover:shadow-xl hover:shadow-rose-500/10">
+              {/* Top Row: WordPress Logo + Title + Status Pill */}
+              <div className="flex items-center justify-between mb-5">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-12 h-12 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex items-center justify-center p-2 shrink-0 text-slate-800">
+                    <IconWordPress className="w-8 h-8 text-slate-800" />
+                  </div>
+                  <div>
+                    <h3 className="font-heading font-extrabold text-base sm:text-lg text-ink leading-tight">
+                      Traditional Agency /
+                    </h3>
+                    <p className="font-heading font-extrabold text-base sm:text-lg text-ink leading-tight">
+                      WordPress Site
+                    </p>
+                  </div>
+                </div>
+
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100/90 text-rose-800 text-[11px] sm:text-xs font-semibold">
+                  <IconWarning className="w-3.5 h-3.5 text-rose-600" />
+                  <span>Slow & High Bounce</span>
+                </div>
               </div>
 
-              <ul className="space-y-4 text-xs sm:text-sm text-slateBody">
-                <li className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
-                    <IconCheck className="w-3.5 h-3.5 text-emerald-600" />
+              {/* Middle Row: Progress Bar + Number Card */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 mb-6">
+                <div className="flex-1">
+                  <div className="w-full h-7 rounded-full bg-slate-100 p-1 relative overflow-hidden flex items-center shadow-inner">
+                    <div
+                      className="h-full bg-rose-500 rounded-full transition-all duration-200"
+                      style={{ width: `${Math.min(100, Math.max(8, speedOldProgress))}%` }}
+                    />
+                  </div>
+                </div>
+
+                <div className="p-3 sm:px-6 sm:py-3.5 rounded-2xl bg-rose-50/80 border border-rose-100 text-center shrink-0 min-w-[130px] relative">
+                  <span className="absolute top-2 right-2.5 text-rose-400">
+                    <IconCross className="w-3.5 h-3.5" />
                   </span>
-                  <span><strong>Sub-second load time:</strong> Globally optimized edge delivery across fast mobile data networks.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
-                    <IconCheck className="w-3.5 h-3.5 text-emerald-600" />
+                  <span className="font-heading font-black text-3xl sm:text-4xl text-rose-600 block tracking-tight leading-none">
+                    {speedOldProgress >= 100 ? '5.4s' : `${(speedOldProgress * 0.054).toFixed(1)}s`}
                   </span>
-                  <span><strong>{zeroHostingDisplay} mandatory hosting fees:</strong> Free lifetime deployment on global cloud edge networks.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
-                    <IconCheck className="w-3.5 h-3.5 text-emerald-600" />
+                  <span className="text-[11px] font-medium text-slate-600 mt-1 block">
+                    Customer Left Site
                   </span>
-                  <span><strong>1-Tap WhatsApp & Call Buttons:</strong> Pinned micro-interactions for instant customer bookings and chats.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
-                    <IconCheck className="w-3.5 h-3.5 text-emerald-600" />
-                  </span>
-                  <span><strong>Live in 48 to 72 hours:</strong> Complete custom site delivered so you start converting traffic this week.</span>
-                </li>
-              </ul>
+                </div>
+              </div>
+
+              {/* Bottom Row: PageSpeed + Drop-off Metrics */}
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-between sm:justify-start sm:gap-8 text-xs text-slate-600">
+                <div className="flex items-center gap-2">
+                  <IconGauge className="w-4 h-4 text-slate-700 shrink-0" />
+                  <span>Google PageSpeed: <strong className="font-heading font-bold text-rose-600">38/100</strong></span>
+                </div>
+                <span className="text-slate-300 hidden sm:inline">•</span>
+                <div className="flex items-center gap-2">
+                  <IconBarChart className="w-4 h-4 text-slate-700 shrink-0" />
+                  <span><strong className="font-heading font-bold text-rose-600">53%</strong> Drop-off Rate</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Clean Comparison Bullet Points */}
+            <div className="mt-10 grid md:grid-cols-2 gap-5">
+              <div className="p-5 rounded-2xl bg-white border border-rose-200 shadow-xs text-xs sm:text-sm text-slateBody space-y-2.5">
+                <p className="font-heading font-bold text-rose-700 flex items-center gap-1.5">
+                  <IconWarning className="w-3.5 h-3.5" />
+                  <span>Why Traditional Sites Lose Revenue</span>
+                </p>
+                <p className="flex items-start gap-2">
+                  <IconCross className="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" />
+                  <span><strong>4–6s load time on mobile:</strong> Visitors bounce before reading your offers.</span>
+                </p>
+                <p className="flex items-start gap-2">
+                  <IconCross className="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" />
+                  <span><strong>Expensive yearly bills:</strong> Agencies lock you into recurring annual server maintenance fees.</span>
+                </p>
+                <p className="flex items-start gap-2">
+                  <IconCross className="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" />
+                  <span><strong>Cluttered layouts:</strong> No direct 1-tap WhatsApp or dial buttons for inquiries.</span>
+                </p>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-white border-2 border-cobalt shadow-xs text-xs sm:text-sm text-slateBody space-y-2.5">
+                <p className="font-heading font-bold text-cobalt flex items-center gap-1.5">
+                  <IconLightning className="w-3.5 h-3.5 text-cobalt" />
+                  <span>Why Pace Sites Maximizes Orders</span>
+                </p>
+                <p className="flex items-start gap-2">
+                  <IconCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                  <span><strong>Sub-second edge speed:</strong> Instant page opens ensure 0% wasted visitor traffic.</span>
+                </p>
+                <p className="flex items-start gap-2">
+                  <IconCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                  <span><strong>{zeroHostingDisplay} mandatory hosting:</strong> Free lifetime deployment on global cloud edge networks.</span>
+                </p>
+                <p className="flex items-start gap-2">
+                  <IconCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                  <span><strong>1-Tap WhatsApp routing:</strong> Pinned micro-interactions for instant client inquiries.</span>
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -647,7 +778,7 @@ export default function HomePage() {
               </div>
               <h3 className="font-heading font-bold text-lg text-ink">WhatsApp Brief</h3>
               <p className="mt-2 text-xs sm:text-sm text-slateBody leading-relaxed">
-                Send us your business name, services, logo, and phone number via WhatsApp. Zero tech skills or complicated forms required.
+                Send us your business name, services, logo, and requirements via WhatsApp. Zero tech skills or complicated forms required.
               </p>
             </div>
 
@@ -678,15 +809,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. PRICING PACKAGES (CLEAN INTERACTION, MULTI-CURRENCY, NO CLUTTER BARS) */}
-      <section id="pricing" className="py-16 sm:py-24 border-t border-line bg-surface/40 scroll-mt-20">
+      {/* 5. PRICING PACKAGES (GENEROUS TOP PADDING, MULTI-CURRENCY, TOUCH SLIDING & SEGMENTED TABS) */}
+      <section id="pricing" className="pt-20 sm:pt-28 pb-16 sm:pb-24 border-t border-line bg-surface/40 scroll-mt-28 sm:scroll-mt-36">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-            <span className="px-3.5 py-1.5 rounded-full bg-blue-50 text-cobalt text-xs font-heading font-bold uppercase tracking-wider border border-blue-100 shadow-2xs inline-flex items-center gap-1.5">
+            <span className="px-3.5 py-1.5 rounded-full bg-blue-50 text-cobalt text-xs font-heading font-bold uppercase tracking-wider border border-blue-100 shadow-2xs inline-flex items-center gap-1.5 mb-3">
               <IconSparkles className="w-3.5 h-3.5 text-cobalt" />
               <span>Motion Graphics Included in All Plans</span>
             </span>
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl text-ink mt-3">
+            <h2 className="font-heading font-bold text-3xl sm:text-4xl text-ink mt-2">
               One-Time Packages • Zero Hidden Fees
             </h2>
             <p className="mt-3 text-sm sm:text-base text-slateBody">
@@ -716,30 +847,35 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Clean Mobile Plan Segment Tabs (No swipe text or bottom indicator clutter) */}
-            <div className="lg:hidden mt-5 flex justify-center">
-              <div className="inline-flex p-1 rounded-xl bg-slate-200/90 max-w-sm w-full shadow-inner">
+            {/* Clean Mobile Plan Segment Tabs (Swipe or Tap to Slide) */}
+            <div className="lg:hidden mt-6 flex justify-center px-2">
+              <div className="inline-flex p-1.5 rounded-2xl bg-slate-200/90 max-w-sm w-full shadow-inner">
                 {plans.map((p, idx) => (
                   <button
                     key={p.id}
                     onClick={() => setActivePlanIndex(idx)}
-                    className={`flex-1 py-2 px-2 rounded-lg text-xs font-heading font-semibold transition-all duration-300 cursor-pointer ${
+                    className={`flex-1 py-2.5 px-2 rounded-xl text-xs font-heading font-bold transition-all duration-300 cursor-pointer ${
                       activePlanIndex === idx
-                        ? 'bg-white text-ink shadow-sm'
+                        ? 'bg-white text-cobalt shadow-sm ring-1 ring-slate-200'
                         : 'text-slate-600 hover:text-ink'
                     }`}
                   >
-                    {p.name.split(' ')[0]} <span className="text-cobalt">({p.prices[currency].display})</span>
+                    {p.name.split(' ')[0]} <span className="text-slate-400 font-normal">({p.prices[currency].display})</span>
                   </button>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* PRICING CARDS CONTAINER */}
+          {/* PRICING CARDS CONTAINER (WITH TOUCH SWIPE & KINETIC SLIDING) */}
           <div className="max-w-6xl mx-auto overflow-hidden">
             <div
-              className="pricing-carousel-track flex lg:grid lg:grid-cols-3 gap-0 lg:gap-8 transition-transform duration-500 ease-out"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              onMouseDown={handleMouseDown}
+              onMouseUp={handleMouseUp}
+              onMouseLeave={() => { isDragging.current = false; }}
+              className="pricing-carousel-track flex lg:grid lg:grid-cols-3 gap-0 lg:gap-8 transition-transform duration-500 ease-out select-none cursor-grab active:cursor-grabbing"
               style={{
                 transform: `translateX(-${activePlanIndex * 100}%)`,
               }}
@@ -895,7 +1031,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. GLOBAL FOOTER (SINGLE BRAND LOGO & DIRECT WHATSAPP) */}
+      {/* 8. GLOBAL FOOTER (CLEAN CLICKABLE WHATSAPP, NO VISIBLE RAW NUMBERS) */}
       <footer className="py-12 border-t border-line bg-white text-xs text-slateBody">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10 pb-10 border-b border-line">
@@ -918,14 +1054,14 @@ export default function HomePage() {
               </ul>
             </div>
 
-            {/* Col 3: Direct Contact & Hours */}
+            {/* Col 3: Direct Contact (Pure Clickable Options, No Raw Digits) */}
             <div>
               <p className="font-heading font-bold text-sm text-ink mb-3">Direct Contact</p>
               <ul className="space-y-2.5 text-xs text-slateBody">
                 <li className="flex items-center gap-2">
                   <IconWhatsApp className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  <a href={`https://wa.me/${WHATSAPP_RAW}`} target="_blank" rel="noopener noreferrer" className="hover:text-cobalt font-medium">
-                    {WHATSAPP_DISPLAY}
+                  <a href={`https://wa.me/${WHATSAPP_RAW}`} target="_blank" rel="noopener noreferrer" className="hover:text-cobalt font-semibold text-emerald-600">
+                    Chat on WhatsApp
                   </a>
                 </li>
                 <li className="flex items-center gap-2">
