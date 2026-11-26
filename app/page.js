@@ -123,7 +123,6 @@ export default function HomePage() {
   const [bizName, setBizName] = useState('');
   const [serviceType, setServiceType] = useState('Local Service / Trades');
   const [customCategory, setCustomCategory] = useState('');
-  const [heroInput, setHeroInput] = useState('');
   const [activePlanIndex, setActivePlanIndex] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -334,11 +333,6 @@ export default function HomePage() {
     setModalOpen(true);
   };
 
-  const handleHeroSubmit = (e) => {
-    e.preventDefault();
-    handleOpenModal(`Starter Launchpad (${starterPriceDisplay})`, heroInput.trim());
-  };
-
   const generateWhatsAppLink = () => {
     const finalCategory = serviceType === 'Others' ? (customCategory.trim() || 'Custom Business') : serviceType;
     const text = `Hi Pace Sites! I am interested in the ${selectedPlan} for my business "${bizName.trim() || 'My Business'}" (${finalCategory}). Please share details!`;
@@ -375,7 +369,6 @@ export default function HomePage() {
 
           {/* Desktop Navigation */}
           <nav className={`hidden ${isScrolled ? 'md:flex items-center gap-5 lg:gap-6 text-xs' : 'md:flex items-center gap-7 text-sm'} font-medium text-slateBody transition-all`}>
-            <a href="#architecture" className="hover:text-cobalt transition-colors">Architecture</a>
             <a href="#advantage" className="hover:text-cobalt transition-colors">The Advantage</a>
             <a href="#how-it-works" className="hover:text-cobalt transition-colors">How It Works</a>
             <a href="#pricing" className="hover:text-cobalt transition-colors flex items-center gap-1.5">
@@ -387,29 +380,25 @@ export default function HomePage() {
             <a href="#faq" className="hover:text-cobalt transition-colors">FAQ</a>
           </nav>
 
-          {/* Header Action Buttons (WhatsApp CTA & Mobile Hamburger) */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          {/* Header Action Buttons (Mobile Hamburger & Quick Link) */}
+          <div className="flex items-center gap-2">
             <a
-              href={`https://wa.me/${WHATSAPP_RAW}?text=${encodeURIComponent('Hi Pace Sites! I want to build a blazing-fast website.')}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`rounded-full bg-whatsapp hover:bg-emerald-600 text-white font-semibold flex items-center justify-center gap-1.5 transition-all shadow-xs active:scale-[0.98] cursor-pointer whitespace-nowrap hover:shadow-md ${
-                isScrolled ? 'h-8 sm:h-9 px-3 sm:px-3.5 text-xs' : 'h-9 sm:h-10 px-3.5 sm:px-4 text-xs sm:text-sm'
+              href="#pricing"
+              className={`hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-slate-950 hover:bg-black text-white font-heading font-semibold transition-all shadow-xs ${
+                isScrolled ? 'text-xs py-1.5 px-3' : 'text-xs'
               }`}
             >
-              <IconWhatsApp className="w-3.5 h-3.5 fill-current shrink-0" />
-              <span className="hidden sm:inline leading-none">Chat on WhatsApp</span>
-              <span className="sm:hidden leading-none">WhatsApp</span>
+              <span>View Packages</span>
             </a>
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`md:hidden rounded-lg text-slateBody hover:bg-surface border border-line flex items-center justify-center transition-colors cursor-pointer ${
+              className={`md:hidden rounded-full text-slateBody hover:bg-slate-100 p-1.5 transition-colors cursor-pointer flex items-center justify-center ${
                 isScrolled ? 'h-8 w-8' : 'h-9 w-9'
               }`}
               aria-label="Toggle Menu"
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-slate-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 {mobileMenuOpen ? (
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.2" d="M6 18L18 6M6 6l12 12" />
                 ) : (
@@ -429,7 +418,6 @@ export default function HomePage() {
                 : 'md:hidden border-b border-line bg-white/98 px-5 py-4 space-y-3 shadow-lg'
             }`}
           >
-            <a href="#architecture" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slateBody hover:text-cobalt">Architecture</a>
             <a href="#advantage" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slateBody hover:text-cobalt">The Advantage</a>
             <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slateBody hover:text-cobalt">How It Works</a>
             <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slateBody hover:text-cobalt flex items-center justify-between">
@@ -476,182 +464,24 @@ export default function HomePage() {
             We engineer custom, mobile-first websites for modern businesses. Guaranteed sub-second load times, {zeroHostingDisplay} mandatory hosting fees, and instant 1-tap WhatsApp lead capture.
           </p>
 
-          {/* SiteLift-Style Interactive Input Bar */}
-          <form onSubmit={handleHeroSubmit} className="max-w-xl mx-auto mt-8 p-1.5 sm:p-2 rounded-2xl bg-white border border-slate-200 shadow-lg shadow-slate-200/50 flex flex-col sm:flex-row items-center gap-2">
-            <div className="flex-1 w-full flex items-center px-3.5 sm:px-4 py-2 sm:py-0">
-              <IconGlobe className="w-4 h-4 text-slate-400 mr-2.5 shrink-0" />
-              <input
-                type="text"
-                placeholder="Enter your business name or website..."
-                value={heroInput}
-                onChange={(e) => setHeroInput(e.target.value)}
-                suppressHydrationWarning
-                className="w-full text-xs sm:text-sm text-ink placeholder:text-slate-400 focus:outline-none bg-transparent"
-              />
-            </div>
-            <button
-              type="submit"
-              className="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-950 hover:bg-black text-white font-heading font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md active:scale-[0.98] whitespace-nowrap"
+          {/* Action CTAs (Clean, High-Converting) */}
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <a
+              href="#pricing"
+              className="w-full sm:w-auto px-8 py-3.5 sm:py-4 rounded-xl sm:rounded-2xl bg-cobalt hover:bg-blue-700 text-white font-heading font-bold text-sm sm:text-base shadow-lg shadow-blue-500/20 transition-all active:scale-[0.98] inline-flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>Get 48h Live Preview</span>
-              <IconArrowRight className="w-3.5 h-3.5 text-cyan-400" />
-            </button>
-          </form>
-
-          <p className="text-xs text-slate-400 mt-3 font-medium">
-            100% Free WhatsApp consultation • Review your live speed preview before paying anything
-          </p>
-
-          {/* SiteLift-Style Continuous 5-Stat Trust Ticker */}
-          <div className="mt-12 max-w-4xl mx-auto rounded-2xl bg-white border border-slate-200/90 shadow-card-soft p-4 sm:p-5 grid grid-cols-2 md:grid-cols-5 gap-4 divide-y md:divide-y-0 md:divide-x divide-slate-100">
-            <div className="text-center pt-2 md:pt-0">
-              <span className="font-heading font-black text-2xl text-cobalt block leading-tight">0.8s</span>
-              <span className="text-[11px] font-heading font-bold uppercase tracking-wider text-slate-400 mt-0.5 block">Edge Speed</span>
-            </div>
-            <div className="text-center pt-2 md:pt-0">
-              <span className="font-heading font-black text-2xl text-emerald-600 block leading-tight">48h</span>
-              <span className="text-[11px] font-heading font-bold uppercase tracking-wider text-slate-400 mt-0.5 block">Turnaround</span>
-            </div>
-            <div className="text-center pt-2 md:pt-0">
-              <span className="font-heading font-black text-2xl text-ink block leading-tight">100%</span>
-              <span className="text-[11px] font-heading font-bold uppercase tracking-wider text-slate-400 mt-0.5 block">Mobile Ready</span>
-            </div>
-            <div className="text-center pt-2 md:pt-0">
-              <span className="font-heading font-black text-2xl text-cyan-600 block leading-tight">{zeroHostingDisplay}</span>
-              <span className="text-[11px] font-heading font-bold uppercase tracking-wider text-slate-400 mt-0.5 block">Annual Hosting</span>
-            </div>
-            <div className="text-center pt-2 md:pt-0 col-span-2 md:col-span-1">
-              <span className="font-heading font-black text-2xl text-amber-500 block leading-tight">60fps</span>
-              <span className="text-[11px] font-heading font-bold uppercase tracking-wider text-slate-400 mt-0.5 block">Motion Graphics</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. THE ARCHITECTURE (SITELIFT-INSPIRED BENTO GRID) */}
-      <section id="architecture" className="py-16 sm:py-24 border-t border-line bg-white scroll-mt-20">
-        <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="px-3.5 py-1 rounded-full bg-blue-50 text-cobalt text-xs font-heading font-bold uppercase tracking-wider border border-blue-100 shadow-2xs">
-              The Architecture
-            </span>
-            <h2 className="font-heading font-bold text-3xl sm:text-4xl text-ink mt-3">
-              Complete High-Converting Engine
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-slateBody">
-              Pace Sites doesn't just build pretty pages. We engineer custom high-speed architectures that turn cold visitors into direct WhatsApp inquiries.
-            </p>
-          </div>
-
-          {/* Bento Grid */}
-          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {/* Bento Card 1: Core Web Vitals & Sub-Second Speed (Spans 2 columns on desktop) */}
-            <div className="md:col-span-2 p-7 sm:p-8 rounded-3xl bg-slate-50/70 border border-slate-200 hover:border-cobalt/40 transition-all hover:shadow-card-soft relative group">
-              <div className="flex items-center justify-between mb-4">
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-heading font-bold uppercase tracking-wider border border-emerald-200">
-                  CORE INFRASTRUCTURE
-                </span>
-                <span className="text-xs text-slate-400 font-medium">Next.js Edge</span>
-              </div>
-              <h3 className="font-heading font-bold text-xl text-ink">Sub-Second Edge Infrastructure</h3>
-              <p className="mt-2 text-xs sm:text-sm text-slateBody max-w-md leading-relaxed">
-                Deployed across global serverless edge networks. Your pages load in under 1 second without bloated database queries or plugin crashes.
-              </p>
-
-              {/* Core Web Vitals Visual Metric Strip */}
-              <div className="mt-6 grid grid-cols-3 gap-3 p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
-                <div className="text-center">
-                  <span className="text-[10px] text-slate-400 font-bold block uppercase">LCP Speed</span>
-                  <span className="font-heading font-black text-lg text-emerald-600">0.8s</span>
-                  <span className="text-[10px] text-emerald-700 font-semibold flex items-center justify-center gap-1">
-                    <span>Passed</span>
-                    <IconCheck className="w-2.5 h-2.5 text-emerald-700 stroke-[3]" />
-                  </span>
-                </div>
-                <div className="text-center border-x border-slate-100">
-                  <span className="text-[10px] text-slate-400 font-bold block uppercase">Visual Shift</span>
-                  <span className="font-heading font-black text-lg text-emerald-600">0.00</span>
-                  <span className="text-[10px] text-emerald-700 font-semibold flex items-center justify-center gap-1">
-                    <span>Stable</span>
-                    <IconCheck className="w-2.5 h-2.5 text-emerald-700 stroke-[3]" />
-                  </span>
-                </div>
-                <div className="text-center">
-                  <span className="text-[10px] text-slate-400 font-bold block uppercase">Latency</span>
-                  <span className="font-heading font-black text-lg text-emerald-600">12ms</span>
-                  <span className="text-[10px] text-emerald-700 font-semibold flex items-center justify-center gap-1">
-                    <span>Instant</span>
-                    <IconCheck className="w-2.5 h-2.5 text-emerald-700 stroke-[3]" />
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Bento Card 2: 1-Tap WhatsApp Funnel */}
-            <div className="p-7 sm:p-8 rounded-3xl bg-slate-50/70 border border-slate-200 hover:border-emerald-500/40 transition-all hover:shadow-card-soft relative group flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 text-[10px] font-heading font-bold uppercase tracking-wider border border-emerald-200">
-                    CONVERSION FUNNEL
-                  </span>
-                </div>
-                <h3 className="font-heading font-bold text-xl text-ink">1-Tap WhatsApp Lead Capture</h3>
-                <p className="mt-2 text-xs sm:text-sm text-slateBody leading-relaxed">
-                  Remove ordering friction entirely. Visitors tap one button to launch a pre-filled WhatsApp chat or dial your phone.
-                </p>
-              </div>
-
-              <div className="mt-6 p-3 rounded-xl bg-white border border-emerald-200/80 shadow-2xs flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
-                  <IconWhatsApp className="w-5 h-5 fill-current" />
-                </div>
-                <div className="text-xs">
-                  <p className="font-semibold text-ink leading-tight">Instant Lead Routing</p>
-                  <p className="text-slate-400 text-[11px]">Zero form friction</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Bento Card 3: 60fps Motion Graphics */}
-            <div className="p-7 sm:p-8 rounded-3xl bg-slate-50/70 border border-slate-200 hover:border-blue-400/40 transition-all hover:shadow-card-soft relative group flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-cobalt text-[10px] font-heading font-bold uppercase tracking-wider border border-blue-200">
-                    MOTION DESIGN
-                  </span>
-                </div>
-                <h3 className="font-heading font-bold text-xl text-ink">60fps Motion Graphics</h3>
-                <p className="mt-2 text-xs sm:text-sm text-slateBody leading-relaxed">
-                  Engineered kinetic micro-interactions and smooth scroll reveals that command authority without slowing page load.
-                </p>
-              </div>
-
-              <div className="mt-6 flex items-center gap-2 text-xs">
-                <span className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 font-medium">Scroll Reveals</span>
-                <span className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 font-medium">Kinetic Buttons</span>
-              </div>
-            </div>
-
-            {/* Bento Card 4: Lifetime $0 Hosting (Spans 2 columns on desktop) */}
-            <div className="md:col-span-2 p-7 sm:p-8 rounded-3xl bg-slate-50/70 border border-slate-200 hover:border-cobalt/40 transition-all hover:shadow-card-soft relative group">
-              <div className="flex items-center justify-between mb-4">
-                <span className="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[10px] font-heading font-bold uppercase tracking-wider border border-amber-200">
-                  LIFETIME SAVINGS
-                </span>
-                <span className="text-xs text-slate-400 font-medium">Global Serverless</span>
-              </div>
-              <h3 className="font-heading font-bold text-xl text-ink">Zero Mandatory Hosting Bills Forever</h3>
-              <p className="mt-2 text-xs sm:text-sm text-slateBody max-w-md leading-relaxed">
-                Traditional agencies charge $100–$250 yearly server maintenance. We deploy your site on global edge clouds with {zeroHostingDisplay} mandatory hosting fees.
-              </p>
-
-              {/* Cost Comparison Pill */}
-              <div className="mt-5 inline-flex items-center gap-3 p-2.5 px-4 rounded-xl bg-white border border-slate-200 text-xs">
-                <span className="text-rose-500 font-medium line-through">Traditional: $120/yr</span>
-                <IconArrowRight className="w-3.5 h-3.5 text-slate-300 shrink-0" />
-                <span className="text-emerald-700 font-bold font-heading">Pace Sites: {zeroHostingDisplay} Lifetime Cloud Hosting</span>
-              </div>
-            </div>
+              <span>Explore Packages & Pricing</span>
+              <IconArrowRight className="w-4 h-4 text-cyan-200" />
+            </a>
+            <a
+              href={`https://wa.me/${WHATSAPP_RAW}?text=${encodeURIComponent('Hi Pace Sites! I want to build a blazing-fast website.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto px-7 py-3.5 sm:py-4 rounded-xl sm:rounded-2xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-heading font-semibold text-sm sm:text-base transition-all active:scale-[0.98] inline-flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+            >
+              <IconWhatsApp className="w-4 h-4 text-emerald-600 fill-current" />
+              <span>Chat on WhatsApp</span>
+            </a>
           </div>
         </div>
       </section>
