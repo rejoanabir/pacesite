@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 72" width="100%" height="100%">
+  <defs>
+    <linearGradient id="fullPaceGradDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Velocity P Mark (White / Dark Background Variant) -->
+  <g transform="translate(4, 4)">
+    <rect x="4" y="6" width="10" height="52" rx="5" fill="url(#fullPaceGradDark)"/>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M19 6 H45 C55 6 62 13 62 23 C62 33 55 40 45 40 H19 V6 Z M19 16 H43 C47 16 51 19 51 23 C51 27 47 30 43 30 H19 V16 Z" fill="url(#fullPaceGradDark)"/>
+    <rect x="19" y="47" width="28" height="11" rx="5.5" fill="#F59E0B"/>
+  </g>
+
+  <!-- Wordmark Text (Pure White & Slate for dark backgrounds) -->
+  <g transform="translate(82, 45)">
+    <text font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="32" font-weight="900" fill="#FFFFFF" letter-spacing="1.5">PACE</text>
+    <text x="102" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="32" font-weight="400" fill="#94A3B8" letter-spacing="3.5">SITES</text>
+    <circle cx="218" cy="-10" r="4.5" fill="#06B6D4"/>
+  </g>
+</svg>

@@ -208,6 +208,24 @@ function IconClock({ className = 'w-4 h-4' }) {
   );
 }
 
+function IconGitHub({ className = 'w-4 h-4' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+    </svg>
+  );
+}
+
+function IconExternalLink({ className = 'w-4 h-4' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+      <polyline points="15 3 21 3 21 9" />
+      <line x1="10" y1="14" x2="21" y2="3" />
+    </svg>
+  );
+}
+
 export default function HomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
@@ -423,10 +441,14 @@ Please share the next steps and private preview timeline!`;
           <nav
             aria-label="Primary Navigation"
             className={`hidden ${
-              isScrolled ? 'md:flex items-center gap-5 lg:gap-6 text-xs' : 'md:flex items-center gap-7 text-sm'
+              isScrolled ? 'md:flex items-center gap-4 lg:gap-5 text-xs' : 'md:flex items-center gap-6 text-sm'
             } font-medium text-slate-600 transition-all`}
           >
             <a href="#how-it-works" className="hover:text-cobalt transition-colors">How It Works</a>
+            <a href="#projects" className="hover:text-cobalt transition-colors font-semibold text-slate-800 flex items-center gap-1.5">
+              <span>Work</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            </a>
             <a href="#pricing" className="hover:text-cobalt transition-colors flex items-center gap-1.5">
               <span>Packages</span>
               <span className="font-heading text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-blue-50 text-cobalt border border-blue-100">
@@ -439,8 +461,19 @@ Please share the next steps and private preview timeline!`;
             <a href="#contact" className="hover:text-cobalt transition-colors">Contact</a>
           </nav>
 
-          {/* Header Action Buttons (Clean & Minimal: Desktop CTA & Mobile Hamburger) */}
+          {/* Header Action Buttons (Clean & Minimal: GitHub, Desktop CTA & Mobile Hamburger) */}
           <div className="flex items-center gap-2">
+            <a
+              href="https://github.com/rejoanabir"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200/90 hover:border-slate-300 bg-white hover:bg-slate-50 text-slate-700 hover:text-ink font-heading font-semibold text-xs transition-colors shadow-2xs"
+              title="Explore @rejoanabir on GitHub"
+            >
+              <IconGitHub className="w-3.5 h-3.5 fill-current" />
+              <span>GitHub</span>
+            </a>
+
             <a
               href="#pricing"
               className={`hidden sm:inline-flex items-center px-4 py-2 rounded-full bg-slate-950 hover:bg-black text-white font-heading font-semibold transition-all shadow-xs ${
@@ -483,6 +516,10 @@ Please share the next steps and private preview timeline!`;
           }`}
         >
           <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt">How It Works</a>
+          <a href="#projects" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt flex items-center justify-between">
+            <span className="font-semibold text-slate-900">Featured Work &amp; Projects</span>
+            <span className="font-heading text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">SlipDo &amp; Live Sites</span>
+          </a>
           <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt flex items-center justify-between">
             <span>Packages</span>
             <span className="font-heading text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-cobalt">Starts {starterPriceDisplay}</span>
@@ -491,6 +528,19 @@ Please share the next steps and private preview timeline!`;
           <a href="#inquiry" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt">Instant Quote</a>
           <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt">FAQ</a>
           <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-sm font-medium text-slate-700 hover:text-cobalt">Contact</a>
+          <a
+            href="https://github.com/rejoanabir"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileMenuOpen(false)}
+            className="py-2 text-sm font-medium text-slate-700 hover:text-cobalt flex items-center justify-between border-t border-slate-100 pt-3"
+          >
+            <span className="flex items-center gap-2">
+              <IconGitHub className="w-4 h-4 fill-current text-slate-800" />
+              <span>GitHub Profile</span>
+            </span>
+            <span className="text-[11px] text-slate-500 font-mono">@rejoanabir ↗</span>
+          </a>
           <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
             <a
               href={`https://wa.me/${WHATSAPP_RAW}?text=${encodeURIComponent('Hi Pace Sites! I want to build a website.')}`}
@@ -540,14 +590,15 @@ Please share the next steps and private preview timeline!`;
                 href="#pricing"
                 className="w-full sm:w-auto px-8 py-3.5 sm:py-4 rounded-xl sm:rounded-2xl bg-cobalt hover:bg-blue-700 text-white font-heading font-bold text-sm sm:text-base shadow-lg shadow-blue-500/20 transition-all active:scale-[0.98] inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Explore Packages & Pricing</span>
+                <span>Explore Packages &amp; Pricing</span>
                 <IconArrowRight className="w-4 h-4 text-cyan-200" />
               </a>
               <a
-                href="#inquiry"
+                href="#projects"
                 className="w-full sm:w-auto px-7 py-3.5 sm:py-4 rounded-xl sm:rounded-2xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-heading font-semibold text-sm sm:text-base transition-all active:scale-[0.98] inline-flex items-center justify-center gap-2 shadow-xs cursor-pointer"
               >
-                <span>Get Instant Quote</span>
+                <span>View Live Work &amp; SlipDo</span>
+                <IconExternalLink className="w-4 h-4 text-slate-600" />
               </a>
             </div>
 
@@ -635,7 +686,311 @@ Please share the next steps and private preview timeline!`;
         </section>
 
         {/* =============================================================== */}
-        {/* 4. TRANSPARENT PRICING PACKAGES                                 */}
+        {/* 4. REAL PROJECTS & PRODUCTION BUILDS (AUTHENTIC PROOF)          */}
+        {/* =============================================================== */}
+        <section id="projects" className="py-16 sm:py-24 border-t border-slate-200 bg-white scroll-mt-20">
+          <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Centered Section Header */}
+            <div className="max-w-2xl mx-auto text-center mb-12 sm:mb-16">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-[11px] sm:text-xs font-heading font-semibold tracking-wider text-cobalt uppercase mb-4 shadow-2xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-cobalt animate-pulse"></span>
+                <span>REAL PRODUCTION WORK • VERIFIED CODE</span>
+              </div>
+
+              <h2 className="font-heading font-extrabold text-[30px] sm:text-4xl lg:text-[44px] leading-[1.14] text-ink">
+                Built for Speed. Proven in Production.
+              </h2>
+
+              <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
+                We don&apos;t show mockups. Explore real, working web applications, mobile platforms, and open-source code engineered for real users and zero downtime.
+              </p>
+            </div>
+
+            {/* Projects Grid */}
+            <div className="space-y-10 sm:space-y-12">
+              {/* Project 1: SlipDo - Featured Bento Showcase */}
+              <div className="rounded-3xl border border-slate-200 bg-surface/30 hover:border-slate-300 transition-all p-6 sm:p-8 lg:p-10 shadow-card-soft overflow-hidden group">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                  <div className="lg:col-span-6 space-y-4">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="px-3 py-1 rounded-full text-xs font-heading font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                        Live Production SaaS
+                      </span>
+                      <span className="text-xs text-slate-500 font-medium">
+                        Web SaaS &amp; Digital Utility
+                      </span>
+                    </div>
+
+                    <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-ink leading-tight">
+                      SlipDo — Digital Receipt &amp; Invoicing SaaS
+                    </h3>
+
+                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                      A lightweight, mobile-first receipt generator engineered for retail stores, freelance businesses, and service providers. Features 5 customizable branded templates, thermal POS receipt formatting, multi-currency support (BDT / USD / EUR), client-side instant PDF export, and seamless 1-click WhatsApp customer delivery.
+                    </p>
+
+                    {/* Feature Badges Grid */}
+                    <div className="grid grid-cols-2 gap-2.5 pt-2">
+                      <div className="p-3 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
+                        <span className="text-[11px] font-heading font-semibold text-slate-600 block">Print Formats</span>
+                        <span className="text-xs font-heading font-bold text-ink">5 Layouts + Thermal POS</span>
+                      </div>
+                      <div className="p-3 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
+                        <span className="text-[11px] font-heading font-semibold text-slate-600 block">Delivery</span>
+                        <span className="text-xs font-heading font-bold text-emerald-700">1-Click WhatsApp</span>
+                      </div>
+                      <div className="p-3 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
+                        <span className="text-[11px] font-heading font-semibold text-slate-600 block">Multi-Currency</span>
+                        <span className="text-xs font-heading font-bold text-ink">BDT / USD / EUR</span>
+                      </div>
+                      <div className="p-3 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
+                        <span className="text-[11px] font-heading font-semibold text-slate-600 block">Database</span>
+                        <span className="text-xs font-heading font-bold text-ink">Supabase PostgreSQL</span>
+                      </div>
+                    </div>
+
+                    {/* Tech Stack Pills */}
+                    <div className="pt-2">
+                      <p className="text-[11px] font-heading font-semibold uppercase tracking-wider text-slate-600 mb-2">Tech Stack</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Vercel Edge'].map((tech) => (
+                          <span key={tech} className="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700">
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Action Links */}
+                    <div className="pt-4 flex flex-wrap items-center gap-3">
+                      <a
+                        href="https://slipdo.vercel.app"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-5 py-2.5 rounded-xl bg-cobalt hover:bg-blue-700 text-white font-heading font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-xs transition-all active:scale-[0.98]"
+                      >
+                        <span>Launch SlipDo Live</span>
+                        <IconExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                      <a
+                        href="https://github.com/rejoanabir/slipdo"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-heading font-semibold text-xs sm:text-sm inline-flex items-center gap-2 shadow-2xs transition-all"
+                      >
+                        <IconGitHub className="w-4 h-4 fill-current text-slate-900" />
+                        <span>GitHub Repo</span>
+                        <IconExternalLink className="w-3 h-3 text-slate-600" />
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Visual Preview */}
+                  <div className="lg:col-span-6 relative">
+                    <div className="rounded-2xl border border-slate-200/90 bg-white p-2 shadow-lg group-hover:shadow-xl transition-shadow overflow-hidden">
+                      <div className="flex items-center justify-between px-3 py-1.5 border-b border-slate-100 bg-slate-50 rounded-t-xl mb-2 text-[11px] text-slate-500 font-mono">
+                        <span className="flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                          <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                          <span className="ml-2 font-medium text-slate-600">slipdo.vercel.app</span>
+                        </span>
+                        <span className="text-emerald-700 font-semibold text-[10px]">● Live</span>
+                      </div>
+                      <img
+                        src="/projects/slipdo-preview.jpg"
+                        alt="SlipDo SaaS Dashboard & Invoicing Interface"
+                        className="w-full h-auto rounded-xl object-cover object-top max-h-[380px]"
+                        loading="lazy"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Grid 2: Portfolio & Vodraft side-by-side */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {/* Project 2: Personal Portfolio & Engineering Hub */}
+                <div className="rounded-3xl border border-slate-200 bg-surface/30 hover:border-slate-300 transition-all p-6 sm:p-8 shadow-card-soft flex flex-col justify-between group">
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="px-3 py-1 rounded-full text-xs font-heading font-bold bg-blue-50 text-cobalt border border-blue-200/80">
+                        Live Portfolio
+                      </span>
+                      <span className="text-xs text-slate-500 font-medium">
+                        Personal Showcase
+                      </span>
+                    </div>
+
+                    <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-ink leading-tight">
+                      Abir. — Engineering Hub &amp; Portfolio
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      The official personal portfolio and engineering hub for Md Rejoan Abir. Crafted with Swiss editorial aesthetics, kinetic scroll micro-interactions, dark mode constellation particle canvas, and interactive selectable-text CV.
+                    </p>
+
+                    <div className="rounded-2xl border border-slate-200/90 bg-white p-2 shadow-xs overflow-hidden my-4">
+                      <div className="flex items-center justify-between px-3 py-1.5 border-b border-slate-100 bg-slate-50 rounded-t-xl mb-2 text-[11px] text-slate-500 font-mono">
+                        <span className="flex items-center gap-1.5">
+                          <span className="w-2 h-2 rounded-full bg-rose-400"></span>
+                          <span className="w-2 h-2 rounded-full bg-amber-400"></span>
+                          <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+                          <span className="ml-1.5 font-medium text-slate-600">rejoanabir.xyz</span>
+                        </span>
+                        <span className="text-cobalt font-semibold text-[10px]">100% PageSpeed</span>
+                      </div>
+                      <img
+                        src="/projects/portfolio-preview.jpg"
+                        alt="Md Rejoan Abir Official Portfolio Website"
+                        className="w-full h-48 sm:h-56 object-cover object-top rounded-xl"
+                        loading="lazy"
+                      />
+                    </div>
+
+                    {/* Tech Stack Pills */}
+                    <div>
+                      <p className="text-[11px] font-heading font-semibold uppercase tracking-wider text-slate-600 mb-2">Tech Stack</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {['HTML5', 'Modern CSS3', 'JavaScript ES6+', 'GitHub Pages'].map((tech) => (
+                          <span key={tech} className="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700">
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-6 border-t border-slate-200/70 flex flex-wrap items-center gap-3 mt-6">
+                    <a
+                      href="https://rejoanabir.xyz"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2.5 rounded-xl bg-cobalt hover:bg-blue-700 text-white font-heading font-bold text-xs inline-flex items-center gap-1.5 shadow-xs transition-all active:scale-[0.98]"
+                    >
+                      <span>Visit Live Site</span>
+                      <IconExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                    <a
+                      href="https://github.com/rejoanabir/rejoanabir.github.io"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-heading font-semibold text-xs inline-flex items-center gap-1.5 shadow-2xs transition-all"
+                    >
+                      <IconGitHub className="w-3.5 h-3.5 fill-current text-slate-900" />
+                      <span>GitHub</span>
+                    </a>
+                    <a
+                      href="https://rejoanabir.xyz/resume.html"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-heading font-semibold text-xs inline-flex items-center gap-1.5 shadow-2xs transition-all"
+                    >
+                      <span>Online CV</span>
+                      <IconExternalLink className="w-3 h-3 text-slate-600" />
+                    </a>
+                  </div>
+                </div>
+
+                {/* Project 3: Vodraft AI */}
+                <div className="rounded-3xl border border-slate-200 bg-surface/30 hover:border-slate-300 transition-all p-6 sm:p-8 shadow-card-soft flex flex-col justify-between group">
+                  <div className="space-y-4">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="px-3 py-1 rounded-full text-xs font-heading font-bold bg-purple-50 text-purple-700 border border-purple-200/80">
+                        Flagship Mobile App
+                      </span>
+                      <span className="text-xs text-slate-500 font-medium">
+                        Android Voice &amp; AI
+                      </span>
+                    </div>
+
+                    <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-ink leading-tight">
+                      Vodraft AI — Voice Dictation for Android
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      System-wide Android voice recording utility triggered from Quick Settings. Transcribes audio via Groq Whisper and eliminates speech stutters, repetitions, and filler words using Llama AI before inserting clean text directly at cursor position.
+                    </p>
+
+                    <div className="rounded-2xl border border-slate-200/90 bg-white p-2 shadow-xs overflow-hidden my-4">
+                      <div className="flex items-center justify-between px-3 py-1.5 border-b border-slate-100 bg-slate-50 rounded-t-xl mb-2 text-[11px] text-slate-500 font-mono">
+                        <span className="flex items-center gap-1.5">
+                          <span className="w-2 h-2 rounded-full bg-rose-400"></span>
+                          <span className="w-2 h-2 rounded-full bg-amber-400"></span>
+                          <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+                          <span className="ml-1.5 font-medium text-slate-600">rejoanabir.xyz/vodraft</span>
+                        </span>
+                        <span className="text-purple-700 font-semibold text-[10px]">Android APK</span>
+                      </div>
+                      <img
+                        src="/projects/vodraft-preview.webp"
+                        alt="Vodraft AI Voice Dictation Android Showcase"
+                        className="w-full h-48 sm:h-56 object-cover object-center rounded-xl"
+                        loading="lazy"
+                      />
+                    </div>
+
+                    {/* Tech Stack Pills */}
+                    <div>
+                      <p className="text-[11px] font-heading font-semibold uppercase tracking-wider text-slate-600 mb-2">Tech Stack</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {['Kotlin', 'Jetpack Compose', 'Whisper API', 'Android SDK'].map((tech) => (
+                          <span key={tech} className="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700">
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-6 border-t border-slate-200/70 flex flex-wrap items-center gap-3 mt-6">
+                    <a
+                      href="https://rejoanabir.xyz/vodraft/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2.5 rounded-xl bg-cobalt hover:bg-blue-700 text-white font-heading font-bold text-xs inline-flex items-center gap-1.5 shadow-xs transition-all active:scale-[0.98]"
+                    >
+                      <span>Explore Vodraft</span>
+                      <IconExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* GitHub Profile Banner Callout */}
+              <div className="rounded-3xl border border-slate-200/90 bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 text-white p-7 sm:p-9 shadow-xl relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none -z-0" />
+                <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                  <div className="space-y-2 max-w-xl">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[11px] font-heading font-semibold tracking-wider text-cyan-300 uppercase">
+                      <IconGitHub className="w-3.5 h-3.5 fill-current" />
+                      <span>Open Source &amp; Engineering Repositories</span>
+                    </div>
+                    <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-white">
+                      Explore All Source Code &amp; Repositories on GitHub
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      Review commit histories, architectural setups, and open-source contributions directly on the official GitHub profile: <span className="text-white font-mono font-medium">@rejoanabir</span>.
+                    </p>
+                  </div>
+                  <a
+                    href="https://github.com/rejoanabir"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-slate-950 font-heading font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-lg transition-all active:scale-[0.98]"
+                  >
+                    <IconGitHub className="w-4 h-4 fill-current text-slate-950" />
+                    <span>Visit @rejoanabir on GitHub</span>
+                    <IconExternalLink className="w-3.5 h-3.5 text-slate-700" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =============================================================== */}
+        {/* 5. TRANSPARENT PRICING PACKAGES                                 */}
         {/* =============================================================== */}
         <section id="pricing" className="pt-20 sm:pt-28 pb-16 sm:pb-24 border-t border-slate-200 bg-[#FAFAFA] scroll-mt-28 sm:scroll-mt-36 overflow-x-clip">
           <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
@@ -1434,8 +1789,35 @@ Please share the next steps and private preview timeline!`;
             Pace Sites Digital Agency • All rights reserved © {new Date().getFullYear()}
           </p>
 
-          {/* Verified Contact Links */}
-          <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-6 text-xs font-medium text-slate-700">
+          {/* Verified Contact & Project Links */}
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs font-medium text-slate-700">
+            <a
+              href="https://github.com/rejoanabir"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-ink transition-colors inline-flex items-center gap-1.5 text-slate-800 font-semibold"
+            >
+              <IconGitHub className="w-3.5 h-3.5 fill-current" />
+              <span>GitHub (@rejoanabir)</span>
+            </a>
+            <a
+              href="https://rejoanabir.xyz"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-cobalt transition-colors inline-flex items-center gap-1 text-slate-600"
+            >
+              <span>Portfolio (rejoanabir.xyz)</span>
+              <IconExternalLink className="w-3 h-3 text-slate-400" />
+            </a>
+            <a
+              href="https://slipdo.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-cobalt transition-colors inline-flex items-center gap-1 text-slate-600"
+            >
+              <span>SlipDo SaaS</span>
+              <IconExternalLink className="w-3 h-3 text-slate-400" />
+            </a>
             <a href={`mailto:${EMAIL_CONTACT}`} className="hover:text-cobalt transition-colors">
               {EMAIL_CONTACT}
             </a>
@@ -1449,7 +1831,7 @@ Please share the next steps and private preview timeline!`;
               <span>WhatsApp Official</span>
             </a>
             <a href="#terms" className="hover:text-cobalt transition-colors text-slate-500">
-              Terms & SLA
+              Terms &amp; SLA
             </a>
           </div>
         </div>
