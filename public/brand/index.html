@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pace Sites — Master Brand Assets Dashboard</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@600;700;800;900&display=swap');
+    :root {
+      --cobalt: #2563eb;
+      --ink: #0f172a;
+      --slate: #64748b;
+      --bg: #f8fafc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); padding: 40px 20px; }
+    .max-w { max-width: 1100px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 48px; }
+    header h1 { font-family: 'Outfit', sans-serif; font-size: 38px; font-weight: 900; color: var(--ink); }
+    header p { color: var(--slate); font-size: 16px; margin-top: 8px; }
+    .section-title { font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 800; margin: 40px 0 20px; display: flex; align-items: center; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 24px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+    .preview-box { background: #0f172a; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; border: 1px solid #e2e8f0; }
+    .preview-box img { width: 100%; height: auto; display: block; }
+    .card h3 { font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 700; }
+    .card p { font-size: 13px; color: var(--slate); margin: 6px 0 16px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; background: var(--cobalt); color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 13px; transition: background 0.2s; border: none; cursor: pointer; }
+    .btn:hover { background: #1d4ed8; }
+    .btn-secondary { background: #e2e8f0; color: var(--ink); }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-emerald { background: #10b981; }
+    .btn-emerald:hover { background: #059669; }
+  </style>
+</head>
+<body>
+  <div class="max-w">
+    <header>
+      <h1>⚡ PACE SITES BRAND KIT</h1>
+      <p>Official profile pictures, Facebook/LinkedIn covers, launch post graphics, interactive invoice generator, and sales kit.</p>
+      <div style="margin-top: 20px;">
+        <a href="/downloads/pacesites-complete-brand-kit.zip" download class="btn" style="padding: 14px 28px; font-size: 15px;">📦 Download Complete Brand Kit (.ZIP)</a>
+      </div>
+    </header>
+
+    <!-- SECTION 1: PROFILE PICTURES -->
+    <div class="section-title">👤 Social Media Profile Avatars (2048 x 2048)</div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="preview-box">
+          <img id="imgCobalt" src="/brand/profile/pacesites-profile-cobalt.svg" alt="Cobalt Profile">
+        </div>
+        <h3>Cobalt Electric Avatar</h3>
+        <p>Vibrant primary avatar for Facebook, WhatsApp Business, LinkedIn, and Instagram.</p>
+        <div class="btn-group">
+          <a href="/brand/profile/pacesites-profile-cobalt.svg" download class="btn">SVG</a>
+          <button class="btn btn-emerald" onclick="downloadRaster('imgCobalt', 'pacesites-profile-cobalt.png', 2048, 2048)">PNG 2048px</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="preview-box">
+          <img id="imgObsidian" src="/brand/profile/pacesites-profile-obsidian.svg" alt="Obsidian Dark Profile">
+        </div>
+        <h3>Obsidian Dark Avatar</h3>
+        <p>Stealth dark mode avatar with cyan-to-cobalt neon velocity mark.</p>
+        <div class="btn-group">
+          <a href="/brand/profile/pacesites-profile-obsidian.svg" download class="btn">SVG</a>
+          <button class="btn btn-emerald" onclick="downloadRaster('imgObsidian', 'pacesites-profile-obsidian.png', 2048, 2048)">PNG 2048px</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="preview-box" style="background: #ffffff;">
+          <img id="imgLight" src="/brand/profile/pacesites-profile-light.svg" alt="Clean Light Profile">
+        </div>
+        <h3>Clean White Avatar</h3>
+        <p>Corporate high-contrast light avatar for letterheads and minimalist profiles.</p>
+        <div class="btn-group">
+          <a href="/brand/profile/pacesites-profile-light.svg" download class="btn">SVG</a>
+          <button class="btn btn-emerald" onclick="downloadRaster('imgLight', 'pacesites-profile-light.png', 2048, 2048)">PNG 2048px</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: BANNERS -->
+    <div class="section-title">🖼️ Social Media Banners & Covers</div>
+    <div class="card" style="margin-bottom: 24px;">
+      <div class="preview-box">
+        <img id="imgFbBanner" src="/brand/banners/facebook-cover-banner.svg" alt="Facebook Cover Banner">
+      </div>
+      <h3>Facebook Page Cover Banner (1640 x 624 px Retina)</h3>
+      <p>Designed with safe zones for mobile and desktop viewports. Features speed score, trust pillars, and WhatsApp CTA.</p>
+      <div class="btn-group">
+        <a href="/brand/banners/facebook-cover-banner.svg" download class="btn">SVG</a>
+        <button class="btn btn-emerald" onclick="downloadRaster('imgFbBanner', 'facebook-cover-banner.png', 1640, 624)">PNG 1640px</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="preview-box">
+          <img id="imgLiBanner" src="/brand/banners/linkedin-company-banner.svg" alt="LinkedIn Cover">
+        </div>
+        <h3>LinkedIn Company Banner (1584 x 396)</h3>
+        <p>Professional executive header for B2B corporate outreach.</p>
+        <div class="btn-group">
+          <a href="/brand/banners/linkedin-company-banner.svg" download class="btn">SVG</a>
+          <button class="btn btn-emerald" onclick="downloadRaster('imgLiBanner', 'linkedin-cover-banner.png', 1584, 396)">PNG 1584px</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="preview-box">
+          <img id="imgTwBanner" src="/brand/banners/twitter-header.svg" alt="Twitter Header">
+        </div>
+        <h3>Twitter / X Header (1500 x 500)</h3>
+        <p>Sleek modern banner tailored for Twitter and digital platforms.</p>
+        <div class="btn-group">
+          <a href="/brand/banners/twitter-header.svg" download class="btn">SVG</a>
+          <button class="btn btn-emerald" onclick="downloadRaster('imgTwBanner', 'twitter-header.png', 1500, 500)">PNG 1500px</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: SOCIAL POSTS -->
+    <div class="section-title">📱 First Announcement Social Posts</div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="preview-box">
+          <img id="imgPost1" src="/brand/posts/post-01-launch-visual.svg" alt="Launch Post">
+        </div>
+        <h3>Post 1: Launch Announcement</h3>
+        <p>"Stop paying ৳15,000/yr for slow websites." (1080 x 1080)</p>
+        <div class="btn-group">
+          <a href="/brand/posts/post-01-launch-visual.svg" download class="btn">SVG</a>
+          <button class="btn btn-emerald" onclick="downloadRaster('imgPost1', 'post-01-launch.png', 1080, 1080)">PNG</button>
+          <a href="/brand/posts/social-media-copy-pack.md" target="_blank" class="btn btn-secondary">Copy</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="preview-box">
+          <img id="imgPost2" src="/brand/posts/post-02-comparison-visual.svg" alt="Comparison Post">
+        </div>
+        <h3>Post 2: WordPress vs Pace Sites</h3>
+        <p>Side-by-side comparison chart. (1080 x 1350)</p>
+        <div class="btn-group">
+          <a href="/brand/posts/post-02-comparison-visual.svg" download class="btn">SVG</a>
+          <button class="btn btn-emerald" onclick="downloadRaster('imgPost2', 'post-02-comparison.png', 1080, 1350)">PNG</button>
+          <a href="/brand/posts/social-media-copy-pack.md" target="_blank" class="btn btn-secondary">Copy</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="preview-box">
+          <img id="imgPost3" src="/brand/posts/post-03-how-it-works-visual.svg" alt="Timeline Post">
+        </div>
+        <h3>Post 3: 48h Timeline</h3>
+        <p>3 simple steps from brief to launch. (1080 x 1080)</p>
+        <div class="btn-group">
+          <a href="/brand/posts/post-03-how-it-works-visual.svg" download class="btn">SVG</a>
+          <button class="btn btn-emerald" onclick="downloadRaster('imgPost3', 'post-03-how-it-works.png', 1080, 1080)">PNG</button>
+          <a href="/brand/posts/social-media-copy-pack.md" target="_blank" class="btn btn-secondary">Copy</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: INVOICE GENERATOR -->
+    <div class="section-title">🧾 Client Payment Receipt & Invoice</div>
+    <div class="card">
+      <h3>Interactive Client Receipt & PDF Invoice Generator</h3>
+      <p>Print-ready, professional digital receipt generator with live package selection, 50% deposit calculations, verification stamps, and PDF printing.</p>
+      <a href="/brand/invoice/receipt-template.html" target="_blank" class="btn" style="padding: 12px 24px; font-size: 14px;">Open Interactive Receipt Generator 🖨️</a>
+    </div>
+
+    <!-- SECTION 5: CLIENT SCRIPTS & QUESTIONNAIRE -->
+    <div class="section-title">💬 WhatsApp Sales & Onboarding Kit</div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>WhatsApp Sales & Conversion Scripts</h3>
+        <p>Word-for-word scripts to greet leads, quote packages, collect 50% deposits, deliver previews, and close final settlements.</p>
+        <a href="/brand/templates/whatsapp-client-scripts.md" target="_blank" class="btn btn-secondary">View Scripts (.MD)</a>
+      </div>
+
+      <div class="card">
+        <h3>7-Question Client Intake Questionnaire</h3>
+        <p>Send this to new clients to get their business details, services, photos, and domain in minutes.</p>
+        <a href="/brand/templates/client-intake-questionnaire.md" target="_blank" class="btn btn-secondary">View Questionnaire (.MD)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offscreen Canvas for instant high-res PNG export -->
+  <canvas id="exportCanvas" style="display:none;"></canvas>
+
+  <script>
+    function downloadRaster(imgId, filename, width, height) {
+      const img = document.getElementById(imgId);
+      const canvas = document.getElementById('exportCanvas');
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+
+      const tempImg = new Image();
+      tempImg.crossOrigin = 'anonymous';
+      tempImg.onload = function() {
+        ctx.clearRect(0, 0, width, height);
+        ctx.drawImage(tempImg, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      };
+      tempImg.src = img.src;
+    }
+  </script>
+</body>
+</html>

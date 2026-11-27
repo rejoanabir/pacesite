@@ -5,7 +5,7 @@ import { useState, useRef, useEffect } from 'react';
 // =====================================================================
 // GLOBAL CONSTANTS & CONFIGURATION (CENTRALIZED SOURCE OF TRUTH)
 // =====================================================================
-const CANONICAL_DOMAIN = 'https://pacesites.pages.dev';
+const CANONICAL_DOMAIN = 'https://pacesites.vercel.app';
 const WHATSAPP_RAW = '8801870633866';
 const EMAIL_CONTACT = 'veltusstudio@gmail.com';
 const LOCATION_NOTE = '100% Remote Digital Studio • Serving Clients Across Bangladesh & Worldwide';
@@ -32,14 +32,14 @@ const PLANS_CONFIG = [
         raw: 2999,
         btnText: 'Choose Starter (৳2,999)',
         domainNote: 'Connect your existing domain for ৳0, or add new .com at actual registry cost (~৳1,400/yr)',
-        hostingNote: '৳0 mandatory hosting fees forever on Cloudflare Edge',
+        hostingNote: '৳0 mandatory hosting fees forever on Vercel Edge Network',
       },
       USD: {
         display: '$29',
         raw: 29,
         btnText: 'Choose Starter ($29)',
         domainNote: 'Connect your existing domain for $0, or add new .com at actual registry cost (~$12/yr)',
-        hostingNote: '$0 mandatory hosting fees forever on Cloudflare Edge',
+        hostingNote: '$0 mandatory hosting fees forever on Vercel Edge Network',
       },
     },
     features: [
@@ -73,14 +73,14 @@ const PLANS_CONFIG = [
         raw: 6999,
         btnText: 'Choose Business Growth (৳6,999)',
         domainNote: 'Connect your existing domain for ৳0, or add new .com at actual registry cost (~৳1,400/yr)',
-        hostingNote: '৳0 mandatory hosting fees forever on Cloudflare Edge',
+        hostingNote: '৳0 mandatory hosting fees forever on Vercel Edge Network',
       },
       USD: {
         display: '$69',
         raw: 69,
         btnText: 'Choose Business Growth ($69)',
         domainNote: 'Connect your existing domain for $0, or add new .com at actual registry cost (~$12/yr)',
-        hostingNote: '$0 mandatory hosting fees forever on Cloudflare Edge',
+        hostingNote: '$0 mandatory hosting fees forever on Vercel Edge Network',
       },
     },
     features: [
@@ -115,14 +115,14 @@ const PLANS_CONFIG = [
         raw: 14999,
         btnText: 'Choose Market Leader (৳14,999)',
         domainNote: 'FREE .com Domain Included for 1st Year (standard ~$12/yr renewal thereafter)',
-        hostingNote: '৳0 mandatory hosting fees forever on Cloudflare Edge',
+        hostingNote: '৳0 mandatory hosting fees forever on Vercel Edge Network',
       },
       USD: {
         display: '$149',
         raw: 149,
         btnText: 'Choose Market Leader ($149)',
         domainNote: 'FREE .com Domain Included for 1st Year (standard ~$12/yr renewal thereafter)',
-        hostingNote: '$0 mandatory hosting fees forever on Cloudflare Edge',
+        hostingNote: '$0 mandatory hosting fees forever on Vercel Edge Network',
       },
     },
     features: [
@@ -134,7 +134,7 @@ const PLANS_CONFIG = [
       'Advanced WhatsApp Product Catalog Routing',
       'Interactive Lead & Booking Inquiry Engine',
       '3 Months Free Content Updates & Priority Support',
-      'Full Git Repository & Cloudflare Account Transfer',
+      'Full Git Repository & Vercel Project Transfer',
     ],
   },
 ];
@@ -374,7 +374,7 @@ Please share the next steps and private preview timeline!`;
   const faqs = [
     {
       q: `Why is the starter package only ${starterPriceDisplay}?`,
-      a: 'We engineer our sites directly on high-speed serverless edge clouds (Next.js & Cloudflare Anycast). By cutting out bloated legacy WordPress hosting, expensive server management, and agency overhead, we deliver sub-second performance at a fair, accessible entry price.',
+      a: 'We engineer our sites directly on high-speed serverless edge clouds (Next.js & Vercel Global Edge). By cutting out bloated legacy WordPress hosting, expensive server management, and agency overhead, we deliver sub-second performance at a fair, accessible entry price.',
     },
     {
       q: 'Do all packages include custom motion graphics?',
@@ -386,7 +386,7 @@ Please share the next steps and private preview timeline!`;
     },
     {
       q: 'Are there any hidden monthly or annual server bills?',
-      a: `Zero. Traditional agencies charge clients $100–$250/year in server fees for slow shared hosting. We deploy your site on Cloudflare’s global edge network with ${zeroHostingDisplay} mandatory hosting fees forever.`,
+      a: `Zero. Traditional agencies charge clients $100–$250/year in server fees for slow shared hosting. We deploy your site on Vercel’s global edge network with ${zeroHostingDisplay} mandatory hosting fees forever.`,
     },
     {
       q: 'How will visitors reach my business through the website?',
@@ -398,7 +398,7 @@ Please share the next steps and private preview timeline!`;
     },
     {
       q: 'Who owns the website code and assets after launch?',
-      a: 'You do. Upon final approval and handover, 100% of the code repository, Cloudflare account deployment, and domain DNS records belong entirely to you with zero vendor lock-in.',
+      a: 'You do. Upon final approval and handover, 100% of the code repository, Vercel account deployment, and domain DNS records belong entirely to you with zero vendor lock-in.',
     },
     {
       q: 'When does the 48-Hour delivery guarantee clock start?',
@@ -1376,7 +1376,7 @@ Please share the next steps and private preview timeline!`;
                 </table>
               </div>
               <p className="mt-3 text-[11px] text-slate-400 text-center">
-                * Performance based on Google Chrome Lighthouse benchmarks comparing standard cPanel shared Apache/PHP hosting against Cloudflare Global Edge serverless delivery as of November 2026.
+                * Performance based on Google Chrome Lighthouse benchmarks comparing standard cPanel shared Apache/PHP hosting against Vercel Global Edge serverless delivery as of November 2026.
               </p>
             </div>
           </div>
@@ -1406,7 +1406,7 @@ Please share the next steps and private preview timeline!`;
                 {
                   title: 'What does "100% Full Code & Domain Ownership" include?',
                   content:
-                    'Unlike traditional agencies that hold your files hostage on their private servers, we hand over full source code repository ownership (Git), deploy your project directly to your free personal Cloudflare account, and configure your domain DNS records. You own every line of code with zero vendor lock-in.',
+                    'Unlike traditional agencies that hold your files hostage on their private servers, we hand over full source code repository ownership (Git), deploy your project directly to your free personal Vercel account, and configure your domain DNS records. You own every line of code with zero vendor lock-in.',
                 },
                 {
                   title: 'What counts as a "Revision Round"?',
@@ -1419,9 +1419,9 @@ Please share the next steps and private preview timeline!`;
                     'We operate under a simple satisfaction guarantee: if after your 2 revision rounds you are genuinely unsatisfied with the private live preview, you can cancel before domain launch and your 50% deposit is 100% refunded. Once final domain launch and code handover occur, final settlement is complete.',
                 },
                 {
-                  title: 'Cloudflare Edge Uptime & Security SLA',
+                  title: 'Vercel Edge Network Uptime & Security SLA',
                   content:
-                    'Your website is deployed on Cloudflare Anycast edge servers spanning 330+ cities worldwide (including a direct Dhaka node). It features automated TLS 1.3 SSL certificates, enterprise DDoS mitigation, and 99.99% uptime availability backed by Cloudflare’s infrastructure.',
+                    'Your website is deployed on Vercel Global Edge servers spanning 100+ cities worldwide (including low-latency Asian edge routing). It features automated TLS 1.3 SSL certificates, enterprise DDoS mitigation, and 99.99% uptime availability backed by Vercel’s infrastructure.',
                 },
                 {
                   title: 'Client Privacy & Data Confidentiality',

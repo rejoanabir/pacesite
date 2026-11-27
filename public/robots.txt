@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pacesites.pages.dev/sitemap.xml
+Sitemap: https://pacesites.vercel.app/sitemap.xml

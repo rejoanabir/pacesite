@@ -16,7 +16,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata = {
-  metadataBase: new URL('https://pacesites.pages.dev'),
+  metadataBase: new URL('https://pacesites.vercel.app'),
   title: 'Pace Sites — Blazing-Fast Websites for Modern Businesses',
   description: 'Custom, high-converting websites engineered for sub-second speed. Delivered in 48 hours with ৳0 mandatory hosting bills forever.',
   keywords: [
@@ -28,7 +28,7 @@ export const metadata = {
     'zero hosting fee websites',
     '48 hour website delivery',
   ],
-  authors: [{ name: 'Pace Sites Team', url: 'https://pacesites.pages.dev' }],
+  authors: [{ name: 'Pace Sites Team', url: 'https://pacesites.vercel.app' }],
   creator: 'Pace Sites',
   publisher: 'Pace Sites',
   formatDetection: {
@@ -44,7 +44,7 @@ export const metadata = {
   openGraph: {
     title: 'Pace Sites — Blazing-Fast Websites for Modern Businesses',
     description: 'Custom, high-converting websites engineered for sub-second speed. Delivered in 48 hours with ৳0 mandatory hosting bills.',
-    url: 'https://pacesites.pages.dev',
+    url: 'https://pacesites.vercel.app',
     siteName: 'Pace Sites',
     locale: 'en_US',
     type: 'website',
@@ -80,11 +80,11 @@ export default function RootLayout({ children }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
-    '@id': 'https://pacesites.pages.dev/#organization',
+    '@id': 'https://pacesites.vercel.app/#organization',
     name: 'Pace Sites',
-    url: 'https://pacesites.pages.dev',
-    logo: 'https://pacesites.pages.dev/logo-full.svg',
-    image: 'https://pacesites.pages.dev/og-image.png',
+    url: 'https://pacesites.vercel.app',
+    logo: 'https://pacesites.vercel.app/logo-full.svg',
+    image: 'https://pacesites.vercel.app/og-image.png',
     description: 'Custom, high-converting websites engineered for sub-second speed. Delivered in 48 hours with ৳0 mandatory hosting fees.',
     email: 'veltusstudio@gmail.com',
     areaServed: 'Worldwide',
