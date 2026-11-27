@@ -686,302 +686,127 @@ Please share the next steps and private preview timeline!`;
         </section>
 
         {/* =============================================================== */}
-        {/* 4. REAL PROJECTS & PRODUCTION BUILDS (AUTHENTIC PROOF)          */}
+        {/* 4. REAL PROJECTS (CLEAN & COMPACT)                              */}
         {/* =============================================================== */}
-        <section id="projects" className="py-16 sm:py-24 border-t border-slate-200 bg-white scroll-mt-20">
+        <section id="projects" className="py-14 sm:py-20 border-t border-slate-200 bg-white scroll-mt-20">
           <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Centered Section Header */}
-            <div className="max-w-2xl mx-auto text-center mb-12 sm:mb-16">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-[11px] sm:text-xs font-heading font-semibold tracking-wider text-cobalt uppercase mb-4 shadow-2xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-cobalt animate-pulse"></span>
-                <span>REAL PRODUCTION WORK • VERIFIED CODE</span>
+            {/* Minimal Section Header */}
+            <div className="max-w-xl mx-auto text-center mb-8 sm:mb-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[11px] font-heading font-semibold tracking-wider text-cobalt uppercase mb-3 shadow-2xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-cobalt"></span>
+                <span>PRODUCTION BUILDS</span>
               </div>
 
-              <h2 className="font-heading font-extrabold text-[30px] sm:text-4xl lg:text-[44px] leading-[1.14] text-ink">
-                Built for Speed. Proven in Production.
+              <h2 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-ink">
+                Selected Work
               </h2>
-
-              <p className="mt-3 text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
-                We don&apos;t show mockups. Explore real, working web applications, mobile platforms, and open-source code engineered for real users and zero downtime.
-              </p>
             </div>
 
-            {/* Projects Grid */}
-            <div className="space-y-10 sm:space-y-12">
-              {/* Project 1: SlipDo - Featured Bento Showcase */}
-              <div className="rounded-3xl border border-slate-200 bg-surface/30 hover:border-slate-300 transition-all p-6 sm:p-8 lg:p-10 shadow-card-soft overflow-hidden group">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                  <div className="lg:col-span-6 space-y-4">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="px-3 py-1 rounded-full text-xs font-heading font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
-                        Live Production SaaS
-                      </span>
-                      <span className="text-xs text-slate-500 font-medium">
-                        Web SaaS &amp; Digital Utility
-                      </span>
-                    </div>
-
-                    <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-ink leading-tight">
-                      SlipDo — Digital Receipt &amp; Invoicing SaaS
-                    </h3>
-
-                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                      A lightweight, mobile-first receipt generator engineered for retail stores, freelance businesses, and service providers. Features 5 customizable branded templates, thermal POS receipt formatting, multi-currency support (BDT / USD / EUR), client-side instant PDF export, and seamless 1-click WhatsApp customer delivery.
-                    </p>
-
-                    {/* Feature Badges Grid */}
-                    <div className="grid grid-cols-2 gap-2.5 pt-2">
-                      <div className="p-3 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
-                        <span className="text-[11px] font-heading font-semibold text-slate-600 block">Print Formats</span>
-                        <span className="text-xs font-heading font-bold text-ink">5 Layouts + Thermal POS</span>
-                      </div>
-                      <div className="p-3 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
-                        <span className="text-[11px] font-heading font-semibold text-slate-600 block">Delivery</span>
-                        <span className="text-xs font-heading font-bold text-emerald-700">1-Click WhatsApp</span>
-                      </div>
-                      <div className="p-3 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
-                        <span className="text-[11px] font-heading font-semibold text-slate-600 block">Multi-Currency</span>
-                        <span className="text-xs font-heading font-bold text-ink">BDT / USD / EUR</span>
-                      </div>
-                      <div className="p-3 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
-                        <span className="text-[11px] font-heading font-semibold text-slate-600 block">Database</span>
-                        <span className="text-xs font-heading font-bold text-ink">Supabase PostgreSQL</span>
-                      </div>
-                    </div>
-
-                    {/* Tech Stack Pills */}
-                    <div className="pt-2">
-                      <p className="text-[11px] font-heading font-semibold uppercase tracking-wider text-slate-600 mb-2">Tech Stack</p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Vercel Edge'].map((tech) => (
-                          <span key={tech} className="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Action Links */}
-                    <div className="pt-4 flex flex-wrap items-center gap-3">
-                      <a
-                        href="https://slipdo.vercel.app"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-5 py-2.5 rounded-xl bg-cobalt hover:bg-blue-700 text-white font-heading font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-xs transition-all active:scale-[0.98]"
-                      >
-                        <span>Launch SlipDo Live</span>
-                        <IconExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                      <a
-                        href="https://github.com/rejoanabir/slipdo"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-heading font-semibold text-xs sm:text-sm inline-flex items-center gap-2 shadow-2xs transition-all"
-                      >
-                        <IconGitHub className="w-4 h-4 fill-current text-slate-900" />
-                        <span>GitHub Repo</span>
-                        <IconExternalLink className="w-3 h-3 text-slate-600" />
-                      </a>
-                    </div>
+            {/* Clean 3-Card Grid: Thumbnail + Title + Action Row Only */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+              {/* Card 1: SlipDo */}
+              <div className="rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-card-soft hover:border-slate-300 transition-all flex flex-col justify-between group">
+                <div>
+                  <div className="aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-100 mb-3 relative">
+                    <img
+                      src="/projects/slipdo-preview.jpg"
+                      alt="SlipDo — Invoicing SaaS"
+                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+                      loading="lazy"
+                    />
                   </div>
-
-                  {/* Visual Preview */}
-                  <div className="lg:col-span-6 relative">
-                    <div className="rounded-2xl border border-slate-200/90 bg-white p-2 shadow-lg group-hover:shadow-xl transition-shadow overflow-hidden">
-                      <div className="flex items-center justify-between px-3 py-1.5 border-b border-slate-100 bg-slate-50 rounded-t-xl mb-2 text-[11px] text-slate-500 font-mono">
-                        <span className="flex items-center gap-1.5">
-                          <span className="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
-                          <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                          <span className="ml-2 font-medium text-slate-600">slipdo.vercel.app</span>
-                        </span>
-                        <span className="text-emerald-700 font-semibold text-[10px]">● Live</span>
-                      </div>
-                      <img
-                        src="/projects/slipdo-preview.jpg"
-                        alt="SlipDo SaaS Dashboard & Invoicing Interface"
-                        className="w-full h-auto rounded-xl object-cover object-top max-h-[380px]"
-                        loading="lazy"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Grid 2: Portfolio & Vodraft side-by-side */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                {/* Project 2: Personal Portfolio & Engineering Hub */}
-                <div className="rounded-3xl border border-slate-200 bg-surface/30 hover:border-slate-300 transition-all p-6 sm:p-8 shadow-card-soft flex flex-col justify-between group">
-                  <div className="space-y-4">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-3 py-1 rounded-full text-xs font-heading font-bold bg-blue-50 text-cobalt border border-blue-200/80">
-                        Live Portfolio
-                      </span>
-                      <span className="text-xs text-slate-500 font-medium">
-                        Personal Showcase
-                      </span>
-                    </div>
-
-                    <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-ink leading-tight">
-                      Abir. — Engineering Hub &amp; Portfolio
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      The official personal portfolio and engineering hub for Md Rejoan Abir. Crafted with Swiss editorial aesthetics, kinetic scroll micro-interactions, dark mode constellation particle canvas, and interactive selectable-text CV.
-                    </p>
-
-                    <div className="rounded-2xl border border-slate-200/90 bg-white p-2 shadow-xs overflow-hidden my-4">
-                      <div className="flex items-center justify-between px-3 py-1.5 border-b border-slate-100 bg-slate-50 rounded-t-xl mb-2 text-[11px] text-slate-500 font-mono">
-                        <span className="flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full bg-rose-400"></span>
-                          <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-                          <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                          <span className="ml-1.5 font-medium text-slate-600">rejoanabir.xyz</span>
-                        </span>
-                        <span className="text-cobalt font-semibold text-[10px]">100% PageSpeed</span>
-                      </div>
-                      <img
-                        src="/projects/portfolio-preview.jpg"
-                        alt="Md Rejoan Abir Official Portfolio Website"
-                        className="w-full h-48 sm:h-56 object-cover object-top rounded-xl"
-                        loading="lazy"
-                      />
-                    </div>
-
-                    {/* Tech Stack Pills */}
-                    <div>
-                      <p className="text-[11px] font-heading font-semibold uppercase tracking-wider text-slate-600 mb-2">Tech Stack</p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {['HTML5', 'Modern CSS3', 'JavaScript ES6+', 'GitHub Pages'].map((tech) => (
-                          <span key={tech} className="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="pt-6 border-t border-slate-200/70 flex flex-wrap items-center gap-3 mt-6">
-                    <a
-                      href="https://rejoanabir.xyz"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-4 py-2.5 rounded-xl bg-cobalt hover:bg-blue-700 text-white font-heading font-bold text-xs inline-flex items-center gap-1.5 shadow-xs transition-all active:scale-[0.98]"
-                    >
-                      <span>Visit Live Site</span>
-                      <IconExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                    <a
-                      href="https://github.com/rejoanabir/rejoanabir.github.io"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-heading font-semibold text-xs inline-flex items-center gap-1.5 shadow-2xs transition-all"
-                    >
-                      <IconGitHub className="w-3.5 h-3.5 fill-current text-slate-900" />
-                      <span>GitHub</span>
-                    </a>
-                    <a
-                      href="https://rejoanabir.xyz/resume.html"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 font-heading font-semibold text-xs inline-flex items-center gap-1.5 shadow-2xs transition-all"
-                    >
-                      <span>Online CV</span>
-                      <IconExternalLink className="w-3 h-3 text-slate-600" />
-                    </a>
-                  </div>
+                  <h3 className="font-heading font-bold text-base sm:text-lg text-ink">
+                    SlipDo — Invoicing SaaS
+                  </h3>
                 </div>
 
-                {/* Project 3: Vodraft AI */}
-                <div className="rounded-3xl border border-slate-200 bg-surface/30 hover:border-slate-300 transition-all p-6 sm:p-8 shadow-card-soft flex flex-col justify-between group">
-                  <div className="space-y-4">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="px-3 py-1 rounded-full text-xs font-heading font-bold bg-purple-50 text-purple-700 border border-purple-200/80">
-                        Flagship Mobile App
-                      </span>
-                      <span className="text-xs text-slate-500 font-medium">
-                        Android Voice &amp; AI
-                      </span>
-                    </div>
-
-                    <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-ink leading-tight">
-                      Vodraft AI — Voice Dictation for Android
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      System-wide Android voice recording utility triggered from Quick Settings. Transcribes audio via Groq Whisper and eliminates speech stutters, repetitions, and filler words using Llama AI before inserting clean text directly at cursor position.
-                    </p>
-
-                    <div className="rounded-2xl border border-slate-200/90 bg-white p-2 shadow-xs overflow-hidden my-4">
-                      <div className="flex items-center justify-between px-3 py-1.5 border-b border-slate-100 bg-slate-50 rounded-t-xl mb-2 text-[11px] text-slate-500 font-mono">
-                        <span className="flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full bg-rose-400"></span>
-                          <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-                          <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                          <span className="ml-1.5 font-medium text-slate-600">rejoanabir.xyz/vodraft</span>
-                        </span>
-                        <span className="text-purple-700 font-semibold text-[10px]">Android APK</span>
-                      </div>
-                      <img
-                        src="/projects/vodraft-preview.webp"
-                        alt="Vodraft AI Voice Dictation Android Showcase"
-                        className="w-full h-48 sm:h-56 object-cover object-center rounded-xl"
-                        loading="lazy"
-                      />
-                    </div>
-
-                    {/* Tech Stack Pills */}
-                    <div>
-                      <p className="text-[11px] font-heading font-semibold uppercase tracking-wider text-slate-600 mb-2">Tech Stack</p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {['Kotlin', 'Jetpack Compose', 'Whisper API', 'Android SDK'].map((tech) => (
-                          <span key={tech} className="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-700">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="pt-6 border-t border-slate-200/70 flex flex-wrap items-center gap-3 mt-6">
-                    <a
-                      href="https://rejoanabir.xyz/vodraft/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-4 py-2.5 rounded-xl bg-cobalt hover:bg-blue-700 text-white font-heading font-bold text-xs inline-flex items-center gap-1.5 shadow-xs transition-all active:scale-[0.98]"
-                    >
-                      <span>Explore Vodraft</span>
-                      <IconExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* GitHub Profile Banner Callout */}
-              <div className="rounded-3xl border border-slate-200/90 bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 text-white p-7 sm:p-9 shadow-xl relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none -z-0" />
-                <div className="relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-                  <div className="space-y-2 max-w-xl">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[11px] font-heading font-semibold tracking-wider text-cyan-300 uppercase">
-                      <IconGitHub className="w-3.5 h-3.5 fill-current" />
-                      <span>Open Source &amp; Engineering Repositories</span>
-                    </div>
-                    <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-white">
-                      Explore All Source Code &amp; Repositories on GitHub
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                      Review commit histories, architectural setups, and open-source contributions directly on the official GitHub profile: <span className="text-white font-mono font-medium">@rejoanabir</span>.
-                    </p>
-                  </div>
+                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2">
                   <a
-                    href="https://github.com/rejoanabir"
+                    href="https://slipdo.vercel.app"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="shrink-0 px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-slate-950 font-heading font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow-lg transition-all active:scale-[0.98]"
+                    className="flex-1 py-2 px-3 rounded-xl bg-cobalt hover:bg-blue-700 text-white font-heading font-semibold text-xs text-center inline-flex items-center justify-center gap-1.5 transition-colors shadow-2xs"
                   >
-                    <IconGitHub className="w-4 h-4 fill-current text-slate-950" />
-                    <span>Visit @rejoanabir on GitHub</span>
-                    <IconExternalLink className="w-3.5 h-3.5 text-slate-700" />
+                    <span>Launch App</span>
+                    <IconExternalLink className="w-3 h-3" />
+                  </a>
+                  <a
+                    href="https://github.com/rejoanabir/slipdo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-heading font-semibold text-xs transition-colors inline-flex items-center gap-1.5"
+                    title="View GitHub Repository"
+                  >
+                    <IconGitHub className="w-3.5 h-3.5 fill-current" />
+                    <span>Code</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Card 2: Abir. Portfolio */}
+              <div className="rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-card-soft hover:border-slate-300 transition-all flex flex-col justify-between group">
+                <div>
+                  <div className="aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-100 mb-3 relative">
+                    <img
+                      src="/projects/portfolio-preview.jpg"
+                      alt="Abir. — Engineering Portfolio"
+                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-300"
+                      loading="lazy"
+                    />
+                  </div>
+                  <h3 className="font-heading font-bold text-base sm:text-lg text-ink">
+                    Abir. — Engineering Portfolio
+                  </h3>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2">
+                  <a
+                    href="https://rejoanabir.xyz"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 py-2 px-3 rounded-xl bg-cobalt hover:bg-blue-700 text-white font-heading font-semibold text-xs text-center inline-flex items-center justify-center gap-1.5 transition-colors shadow-2xs"
+                  >
+                    <span>Visit Site</span>
+                    <IconExternalLink className="w-3 h-3" />
+                  </a>
+                  <a
+                    href="https://github.com/rejoanabir/rejoanabir.github.io"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-heading font-semibold text-xs transition-colors inline-flex items-center gap-1.5"
+                    title="View GitHub Repository"
+                  >
+                    <IconGitHub className="w-3.5 h-3.5 fill-current" />
+                    <span>Code</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Card 3: Vodraft AI */}
+              <div className="rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-card-soft hover:border-slate-300 transition-all flex flex-col justify-between group">
+                <div>
+                  <div className="aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-100 mb-3 relative">
+                    <img
+                      src="/projects/vodraft-preview.webp"
+                      alt="Vodraft AI — Android Voice Dictation"
+                      className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
+                      loading="lazy"
+                    />
+                  </div>
+                  <h3 className="font-heading font-bold text-base sm:text-lg text-ink">
+                    Vodraft AI — Android Voice Dictation
+                  </h3>
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2">
+                  <a
+                    href="https://rejoanabir.xyz/vodraft/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-2 px-3 rounded-xl bg-cobalt hover:bg-blue-700 text-white font-heading font-semibold text-xs text-center inline-flex items-center justify-center gap-1.5 transition-colors shadow-2xs"
+                  >
+                    <span>Explore App</span>
+                    <IconExternalLink className="w-3 h-3" />
                   </a>
                 </div>
               </div>
